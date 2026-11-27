@@ -78,26 +78,59 @@ header p{
   font-weight:bold;
 }
 
-.theme{
+/* THEME CHANGE BUTTON */
+.theme-toggle{
   position:absolute;
   top:15px;
-  right:15px;
+  left:15px;
   background:#06183f;
-  padding:10px;
-  border-radius:20px;
-  max-width:450px;
-  display:flex;
+  color:#ffdc4c;
+  border:2px solid gold;
+  border-radius:25px;
+  padding:9px 15px;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:20;
+  box-shadow:0 4px 12px #0005;
+}
+
+.theme-toggle:hover{
+  background:#ffdc4c;
+  color:#07152f;
+}
+
+/* THEME OPTIONS PANEL */
+.theme{
+  position:absolute;
+  top:62px;
+  left:15px;
+  right:auto;
+  width:min(300px,calc(100% - 30px));
+  background:#06183f;
+  padding:12px;
+  border-radius:18px;
+  display:none;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   justify-content:center;
-  flex-wrap:wrap;
-  gap:5px;
-  z-index:5;
+  gap:7px;
+  z-index:30;
   border:1px solid gold;
+  box-shadow:0 6px 18px #0006;
+}
+
+.theme.show{
+  display:grid;
 }
 
 .theme h3{
+  grid-column:1/-1;
   width:100%;
   color:#ffdc4c;
   font-size:15px;
+  text-align:center;
+  margin-bottom:3px;
 }
 
 .theme button{
@@ -105,7 +138,7 @@ header p{
   color:white;
   border:1px solid #ffffff70;
   cursor:pointer;
-  padding:5px 10px;
+  padding:7px 9px;
   font-size:13px;
   border-radius:20px;
   transition:.3s;
@@ -114,7 +147,7 @@ header p{
 .theme button:hover{
   background:#ffdc4c;
   color:#07152f;
-  transform:scale(1.05);
+  transform:scale(1.03);
 }
 
 .theme button.active{
@@ -609,13 +642,6 @@ body[data-theme="light"] .section-title h2{
   nav a{
     white-space:nowrap;
   }
-
-  .theme{
-    position:relative;
-    top:auto;
-    right:auto;
-    margin:0 auto 15px;
-  }
 }
 
 @media(max-width:480px){
@@ -634,11 +660,6 @@ body[data-theme="light"] .section-title h2{
   .welcome h2{
     font-size:25px;
   }
-
-  .theme button{
-    font-size:12px;
-    padding:5px 8px;
-  }
 }
 </style>
 </head>
@@ -647,9 +668,13 @@ body[data-theme="light"] .section-title h2{
 
 <header id="home">
 
-<div class="theme">
+<button class="theme-toggle" type="button" onclick="toggleThemePanel()" aria-expanded="false" aria-controls="themePanel">
+  🎨 Theme 
+</button>
 
-<h3>🎨 आफ्नो मनपर्ने Theme छान्नुहोस्</h3>
+<div class="theme" id="themePanel">
+
+<h3>🎨  Theme छान्नुहोस्</h3>
 
 <button onclick="setTheme('pink')" data-value="pink">🌸 Pink</button>
 
@@ -847,12 +872,17 @@ placeholder="साहित्यको विभाग खोज्नुह�
 <div class="sidebox">
 <h3>💡 विचार, उद्देश्य र परिचय</h3>
 
-<p>
-नेपाली भाषा हाम्रो पहिचान हो।
-यसलाई नयाँ पुस्तासम्म पुर्‍याउन,
-सिर्जनशीलता र पठन संस्कृतिलाई
-बढावा दिन यो साझा डिजिटल स्थान
-तयार गरिएको हो।
+<p>**नेपाली भाषा हाम्रो पहिचान हो, हाम्रो गौरव हो र हाम्रो मौलिक संस्कृतिको अमूल्य सम्पत्ति हो।** नेपाली भाषाले हाम्रो इतिहास, परम्परा, संस्कृति, भावना र जीवनशैलीलाई पुस्तौँदेखि जोड्दै आएको छ। यस भाषामा लुकेका ज्ञान, विचार, अनुभव, कथा, कविता र सिर्जनाहरू हाम्रो समाजका अमूल्य धरोहर हुन्।
+
+नेपाली भाषा, साहित्य र संस्कृतिको संरक्षण, संवर्द्धन तथा प्रवर्द्धन गर्ने उद्देश्यका साथ यो साझा डिजिटल साहित्यिक स्थान तयार गरिएको हो। नयाँ पुस्तामा पठन संस्कृतिको विकास गर्न, लेखन कलालाई प्रोत्साहन दिन र सिर्जनशील सोचको विस्तार गर्न यस प्लेटफर्मले महत्वपूर्ण भूमिका खेल्ने विश्वास लिइएको छ।
+
+यहाँ पाठकहरूले विभिन्न विधाका कथा, कविता, उपन्यास, निबन्ध, जीवनी, बाल साहित्य, नेपाली व्याकरण तथा साहित्यिक रचनाहरू पढ्न र ज्ञान प्राप्त गर्न सक्नेछन्। साथै, नयाँ लेखक, विद्यार्थी, साहित्यप्रेमी तथा सिर्जनशील व्यक्तिहरूले आफ्ना विचार, अनुभव र प्रतिभालाई प्रस्तुत गर्ने अवसरसमेत पाउनेछन्।
+
+हाम्रो उद्देश्य केवल साहित्य पढ्नु मात्र होइन, साहित्यलाई बुझ्नु, त्यसबाट सिक्नु, नयाँ सिर्जना गर्नु र नेपाली भाषाप्रतिको सम्मानलाई अझ बलियो बनाउनु पनि हो। प्रविधिको माध्यमबाट नेपाली साहित्यलाई सहज, सरल र सबैको पहुँचमा पुर्‍याउँदै डिजिटल युगमा नेपाली भाषाको महत्वलाई स्थापित गर्ने हाम्रो प्रयास हो।
+
+**आउनुहोस्, पढौँ, लेखौँ, सिकौँ र सिर्जना गरौँ। नेपाली भाषा र साहित्यको उज्यालो यात्रामा सँगै अघि बढौँ।**
+
+**नेपाली भाषा बचाऔँ, साहित्यको सम्मान गरौँ र हाम्रो पहिचानलाई नयाँ पुस्तासम्म पुर्‍याऔँ।**
 </p>
 
 <a href="#about" class="gold-btn">थप पढ्नुहोस् ➜</a>
@@ -874,6 +904,13 @@ Developed by <strong>💖Aayush Jaishi💖</strong>
 
 /* THEME CHANGE SYSTEM */
 
+function toggleThemePanel(){
+  const panel=document.getElementById('themePanel');
+  const button=document.querySelector('.theme-toggle');
+  const isOpen=panel.classList.toggle('show');
+  button.setAttribute('aria-expanded',String(isOpen));
+}
+
 function setTheme(theme){
 
   document.body.setAttribute('data-theme',theme);
@@ -887,6 +924,15 @@ function setTheme(theme){
       button.classList.add('active');
     }
   });
+
+  const panel=document.getElementById('themePanel');
+  const toggleButton=document.querySelector('.theme-toggle');
+  if(panel){
+    panel.classList.remove('show');
+  }
+  if(toggleButton){
+    toggleButton.setAttribute('aria-expanded','false');
+  }
 
 }
 
