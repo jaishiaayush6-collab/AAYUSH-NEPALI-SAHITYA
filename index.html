@@ -1,679 +1,642 @@
 <!DOCTYPE html>
 <html lang="ne">
+
 <head>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#123456">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>AJ नेपाली साहित्य</title>
+
 <link rel="manifest" href="./manifest.json">
 
+<meta name="theme-color" content="#061538">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap');
 
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
 body{
-  font-family:'Hind Siliguri',sans-serif;
-  background:#edf0ff;
-  color:#071a43;
-  transition:.4s;
+font-family:'Hind Siliguri',sans-serif;
+background:#edf0ff;
+color:#071a43;
+transition:.4s;
 }
 
-body.dark{
-  background:#07152f;
-  color:white;
-}
+/* HEADER */
 
 header{
-  min-height:320px;
-  text-align:center;
-  padding:25px 15px;
-  color:white;
-  background:
-  linear-gradient(#00143b66,#00143b55),
-  url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1800')
-  center/cover;
-  position:relative;
+min-height:390px;
+text-align:center;
+padding:25px 15px;
+color:white;
+
+background:
+linear-gradient(#00143b80,#00143b75),
+url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1800')
+center/cover;
+
+position:relative;
 }
 
+/* MAIN LOGO */
+
 .logo{
-   width:110px;
-    height:110px;
-    margin:auto;
-    border:4px double gold;
-    border-radius:50%;
-    display:block;
-    object-fit:contain;
-    object-position:center;
-    background:#071b45;
-    filter:drop-shadow(0 5px 10px #0008);
-    transition:0.4s;
+width:175px;
+height:175px;
+display:block;
+margin:10px auto;
+object-fit:contain;
+object-position:center;
+border:none;
+border-radius:0;
+background:transparent;
+filter:drop-shadow(0 5px 12px #0008);
+transition:.4s;
+}
+
+.logo:hover{
+transform:scale(1.05);
 }
 
 header h1{
-  font-size:clamp(35px,5vw,60px);
-  color:#ffcc25;
-  text-shadow:3px 4px 5px black;
-  margin-top:10px;
+font-size:clamp(35px,5vw,60px);
+color:#ffcc25;
+text-shadow:3px 4px 5px black;
+margin-top:5px;
 }
 
 .tagline{
-  display:inline-block;
-  padding:7px 25px;
-  background:linear-gradient(90deg,#f4a900,#ffe28a,#f4a900);
-  border-radius:30px;
-  color:#101d3c;
-  font-weight:bold;
-  margin:10px;
+display:inline-block;
+padding:7px 25px;
+background:linear-gradient(90deg,#f4a900,#ffe28a,#f4a900);
+border-radius:30px;
+color:#101d3c;
+font-weight:bold;
+margin:10px;
 }
 
 header p{
-  font-size:18px;
-  font-weight:bold;
+font-size:18px;
+font-weight:bold;
 }
 
-/* THEME CHANGE BUTTON */
+/* THEME BUTTON */
+
 .theme-toggle{
-  position:absolute;
-  top:15px;
-  left:15px;
-  background:#06183f;
-  color:#ffdc4c;
-  border:2px solid gold;
-  border-radius:25px;
-  padding:9px 15px;
-  font-family:inherit;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-  z-index:20;
-  box-shadow:0 4px 12px #0005;
+position:absolute;
+top:15px;
+left:15px;
+background:#06183f;
+color:#ffdc4c;
+border:2px solid gold;
+border-radius:25px;
+padding:9px 15px;
+font-family:inherit;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+z-index:20;
 }
 
-.theme-toggle:hover{
-  background:#ffdc4c;
-  color:#07152f;
-}
+/* THEME PANEL */
 
-/* THEME OPTIONS PANEL */
 .theme{
-  position:absolute;
-  top:62px;
-  left:15px;
-  right:auto;
-  width:min(300px,calc(100% - 30px));
-  background:#06183f;
-  padding:12px;
-  border-radius:18px;
-  display:none;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  justify-content:center;
-  gap:7px;
-  z-index:30;
-  border:1px solid gold;
-  box-shadow:0 6px 18px #0006;
+position:absolute;
+top:62px;
+left:15px;
+width:min(300px,calc(100% - 30px));
+background:#06183f;
+padding:12px;
+border-radius:18px;
+display:none;
+grid-template-columns:repeat(2,1fr);
+gap:7px;
+z-index:30;
+border:1px solid gold;
+box-shadow:0 6px 18px #0006;
 }
 
 .theme.show{
-  display:grid;
+display:grid;
 }
 
 .theme h3{
-  grid-column:1/-1;
-  width:100%;
-  color:#ffdc4c;
-  font-size:15px;
-  text-align:center;
-  margin-bottom:3px;
+grid-column:1/-1;
+color:#ffdc4c;
+text-align:center;
 }
 
 .theme button{
-  background:#ffffff20;
-  color:white;
-  border:1px solid #ffffff70;
-  cursor:pointer;
-  padding:7px 9px;
-  font-size:13px;
-  border-radius:20px;
-  transition:.3s;
-}
-
-.theme button:hover{
-  background:#ffdc4c;
-  color:#07152f;
-  transform:scale(1.03);
+background:#ffffff20;
+color:white;
+border:1px solid #ffffff70;
+cursor:pointer;
+padding:8px;
+border-radius:20px;
+font-family:inherit;
 }
 
 .theme button.active{
-  background:#ffdc4c;
-  color:#07152f;
-  border:1px solid white;
+background:#ffdc4c;
+color:#07152f;
 }
 
+/* NAVIGATION */
+
 nav{
-  background:linear-gradient(90deg,#061538,#123c82,#061538);
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  padding:12px;
-  position:sticky;
-  top:0;
-  z-index:10;
+background:linear-gradient(90deg,#061538,#123c82,#061538);
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+padding:12px;
+position:sticky;
+top:0;
+z-index:10;
 }
 
 nav a{
-  color:white;
-  text-decoration:none;
-  padding:10px 14px;
-  font-weight:bold;
-  border-radius:25px;
+color:white;
+text-decoration:none;
+padding:10px 14px;
+font-weight:bold;
+border-radius:25px;
+white-space:nowrap;
 }
 
 nav a:hover{
-  background:#ffffff30;
-  color:#ffda45;
+background:#ffffff30;
+color:#ffda45;
 }
+
+/* CONTAINER */
 
 .container{
-  max-width:1500px;
-  margin:auto;
-  padding:20px;
+max-width:1500px;
+margin:auto;
+padding:20px;
 }
 
+/* WELCOME */
+
 .welcome{
-  min-height:175px;
-  border:3px solid #f4c23b;
-  border-radius:22px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:25px;
-  background:
-  linear-gradient(#ffffffc9,#ffffffc9),
-  url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1400')
-  center/cover;
-  box-shadow:0 5px 18px #17264b55;
+min-height:175px;
+border:3px solid #f4c23b;
+border-radius:22px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+
+background:
+linear-gradient(#ffffffc9,#ffffffc9),
+url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1400')
+center/cover;
+
+box-shadow:0 5px 18px #17264b55;
 }
 
 .welcome h2{
-  font-size:35px;
-  color:#071b4a;
+font-size:35px;
+color:#071b4a;
 }
 
 .welcome p{
-  font-size:17px;
-  margin:10px;
+font-size:17px;
+margin:10px;
+color:#071b4a;
 }
 
 .gold-btn{
-  display:inline-block;
-  background:linear-gradient(#ffe56c,#f5a800);
-  padding:9px 25px;
-  border-radius:30px;
-  border:2px solid white;
-  color:#111d3d;
-  font-weight:bold;
-  text-decoration:none;
-  cursor:pointer;
-  margin-top:8px;
+display:inline-block;
+background:linear-gradient(#ffe56c,#f5a800);
+padding:9px 25px;
+border-radius:30px;
+border:2px solid white;
+color:#111d3d;
+font-weight:bold;
+text-decoration:none;
+cursor:pointer;
+margin-top:8px;
 }
 
+/* SECTION TITLE */
+
 .section-title{
-  text-align:center;
-  margin:25px 0 15px;
+text-align:center;
+margin:25px 0 15px;
 }
 
 .section-title h2{
-  display:inline-block;
-  background:linear-gradient(90deg,#061538,#123b80,#061538);
-  color:#ffdc4c;
-  border:2px solid gold;
-  border-radius:30px;
-  padding:8px 30px;
+display:inline-block;
+background:linear-gradient(90deg,#061538,#123b80,#061538);
+color:#ffdc4c;
+border:2px solid gold;
+border-radius:30px;
+padding:8px 30px;
 }
+
+/* MAIN GRID */
 
 .main{
-  display:grid;
-  grid-template-columns:1fr 250px;
-  gap:20px;
+display:grid;
+grid-template-columns:1fr 250px;
+gap:20px;
 }
 
+/* CARDS */
+
 .cards{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
 }
 
 .card{
-  min-height:145px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:13px;
-  background:white;
-  border:2px solid #efc34d;
-  border-radius:20px;
-  box-shadow:0 5px 15px #16254c35;
-  transition:.3s;
+min-height:145px;
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px;
+background:white;
+border:2px solid #efc34d;
+border-radius:20px;
+box-shadow:0 5px 15px #16254c35;
+transition:.3s;
 }
 
 .card:hover{
-  transform:translateY(-5px);
+transform:translateY(-5px);
 }
 
 .card.featured{
-  background:linear-gradient(130deg,#ffec9a,#ffb72c);
+background:linear-gradient(130deg,#ffec9a,#ffb72c);
 }
 
 .art{
-  min-width:75px;
-  font-size:55px;
-  text-align:center;
+min-width:65px;
+font-size:48px;
+text-align:center;
 }
 
 .card h3{
-  font-size:21px;
-  color:#071a43;
+font-size:21px;
+color:#071a43;
 }
 
 .card p{
-  color:#26334e;
-  font-size:14px;
-  margin:5px 0;
+color:#26334e;
+font-size:14px;
+margin:5px 0;
 }
 
 .small-btn{
-  display:inline-block;
-  padding:5px 15px;
-  border-radius:25px;
-  background:#06183e;
-  border:2px solid gold;
-  color:#ffdc48;
-  text-decoration:none;
-  font-weight:bold;
+display:inline-block;
+padding:5px 15px;
+border-radius:25px;
+background:#06183e;
+border:2px solid gold;
+color:#ffdc48;
+text-decoration:none;
+font-weight:bold;
 }
 
+/* SIDEBAR */
+
 .sidebar{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
+display:flex;
+flex-direction:column;
+gap:18px;
 }
 
 .sidebox{
-  background:linear-gradient(150deg,#06183f,#124180);
-  border:2px solid gold;
-  border-radius:20px;
-  padding:17px;
-  color:white;
-  box-shadow:0 5px 15px #14244b55;
+background:linear-gradient(150deg,#06183f,#124180);
+border:2px solid gold;
+border-radius:20px;
+padding:17px;
+color:white;
+box-shadow:0 5px 15px #14244b55;
 }
 
 .sidebox h3{
-  text-align:center;
-  color:#ffdc4c;
-  font-size:21px;
-  margin-bottom:12px;
+text-align:center;
+color:#ffdc4c;
+font-size:21px;
+margin-bottom:12px;
 }
 
 .sidebox p{
-  line-height:1.7;
-  font-size:15px;
+line-height:1.7;
+font-size:15px;
 }
 
 .signature{
-  margin-top:15px;
-  font-weight:bold;
+margin-top:15px;
+font-weight:bold;
 }
 
 .quill{
-  text-align:right;
-  font-size:55px;
+text-align:right;
+font-size:45px;
 }
 
+/* SEARCH */
+
 .search{
-  display:flex;
-  gap:10px;
-  max-width:550px;
-  margin:20px auto;
+display:flex;
+gap:10px;
+max-width:550px;
+margin:20px auto;
 }
 
 .search input{
-  flex:1;
-  min-width:0;
-  padding:12px;
-  border-radius:25px;
-  border:1px solid gold;
-  font-size:15px;
+flex:1;
+min-width:0;
+padding:12px;
+border-radius:25px;
+border:1px solid gold;
+font-size:15px;
+font-family:inherit;
 }
 
+/* FOOTER */
+
 footer{
-  background:#06132f;
-  color:white;
-  text-align:center;
-  padding:22px;
-  border-top:3px solid gold;
-  margin-top:25px;
+background:#06132f;
+color:white;
+text-align:center;
+padding:22px;
+border-top:3px solid gold;
+margin-top:25px;
 }
 
 footer strong{
-  color:#ffdc48;
+color:#ffdc48;
 }
 
 /* =================================
-   10 THEMES SYSTEM
+   10 THEMES
 ================================= */
 
-/* PINK THEME */
 body[data-theme="pink"]{
-  background:#ffe4f1;
-  color:#72134d;
+background:#ffe4f1;
 }
+
 body[data-theme="pink"] nav,
-body[data-theme="pink"] footer{
-  background:linear-gradient(90deg,#83104e,#d63384,#83104e);
+body[data-theme="pink"] footer,
+body[data-theme="pink"] .sidebox{
+background:#a21caf;
 }
+
 body[data-theme="pink"] .card{
-  background:#fff0f7;
-  border-color:#ec4899;
+background:#fff0f7;
+border-color:#ec4899;
 }
+
 body[data-theme="pink"] .card h3,
 body[data-theme="pink"] .card p{
-  color:#83104e;
-}
-body[data-theme="pink"] .sidebox{
-  background:linear-gradient(150deg,#83104e,#db2777);
-}
-body[data-theme="pink"] .section-title h2{
-  background:linear-gradient(90deg,#83104e,#db2777);
+color:#83104e;
 }
 
-/* DARK THEME */
 body[data-theme="dark"]{
-  background:#080d1c;
-  color:white;
+background:#080d1c;
+color:white;
 }
+
 body[data-theme="dark"] nav,
 body[data-theme="dark"] footer{
-  background:#020617;
+background:#020617;
 }
+
 body[data-theme="dark"] .card{
-  background:#17233d;
-  border-color:#64748b;
+background:#17233d;
+border-color:#64748b;
 }
+
 body[data-theme="dark"] .card h3,
 body[data-theme="dark"] .card p{
-  color:white;
+color:white;
 }
+
 body[data-theme="dark"] .welcome{
-  background:linear-gradient(#111827d9,#111827d9),url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1400') center/cover;
+background:#111827;
 }
+
 body[data-theme="dark"] .welcome h2,
 body[data-theme="dark"] .welcome p{
-  color:white;
+color:white;
 }
+
 body[data-theme="dark"] .sidebox{
-  background:#172554;
-}
-body[data-theme="dark"] .section-title h2{
-  background:#172554;
+background:#172554;
 }
 
-/* BLUE THEME */
 body[data-theme="blue"]{
-  background:#dbeafe;
-  color:#102c64;
+background:#dbeafe;
 }
+
 body[data-theme="blue"] nav,
-body[data-theme="blue"] footer{
-  background:linear-gradient(90deg,#082f80,#2563eb,#082f80);
-}
-body[data-theme="blue"] .card{
-  background:#eff6ff;
-  border-color:#2563eb;
-}
-body[data-theme="blue"] .card h3,
-body[data-theme="blue"] .card p{
-  color:#123778;
-}
+body[data-theme="blue"] footer,
 body[data-theme="blue"] .sidebox{
-  background:linear-gradient(150deg,#082f80,#2563eb);
-}
-body[data-theme="blue"] .section-title h2{
-  background:#123e91;
+background:#123e91;
 }
 
-/* GREEN THEME */
+body[data-theme="blue"] .card{
+background:#eff6ff;
+border-color:#2563eb;
+}
+
 body[data-theme="green"]{
-  background:#dcfce7;
-  color:#14532d;
+background:#dcfce7;
 }
+
 body[data-theme="green"] nav,
-body[data-theme="green"] footer{
-  background:linear-gradient(90deg,#064e3b,#16a34a,#064e3b);
-}
-body[data-theme="green"] .card{
-  background:#f0fdf4;
-  border-color:#22c55e;
-}
-body[data-theme="green"] .card h3,
-body[data-theme="green"] .card p{
-  color:#14532d;
-}
+body[data-theme="green"] footer,
 body[data-theme="green"] .sidebox{
-  background:linear-gradient(150deg,#064e3b,#16a34a);
-}
-body[data-theme="green"] .section-title h2{
-  background:#065f46;
+background:#065f46;
 }
 
-/* PURPLE THEME */
+body[data-theme="green"] .card{
+background:#f0fdf4;
+border-color:#22c55e;
+}
+
 body[data-theme="purple"]{
-  background:#f3e8ff;
-  color:#581c87;
+background:#f3e8ff;
 }
+
 body[data-theme="purple"] nav,
-body[data-theme="purple"] footer{
-  background:linear-gradient(90deg,#581c87,#9333ea,#581c87);
-}
-body[data-theme="purple"] .card{
-  background:#faf5ff;
-  border-color:#a855f7;
-}
-body[data-theme="purple"] .card h3,
-body[data-theme="purple"] .card p{
-  color:#581c87;
-}
+body[data-theme="purple"] footer,
 body[data-theme="purple"] .sidebox{
-  background:linear-gradient(150deg,#581c87,#9333ea);
-}
-body[data-theme="purple"] .section-title h2{
-  background:#6b21a8;
+background:#6b21a8;
 }
 
-/* OCEAN THEME */
+body[data-theme="purple"] .card{
+background:#faf5ff;
+border-color:#a855f7;
+}
+
 body[data-theme="ocean"]{
-  background:#cffafe;
-  color:#164e63;
+background:#cffafe;
 }
+
 body[data-theme="ocean"] nav,
-body[data-theme="ocean"] footer{
-  background:linear-gradient(90deg,#164e63,#0891b2,#164e63);
-}
-body[data-theme="ocean"] .card{
-  background:#ecfeff;
-  border-color:#06b6d4;
-}
-body[data-theme="ocean"] .card h3,
-body[data-theme="ocean"] .card p{
-  color:#164e63;
-}
+body[data-theme="ocean"] footer,
 body[data-theme="ocean"] .sidebox{
-  background:linear-gradient(150deg,#164e63,#0891b2);
-}
-body[data-theme="ocean"] .section-title h2{
-  background:#155e75;
+background:#155e75;
 }
 
-/* SUNSET THEME */
+body[data-theme="ocean"] .card{
+background:#ecfeff;
+border-color:#06b6d4;
+}
+
 body[data-theme="sunset"]{
-  background:#ffedd5;
-  color:#7c2d12;
+background:#ffedd5;
 }
+
 body[data-theme="sunset"] nav,
-body[data-theme="sunset"] footer{
-  background:linear-gradient(90deg,#9a3412,#ea580c,#9a3412);
-}
-body[data-theme="sunset"] .card{
-  background:#fff7ed;
-  border-color:#fb923c;
-}
-body[data-theme="sunset"] .card h3,
-body[data-theme="sunset"] .card p{
-  color:#7c2d12;
-}
+body[data-theme="sunset"] footer,
 body[data-theme="sunset"] .sidebox{
-  background:linear-gradient(150deg,#9a3412,#ea580c);
-}
-body[data-theme="sunset"] .section-title h2{
-  background:#9a3412;
+background:#9a3412;
 }
 
-/* ROSE THEME */
+body[data-theme="sunset"] .card{
+background:#fff7ed;
+border-color:#fb923c;
+}
+
 body[data-theme="rose"]{
-  background:#ffe4e6;
-  color:#881337;
+background:#ffe4e6;
 }
+
 body[data-theme="rose"] nav,
-body[data-theme="rose"] footer{
-  background:linear-gradient(90deg,#881337,#e11d48,#881337);
-}
-body[data-theme="rose"] .card{
-  background:#fff1f2;
-  border-color:#fb7185;
-}
-body[data-theme="rose"] .card h3,
-body[data-theme="rose"] .card p{
-  color:#881337;
-}
+body[data-theme="rose"] footer,
 body[data-theme="rose"] .sidebox{
-  background:linear-gradient(150deg,#881337,#e11d48);
-}
-body[data-theme="rose"] .section-title h2{
-  background:#9f1239;
+background:#9f1239;
 }
 
-/* SEPIA THEME */
+body[data-theme="rose"] .card{
+background:#fff1f2;
+border-color:#fb7185;
+}
+
 body[data-theme="sepia"]{
-  background:#f5e6c8;
-  color:#654321;
-}
-body[data-theme="sepia"] nav,
-body[data-theme="sepia"] footer{
-  background:linear-gradient(90deg,#654321,#9a7040,#654321);
-}
-body[data-theme="sepia"] .card{
-  background:#fff8e7;
-  border-color:#b08955;
-}
-body[data-theme="sepia"] .card h3,
-body[data-theme="sepia"] .card p{
-  color:#654321;
-}
-body[data-theme="sepia"] .sidebox{
-  background:linear-gradient(150deg,#654321,#9a7040);
-}
-body[data-theme="sepia"] .section-title h2{
-  background:#654321;
+background:#f5e6c8;
 }
 
-/* LIGHT THEME */
+body[data-theme="sepia"] nav,
+body[data-theme="sepia"] footer,
+body[data-theme="sepia"] .sidebox{
+background:#654321;
+}
+
+body[data-theme="sepia"] .card{
+background:#fff8e7;
+border-color:#b08955;
+}
+
 body[data-theme="light"]{
-  background:#ffffff;
-  color:#1e293b;
+background:#ffffff;
 }
+
 body[data-theme="light"] nav,
-body[data-theme="light"] footer{
-  background:linear-gradient(90deg,#334155,#64748b,#334155);
-}
-body[data-theme="light"] .card{
-  background:#f8fafc;
-  border-color:#94a3b8;
-}
-body[data-theme="light"] .card h3,
-body[data-theme="light"] .card p{
-  color:#1e293b;
-}
+body[data-theme="light"] footer,
 body[data-theme="light"] .sidebox{
-  background:linear-gradient(150deg,#334155,#64748b);
+background:#334155;
 }
-body[data-theme="light"] .section-title h2{
-  background:#334155;
+
+body[data-theme="light"] .card{
+background:#f8fafc;
+border-color:#94a3b8;
 }
+
+/* RESPONSIVE */
 
 @media(max-width:1050px){
-  .cards{
-    grid-template-columns:repeat(2,1fr);
-  }
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+
 }
 
 @media(max-width:750px){
-  .main{
-    grid-template-columns:1fr;
-  }
 
-  .sidebar{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-  }
+.main{
+grid-template-columns:1fr;
+}
 
-  nav{
-    justify-content:flex-start;
-    overflow-x:auto;
-    flex-wrap:nowrap;
-  }
+.sidebar{
+display:grid;
+grid-template-columns:1fr 1fr;
+}
 
-  nav a{
-    white-space:nowrap;
-  }
+nav{
+justify-content:flex-start;
+overflow-x:auto;
+flex-wrap:nowrap;
+}
+
 }
 
 @media(max-width:480px){
-  .cards{
-    grid-template-columns:1fr;
-  }
 
-  .sidebar{
-    grid-template-columns:1fr;
-  }
-
-  header h1{
-    font-size:35px;
-  }
-
-  .welcome h2{
-    font-size:25px;
-  }
+.cards{
+grid-template-columns:1fr;
 }
+
+.sidebar{
+grid-template-columns:1fr;
+}
+
+header h1{
+font-size:35px;
+}
+
+.logo{
+width:150px;
+height:150px;
+}
+
+.welcome h2{
+font-size:25px;
+}
+
+}
+
 </style>
+
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header id="home">
 
-<button class="theme-toggle" type="button" onclick="toggleThemePanel()" aria-expanded="false" aria-controls="themePanel">
-  🎨 Theme 
+<button class="theme-toggle"
+onclick="toggleThemePanel()">
+
+🎨 Theme
+
 </button>
+
+<!-- THEME PANEL -->
 
 <div class="theme" id="themePanel">
 
-<h3>🎨  Theme छान्नुहोस्</h3>
+<h3>🎨 Theme छान्नुहोस्</h3>
 
 <button onclick="setTheme('pink')" data-value="pink">🌸 Pink</button>
 
@@ -697,63 +660,102 @@ body[data-theme="light"] .section-title h2{
 
 </div>
 
-<div class="logo">
-AJ नेपाली<br>साहित्य
-</div>
+<!-- YOUR PHOTO LOGO -->
+
+<img
+src="./logo(4).png"
+alt="AJ नेपाली साहित्य Logo"
+class="logo"
+>
 
 <h1>AJ नेपाली साहित्य</h1>
 
 <div class="tagline">
+
 नेपाली भाषा, साहित्य, संस्कृति र सिर्जनाको डिजिटल संसार
+
 </div>
 
 <p>पढौँ ◆ लेखौँ ◆ सिकौँ ◆ सिर्जना गरौँ</p>
 
 </header>
 
+<!-- NAVIGATION -->
+
 <nav>
+
 <a href="#home">🏠 गृहपृष्ठ</a>
+
 <a href="katha.html">📚 कथा</a>
+
 <a href="kabita.html">📝 कविता</a>
+
 <a href="nibandha.html">📜 निबन्ध</a>
+
 <a href="bal-sahitya.html">📖 बाल साहित्य</a>
+
 <a href="jivani.html">👤 जीवनी</a>
+
 <a href="hanuman-chalisa.html">🙏 हनुमान चालीसा</a>
+
 <a href="ramayan.html">🛕 रामायण</a>
+
 <a href="upanyasa.html">📝 उपन्यास</a>
-<a href="Byakarana.htm">📝नेपाली व्याकरण</a>
+
+<a href="Byakarana.htm">📚 नेपाली व्याकरण</a>
 
 </nav>
+
+<!-- MAIN CONTENT -->
 
 <div class="container">
 
 <section class="welcome">
+
 <div>
+
 <h2>🙏 AJ नेपाली साहित्यमा स्वागत छ</h2>
 
 <p>
+
 नेपाली भाषा, साहित्य, संस्कृति र सिर्जनालाई
 डिजिटल माध्यमबाट सबै पाठकसम्म पुर्‍याउने
 हाम्रो सानो प्रयास !
+
 </p>
 
 <a href="#sections" class="gold-btn">
+
 पढ्न सुरु गर्नुहोस् ➜
+
 </a>
+
 </div>
+
 </section>
 
+<!-- SEARCH -->
+
 <div class="search">
-<input type="text" id="searchInput"
-placeholder="साहित्यको विभाग खोज्नुहोस्...">
+
+<input
+type="text"
+id="searchInput"
+placeholder="साहित्यको विभाग खोज्नुहोस्..."
+>
 
 <button class="gold-btn" onclick="searchCards()">
+
 खोज्नुहोस्
+
 </button>
+
 </div>
 
 <div class="section-title" id="sections">
+
 <h2>📖 साहित्यका मुख्य विभागहरू 📖</h2>
+
 </div>
 
 <div class="main">
@@ -762,167 +764,288 @@ placeholder="साहित्यको विभाग खोज्नुह�
 
 <div class="cards" id="cards">
 
-<div class="card" id="katha.html" data-name="कथा">
+<!-- STORY -->
+
+<div class="card" data-name="कथा">
+
 <div class="art">📖</div>
+
 <div>
+
 <h3>कथा</h3>
+
 <p>मनोरञ्जन र सन्देशयुक्त कथाहरू।</p>
+
 <a href="katha.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
 </div>
 
-<div class="card" id="kabita.html" data-name="कविता">
+</div>
+
+<!-- POEM -->
+
+<div class="card" data-name="कविता">
+
 <div class="art">🪶</div>
+
 <div>
+
 <h3>कविता</h3>
+
 <p>भावना र जीवनका विविध कविता।</p>
+
 <a href="kabita.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
 </div>
 
-<div class="card" id="nibandha.html" data-name="निबन्ध">
+</div>
+
+<!-- ESSAY -->
+
+<div class="card" data-name="निबन्ध">
+
 <div class="art">📜</div>
+
 <div>
+
 <h3>निबन्ध</h3>
+
 <p>शिक्षा, समाज र जीवनका विषयमा निबन्ध।</p>
+
 <a href="nibandha.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
 </div>
 
-<div class="card" id="bal-sahitya.html" data-name="बाल साहित्य">
+</div>
+
+<!-- CHILDREN -->
+
+<div class="card" data-name="बाल साहित्य">
+
 <div class="art">👦📘</div>
+
 <div>
+
 <h3>बाल साहित्य</h3>
+
 <p>बालबालिकाका लागि रमाइला कथा, कविता र ज्ञान।</p>
+
 <a href="bal-sahitya.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
 </div>
 
-<div class="card" id="jivani.html" data-name="जीवनी">
+</div>
+
+<!-- BIOGRAPHY -->
+
+<div class="card" data-name="जीवनी">
+
 <div class="art">👨🏻‍🏫</div>
+
 <div>
+
 <h3>जीवनी</h3>
+
 <p>महान व्यक्तित्वहरूको प्रेरणादायी जीवनकथा।</p>
+
 <a href="jivani.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
 </div>
 
-<div class="card" id="hanuman-chalisa.html" data-name="हनुमान चालीसा">
+</div>
+
+<!-- HANUMAN CHALISA -->
+
+<div class="card" data-name="हनुमान चालीसा">
+
 <div class="art">🙏</div>
+
 <div>
+
 <h3>हनुमान चालीसा</h3>
+
 <p>भक्ति र शक्तिको पवित्र पाठ।</p>
+
 <a href="hanuman-chalisa.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
 </div>
 
-<div class="card featured" id="ramayan.html" data-name="रामायण">
+</div>
+
+<!-- RAMAYAN -->
+
+<div class="card featured" data-name="रामायण">
+
 <div class="art">🛕</div>
+
 <div>
+
 <h3>रामायण</h3>
+
 <p>आदर्श जीवनका प्रेरणादायी रामायण कथा।</p>
+
 <a href="ramayan.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
 </div>
 
-<div class="card" id="upanyasa.html" data-name="उपन्यास">
-<div class="art">📝</div>
+</div>
+
+<!-- NOVEL -->
+
+<div class="card" data-name="उपन्यास">
+
+<div class="art">📚</div>
+
 <div>
+
 <h3>उपन्यास</h3>
-<p>शिक्षा, समाज र जीवनका विषयमा उपन्यास।</p>
-<a href="nibandha.html" class="small-btn">पढ्नुहोस् ➜</a>
-</div>
+
+<p>समाज, जीवन र मानव सम्बन्धका उपन्यास।</p>
+
+<a href="upanyasa.html" class="small-btn">पढ्नुहोस् ➜</a>
+
 </div>
 
-<div class="card" id="Byakarana.htm" data-name="नेपाली व्याकरण">
-<div class="art">📝</div>
-<div>
-<h3>नेपाली व्याकरण</h3>
-<p>शिक्षा, समाज र जीवनका विषयमा नेपाली व्याकरण सिक्नुहोस्।</p>
-<a href="Byakarana.htm" class="small-btn">पढ्नुहोस् ➜</a>
 </div>
+
+<!-- GRAMMAR -->
+
+<div class="card" data-name="नेपाली व्याकरण">
+
+<div class="art">📝</div>
+
+<div>
+
+<h3>नेपाली व्याकरण</h3>
+
+<p>नेपाली भाषा शुद्ध रूपमा लेख्न र बोल्न सिकौँ।</p>
+
+<a href="Byakarana.htm" class="small-btn">पढ्नुहोस् ➜</a>
+
+</div>
+
+</div>
+
 </div>
 
 <p id="empty" style="display:none;text-align:center;padding:20px">
-मिल्दो विभाग भेटिएन्छ।
+
+मिल्दो विभाग भेटिएन।
+
 </p>
 
 </div>
+
+<!-- SIDEBAR -->
 
 <aside class="sidebar">
 
 <div class="sidebox" id="about">
-<h3>🎯 मेराे उद्देश्य</h3>
+
+<h3>🎯 हाम्रो उद्देश्य</h3>
 
 <p>
+
 नेपाली भाषा र साहित्यको संरक्षण,
 सम्वर्द्धन तथा प्रवर्द्धन गर्नु हाम्रो
 मुख्य उद्देश्य हो।
+
 </p>
 
 <div class="signature">
-— Aayush Jaishi<br>
+
+— Aayush Jaishi
+
+<br>
+
 <small>Founder & Developer</small>
+
 </div>
 
 <div class="quill">🪶</div>
+
 </div>
 
 <div class="sidebox">
+
 <h3>💡 विचार, उद्देश्य र परिचय</h3>
 
-<p>**नेपाली भाषा र साहित्य हाम्रो पहिचान र गौरव हो। नेपाली भाषा, कला, संस्कृति तथा साहित्यको संरक्षण र प्रवर्द्धन गर्दै नयाँ पुस्तामा पठन तथा लेखन संस्कृतिको विकास गर्नु यस वेबसाइटको मुख्य उद्देश्य हो।
+<p>
+
+नेपाली भाषा, कला, संस्कृति तथा साहित्यको
+संरक्षण र प्रवर्द्धन गर्दै नयाँ पुस्तामा
+पठन तथा लेखन संस्कृतिको विकास गर्नु
+यस वेबसाइटको मुख्य उद्देश्य हो।
 
 </p>
 
-<a href="#about" class="gold-btn">थप पढ्नुहोस् ➜</a>
+<a href="#about" class="gold-btn">
+
+थप पढ्नुहोस् ➜
+
+</a>
+
 </div>
 
 </aside>
-</div>
+
 </div>
 
+</div>
+
+<!-- FOOTER -->
+
 <footer>
-🌼 © 2026 AJ NEPALI SAHITYA❤
-&nbsp; | &nbsp;
-Developed by <strong>💖Aayush Jaishi💖</strong>
-&nbsp; | &nbsp;
-<strong>💖जय नेपाल💖 🇳🇵</strong>
+
+🌼 © 2026 AJ NEPALI SAHITYA ❤
+
+<br><br>
+
+Developed by
+
+<strong>💖 Aayush Jaishi 💖</strong>
+
+<br><br>
+
+<strong>💖 जय नेपाल 💖 🇳🇵</strong>
+
 </footer>
+
+<!-- JAVASCRIPT -->
 
 <script>
 
-/* THEME CHANGE SYSTEM */
+/* THEME PANEL */
 
 function toggleThemePanel(){
-  const panel=document.getElementById('themePanel');
-  const button=document.querySelector('.theme-toggle');
-  const isOpen=panel.classList.toggle('show');
-  button.setAttribute('aria-expanded',String(isOpen));
+
+const panel=document.getElementById('themePanel');
+
+panel.classList.toggle('show');
+
 }
+
+/* CHANGE THEME */
 
 function setTheme(theme){
 
-  document.body.setAttribute('data-theme',theme);
+document.body.setAttribute('data-theme',theme);
 
-  localStorage.setItem('ajTheme',theme);
+localStorage.setItem('ajTheme',theme);
 
-  document.querySelectorAll('.theme button').forEach(button=>{
-    button.classList.remove('active');
+document.querySelectorAll('.theme button').forEach(button=>{
 
-    if(button.dataset.value===theme){
-      button.classList.add('active');
-    }
-  });
+button.classList.remove('active');
 
-  const panel=document.getElementById('themePanel');
-  const toggleButton=document.querySelector('.theme-toggle');
-  if(panel){
-    panel.classList.remove('show');
-  }
-  if(toggleButton){
-    toggleButton.setAttribute('aria-expanded','false');
-  }
+if(button.dataset.value===theme){
+
+button.classList.add('active');
+
+}
+
+});
+
+document.getElementById('themePanel').classList.remove('show');
 
 }
 
@@ -930,61 +1053,74 @@ function setTheme(theme){
 
 window.addEventListener('DOMContentLoaded',()=>{
 
-  const savedTheme=localStorage.getItem('ajTheme') || 'light';
+const savedTheme=localStorage.getItem('ajTheme') || 'light';
 
-  setTheme(savedTheme);
+setTheme(savedTheme);
 
 });
 
+/* SEARCH SYSTEM */
 
 function searchCards(){
 
-  let input=document.getElementById('searchInput')
-    .value.toLowerCase().trim();
+let input=document.getElementById('searchInput')
+.value.toLowerCase().trim();
 
-  let cards=document.querySelectorAll('.card');
-  let count=0;
+let cards=document.querySelectorAll('.card');
 
-  cards.forEach(card=>{
+let count=0;
 
-    let name=(card.innerText+' '+card.dataset.name).toLowerCase();
+cards.forEach(card=>{
 
-    if(name.includes(input)){
-      card.style.display='flex';
-      count++;
-    }else{
-      card.style.display='none';
-    }
+let name=(card.innerText+' '+card.dataset.name)
+.toLowerCase();
 
-  });
+if(name.includes(input)){
 
-  document.getElementById('empty').style.display=
-    count===0?'block':'none';
+card.style.display='flex';
+
+count++;
+
+}else{
+
+card.style.display='none';
 
 }
+
+});
+
+document.getElementById('empty').style.display=
+
+count===0?'block':'none';
+
+}
+
+/* LIVE SEARCH */
 
 document.getElementById('searchInput')
 .addEventListener('input',searchCards);
 
-</script>
+/* SERVICE WORKER */
 
-<script>
+if("serviceWorker" in navigator){
 
-if ("serviceWorker" in navigator) {
+window.addEventListener("load",()=>{
 
-  window.addEventListener("load", () => {
+navigator.serviceWorker.register("./service-worker.js")
 
-    navigator.serviceWorker.register("./service-worker.js")
+.then(()=>{
 
-      .then(registration => {
-        console.log("Service Worker Registered!");
-      })
+console.log("AJ Service Worker Registered!");
 
-      .catch(error => {
-        console.error("Service Worker Error:", error);
-      });
+})
 
-  });
+.catch(error=>{
+
+console.log("Service Worker Error:",error);
+
+});
+
+});
 
 }
 
