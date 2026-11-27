@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ne">
 <head>
@@ -8,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AJ नेपाली साहित्य</title>
 <link rel="manifest" href="./manifest.json">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap');
 
@@ -21,6 +21,7 @@ body{
   font-family:'Hind Siliguri',sans-serif;
   background:#edf0ff;
   color:#071a43;
+  transition:.4s;
 }
 
 body.dark{
@@ -83,16 +84,43 @@ header p{
   right:15px;
   background:#06183f;
   padding:10px;
-  border-radius:30px;
+  border-radius:20px;
+  max-width:450px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:5px;
+  z-index:5;
+  border:1px solid gold;
+}
+
+.theme h3{
+  width:100%;
+  color:#ffdc4c;
+  font-size:15px;
 }
 
 .theme button{
-  background:none;
+  background:#ffffff20;
   color:white;
-  border:0;
+  border:1px solid #ffffff70;
   cursor:pointer;
-  padding:5px;
-  font-size:15px;
+  padding:5px 10px;
+  font-size:13px;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.theme button:hover{
+  background:#ffdc4c;
+  color:#07152f;
+  transform:scale(1.05);
+}
+
+.theme button.active{
+  background:#ffdc4c;
+  color:#07152f;
+  border:1px solid white;
 }
 
 nav{
@@ -305,6 +333,257 @@ footer strong{
   color:#ffdc48;
 }
 
+/* =================================
+   10 THEMES SYSTEM
+================================= */
+
+/* PINK THEME */
+body[data-theme="pink"]{
+  background:#ffe4f1;
+  color:#72134d;
+}
+body[data-theme="pink"] nav,
+body[data-theme="pink"] footer{
+  background:linear-gradient(90deg,#83104e,#d63384,#83104e);
+}
+body[data-theme="pink"] .card{
+  background:#fff0f7;
+  border-color:#ec4899;
+}
+body[data-theme="pink"] .card h3,
+body[data-theme="pink"] .card p{
+  color:#83104e;
+}
+body[data-theme="pink"] .sidebox{
+  background:linear-gradient(150deg,#83104e,#db2777);
+}
+body[data-theme="pink"] .section-title h2{
+  background:linear-gradient(90deg,#83104e,#db2777);
+}
+
+/* DARK THEME */
+body[data-theme="dark"]{
+  background:#080d1c;
+  color:white;
+}
+body[data-theme="dark"] nav,
+body[data-theme="dark"] footer{
+  background:#020617;
+}
+body[data-theme="dark"] .card{
+  background:#17233d;
+  border-color:#64748b;
+}
+body[data-theme="dark"] .card h3,
+body[data-theme="dark"] .card p{
+  color:white;
+}
+body[data-theme="dark"] .welcome{
+  background:linear-gradient(#111827d9,#111827d9),url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1400') center/cover;
+}
+body[data-theme="dark"] .welcome h2,
+body[data-theme="dark"] .welcome p{
+  color:white;
+}
+body[data-theme="dark"] .sidebox{
+  background:#172554;
+}
+body[data-theme="dark"] .section-title h2{
+  background:#172554;
+}
+
+/* BLUE THEME */
+body[data-theme="blue"]{
+  background:#dbeafe;
+  color:#102c64;
+}
+body[data-theme="blue"] nav,
+body[data-theme="blue"] footer{
+  background:linear-gradient(90deg,#082f80,#2563eb,#082f80);
+}
+body[data-theme="blue"] .card{
+  background:#eff6ff;
+  border-color:#2563eb;
+}
+body[data-theme="blue"] .card h3,
+body[data-theme="blue"] .card p{
+  color:#123778;
+}
+body[data-theme="blue"] .sidebox{
+  background:linear-gradient(150deg,#082f80,#2563eb);
+}
+body[data-theme="blue"] .section-title h2{
+  background:#123e91;
+}
+
+/* GREEN THEME */
+body[data-theme="green"]{
+  background:#dcfce7;
+  color:#14532d;
+}
+body[data-theme="green"] nav,
+body[data-theme="green"] footer{
+  background:linear-gradient(90deg,#064e3b,#16a34a,#064e3b);
+}
+body[data-theme="green"] .card{
+  background:#f0fdf4;
+  border-color:#22c55e;
+}
+body[data-theme="green"] .card h3,
+body[data-theme="green"] .card p{
+  color:#14532d;
+}
+body[data-theme="green"] .sidebox{
+  background:linear-gradient(150deg,#064e3b,#16a34a);
+}
+body[data-theme="green"] .section-title h2{
+  background:#065f46;
+}
+
+/* PURPLE THEME */
+body[data-theme="purple"]{
+  background:#f3e8ff;
+  color:#581c87;
+}
+body[data-theme="purple"] nav,
+body[data-theme="purple"] footer{
+  background:linear-gradient(90deg,#581c87,#9333ea,#581c87);
+}
+body[data-theme="purple"] .card{
+  background:#faf5ff;
+  border-color:#a855f7;
+}
+body[data-theme="purple"] .card h3,
+body[data-theme="purple"] .card p{
+  color:#581c87;
+}
+body[data-theme="purple"] .sidebox{
+  background:linear-gradient(150deg,#581c87,#9333ea);
+}
+body[data-theme="purple"] .section-title h2{
+  background:#6b21a8;
+}
+
+/* OCEAN THEME */
+body[data-theme="ocean"]{
+  background:#cffafe;
+  color:#164e63;
+}
+body[data-theme="ocean"] nav,
+body[data-theme="ocean"] footer{
+  background:linear-gradient(90deg,#164e63,#0891b2,#164e63);
+}
+body[data-theme="ocean"] .card{
+  background:#ecfeff;
+  border-color:#06b6d4;
+}
+body[data-theme="ocean"] .card h3,
+body[data-theme="ocean"] .card p{
+  color:#164e63;
+}
+body[data-theme="ocean"] .sidebox{
+  background:linear-gradient(150deg,#164e63,#0891b2);
+}
+body[data-theme="ocean"] .section-title h2{
+  background:#155e75;
+}
+
+/* SUNSET THEME */
+body[data-theme="sunset"]{
+  background:#ffedd5;
+  color:#7c2d12;
+}
+body[data-theme="sunset"] nav,
+body[data-theme="sunset"] footer{
+  background:linear-gradient(90deg,#9a3412,#ea580c,#9a3412);
+}
+body[data-theme="sunset"] .card{
+  background:#fff7ed;
+  border-color:#fb923c;
+}
+body[data-theme="sunset"] .card h3,
+body[data-theme="sunset"] .card p{
+  color:#7c2d12;
+}
+body[data-theme="sunset"] .sidebox{
+  background:linear-gradient(150deg,#9a3412,#ea580c);
+}
+body[data-theme="sunset"] .section-title h2{
+  background:#9a3412;
+}
+
+/* ROSE THEME */
+body[data-theme="rose"]{
+  background:#ffe4e6;
+  color:#881337;
+}
+body[data-theme="rose"] nav,
+body[data-theme="rose"] footer{
+  background:linear-gradient(90deg,#881337,#e11d48,#881337);
+}
+body[data-theme="rose"] .card{
+  background:#fff1f2;
+  border-color:#fb7185;
+}
+body[data-theme="rose"] .card h3,
+body[data-theme="rose"] .card p{
+  color:#881337;
+}
+body[data-theme="rose"] .sidebox{
+  background:linear-gradient(150deg,#881337,#e11d48);
+}
+body[data-theme="rose"] .section-title h2{
+  background:#9f1239;
+}
+
+/* SEPIA THEME */
+body[data-theme="sepia"]{
+  background:#f5e6c8;
+  color:#654321;
+}
+body[data-theme="sepia"] nav,
+body[data-theme="sepia"] footer{
+  background:linear-gradient(90deg,#654321,#9a7040,#654321);
+}
+body[data-theme="sepia"] .card{
+  background:#fff8e7;
+  border-color:#b08955;
+}
+body[data-theme="sepia"] .card h3,
+body[data-theme="sepia"] .card p{
+  color:#654321;
+}
+body[data-theme="sepia"] .sidebox{
+  background:linear-gradient(150deg,#654321,#9a7040);
+}
+body[data-theme="sepia"] .section-title h2{
+  background:#654321;
+}
+
+/* LIGHT THEME */
+body[data-theme="light"]{
+  background:#ffffff;
+  color:#1e293b;
+}
+body[data-theme="light"] nav,
+body[data-theme="light"] footer{
+  background:linear-gradient(90deg,#334155,#64748b,#334155);
+}
+body[data-theme="light"] .card{
+  background:#f8fafc;
+  border-color:#94a3b8;
+}
+body[data-theme="light"] .card h3,
+body[data-theme="light"] .card p{
+  color:#1e293b;
+}
+body[data-theme="light"] .sidebox{
+  background:linear-gradient(150deg,#334155,#64748b);
+}
+body[data-theme="light"] .section-title h2{
+  background:#334155;
+}
+
 @media(max-width:1050px){
   .cards{
     grid-template-columns:repeat(2,1fr);
@@ -330,6 +609,13 @@ footer strong{
   nav a{
     white-space:nowrap;
   }
+
+  .theme{
+    position:relative;
+    top:auto;
+    right:auto;
+    margin:0 auto 15px;
+  }
 }
 
 @media(max-width:480px){
@@ -348,6 +634,11 @@ footer strong{
   .welcome h2{
     font-size:25px;
   }
+
+  .theme button{
+    font-size:12px;
+    padding:5px 8px;
+  }
 }
 </style>
 </head>
@@ -356,17 +647,30 @@ footer strong{
 
 <header id="home">
 
+<div class="theme">
+
 <h3>🎨 आफ्नो मनपर्ने Theme छान्नुहोस्</h3>
 
-<button class="theme-btn" onclick="setTheme('')">🌸 Pink</button>
+<button onclick="setTheme('pink')" data-value="pink">🌸 Pink</button>
 
-<button class="theme-btn" onclick="setTheme('dark')">🌙 Dark</button>
+<button onclick="setTheme('dark')" data-value="dark">🌙 Dark</button>
 
-<button class="theme-btn" onclick="setTheme('blue')">💙 Blue</button>
+<button onclick="setTheme('blue')" data-value="blue">💙 Blue</button>
 
-<button class="theme-btn" onclick="setTheme('green')">💚 Green</button>
+<button onclick="setTheme('green')" data-value="green">💚 Green</button>
 
-<button class="theme-btn" onclick="setTheme('purple')">💜 Purple</button>
+<button onclick="setTheme('purple')" data-value="purple">💜 Purple</button>
+
+<button onclick="setTheme('ocean')" data-value="ocean">🌊 Ocean</button>
+
+<button onclick="setTheme('sunset')" data-value="sunset">🌅 Sunset</button>
+
+<button onclick="setTheme('rose')" data-value="rose">🌹 Rose</button>
+
+<button onclick="setTheme('sepia')" data-value="sepia">📜 Sepia</button>
+
+<button onclick="setTheme('light')" data-value="light">☀️ Light</button>
+
 </div>
 
 <div class="logo">
@@ -504,7 +808,7 @@ placeholder="साहित्यको विभाग खोज्नुह�
 <p>शिक्षा, समाज र जीवनका विषयमा उपन्यास।</p>
 <a href="nibandha.html" class="small-btn">पढ्नुहोस् ➜</a>
 </div>
-</div> 
+</div>
 
 <div class="card" id="Byakarana.htm" data-name="नेपाली व्याकरण">
 <div class="art">📝</div>
@@ -513,7 +817,7 @@ placeholder="साहित्यको विभाग खोज्नुह�
 <p>शिक्षा, समाज र जीवनका विषयमा नेपाली व्याकरण सिक्नुहोस्।</p>
 <a href="Byakarana.htm" class="small-btn">पढ्नुहोस् ➜</a>
 </div>
-</div> 
+</div>
 
 <p id="empty" style="display:none;text-align:center;padding:20px">
 मिल्दो विभाग भेटिएन्छ।
@@ -567,11 +871,38 @@ Developed by <strong>💖Aayush Jaishi💖</strong>
 </footer>
 
 <script>
+
+/* THEME CHANGE SYSTEM */
+
 function setTheme(theme){
-  document.body.classList.toggle('dark',theme==='dark');
+
+  document.body.setAttribute('data-theme',theme);
+
+  localStorage.setItem('ajTheme',theme);
+
+  document.querySelectorAll('.theme button').forEach(button=>{
+    button.classList.remove('active');
+
+    if(button.dataset.value===theme){
+      button.classList.add('active');
+    }
+  });
+
 }
 
+/* LOAD SAVED THEME */
+
+window.addEventListener('DOMContentLoaded',()=>{
+
+  const savedTheme=localStorage.getItem('ajTheme') || 'light';
+
+  setTheme(savedTheme);
+
+});
+
+
 function searchCards(){
+
   let input=document.getElementById('searchInput')
     .value.toLowerCase().trim();
 
@@ -579,6 +910,7 @@ function searchCards(){
   let count=0;
 
   cards.forEach(card=>{
+
     let name=(card.innerText+' '+card.dataset.name).toLowerCase();
 
     if(name.includes(input)){
@@ -587,29 +919,40 @@ function searchCards(){
     }else{
       card.style.display='none';
     }
+
   });
 
   document.getElementById('empty').style.display=
     count===0?'block':'none';
+
 }
 
 document.getElementById('searchInput')
 .addEventListener('input',searchCards);
+
 </script>
+
 <script>
+
 if ("serviceWorker" in navigator) {
+
   window.addEventListener("load", () => {
+
     navigator.serviceWorker.register("./service-worker.js")
+
       .then(registration => {
         console.log("Service Worker Registered!");
       })
+
       .catch(error => {
         console.error("Service Worker Error:", error);
       });
-  });
-}
-</script>
 
+  });
+
+}
+
+</script>
 
 </body>
 </html>
