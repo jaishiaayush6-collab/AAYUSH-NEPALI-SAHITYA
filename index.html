@@ -8,1119 +8,1264 @@
 
 <title>AJ नेपाली साहित्य</title>
 
-<link rel="manifest" href="./manifest.json">
+<meta name="description"
+content="AJ नेपाली साहित्य - नेपाली भाषा, साहित्य र संस्कृतिको डिजिटल संसार।">
 
-<meta name="theme-color" content="#061538">
+<link rel="icon" href="logo(5).png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
-*{
+/* =====================
+   THEME SYSTEM
+===================== */
+
+:root {
+--primary:#062c58;
+--secondary:#0756a5;
+--accent:#ffc629;
+--background:#eef6ff;
+--card:#ffffff;
+--text:#102e55;
+--muted:#62758e;
+}
+
+[data-theme="dark"] {
+--primary:#071525;
+--secondary:#183d65;
+--background:#101b2a;
+--card:#1b2b40;
+--text:#ffffff;
+--muted:#cbd5e1;
+}
+
+[data-theme="pink"] {
+--primary:#831843;
+--secondary:#db2777;
+--accent:#ffafd5;
+--background:#fff0f7;
+--card:#ffffff;
+--text:#50152f;
+}
+
+[data-theme="green"] {
+--primary:#14532d;
+--secondary:#15803d;
+--background:#effcf2;
+--card:#ffffff;
+--text:#14532d;
+}
+
+[data-theme="purple"] {
+--primary:#4c1d95;
+--secondary:#7c3aed;
+--background:#f5f0ff;
+--card:#ffffff;
+--text:#32146c;
+}
+
+[data-theme="orange"] {
+--primary:#7c2d12;
+--secondary:#ea580c;
+--background:#fff7ed;
+--card:#ffffff;
+--text:#57220c;
+}
+
+[data-theme="ocean"] {
+--primary:#164e63;
+--secondary:#0891b2;
+--background:#ecfeff;
+--card:#ffffff;
+--text:#164e63;
+}
+
+[data-theme="red"] {
+--primary:#7f1d1d;
+--secondary:#dc2626;
+--background:#fff1f1;
+--card:#ffffff;
+--text:#501010;
+}
+
+[data-theme="forest"] {
+--primary:#365314;
+--secondary:#65a30d;
+--background:#f7fee7;
+--card:#ffffff;
+--text:#283b10;
+}
+
+[data-theme="royal"] {
+--primary:#172554;
+--secondary:#1d4ed8;
+--accent:#facc15;
+--background:#eff6ff;
+--card:#ffffff;
+--text:#172554;
+}
+
+
+/* =====================
+   GLOBAL
+===================== */
+
+* {
 margin:0;
 padding:0;
 box-sizing:border-box;
 }
 
-body{
+html {
+scroll-behavior:smooth;
+}
+
+body {
 font-family:'Hind Siliguri',sans-serif;
-background:#edf0ff;
-color:#071a43;
-transition:.4s;
-}
-
-/* HEADER */
-
-header{
-min-height:390px;
-text-align:center;
-padding:25px 15px;
-color:white;
-
-background:
-linear-gradient(#00143b80,#00143b75),
-url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1800')
-center/cover;
-
-position:relative;
-}
-
-/* MAIN LOGO */
-
-.logo{
-width:175px;
-height:175px;
-display:block;
-margin:10px auto;
-object-fit:contain;
-object-position:center;
-border:none;
-border-radius:0;
-background:transparent;
-filter:drop-shadow(0 5px 12px #0008);
-transition:.4s;
-}
-
-.logo:hover{
-transform:scale(1.05);
-}
-
-header h1{
-font-size:clamp(35px,5vw,60px);
-color:#ffcc25;
-text-shadow:3px 4px 5px black;
-margin-top:5px;
-}
-
-.tagline{
-display:inline-block;
-padding:7px 25px;
-background:linear-gradient(90deg,#f4a900,#ffe28a,#f4a900);
-border-radius:30px;
-color:#101d3c;
-font-weight:bold;
-margin:10px;
-}
-
-header p{
-font-size:18px;
-font-weight:bold;
-}
-
-/* THEME BUTTON */
-
-.theme-toggle{
-position:absolute;
-top:15px;
-left:15px;
-background:#06183f;
-color:#ffdc4c;
-border:2px solid gold;
-border-radius:25px;
-padding:9px 15px;
-font-family:inherit;
-font-size:14px;
-font-weight:bold;
-cursor:pointer;
-z-index:20;
-}
-
-/* THEME PANEL */
-
-.theme{
-position:absolute;
-top:62px;
-left:15px;
-width:min(300px,calc(100% - 30px));
-background:#06183f;
-padding:12px;
-border-radius:18px;
-display:none;
-grid-template-columns:repeat(2,1fr);
-gap:7px;
-z-index:30;
-border:1px solid gold;
-box-shadow:0 6px 18px #0006;
-}
-
-.theme.show{
-display:grid;
-}
-
-.theme h3{
-grid-column:1/-1;
-color:#ffdc4c;
-text-align:center;
-}
-
-.theme button{
-background:#ffffff20;
-color:white;
-border:1px solid #ffffff70;
-cursor:pointer;
-padding:8px;
-border-radius:20px;
-font-family:inherit;
-}
-
-.theme button.active{
-background:#ffdc4c;
-color:#07152f;
-}
-
-/* NAVIGATION */
-
-nav{
-background:linear-gradient(90deg,#061538,#123c82,#061538);
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-padding:12px;
-position:sticky;
-top:0;
-z-index:10;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-padding:10px 14px;
-font-weight:bold;
-border-radius:25px;
-white-space:nowrap;
-}
-
-nav a:hover{
-background:#ffffff30;
-color:#ffda45;
-}
-
-/* CONTAINER */
-
-.container{
-max-width:1500px;
-margin:auto;
-padding:20px;
-}
-
-/* WELCOME */
-
-.welcome{
-min-height:175px;
-border:3px solid #f4c23b;
-border-radius:22px;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:25px;
-
-background:
-linear-gradient(#ffffffc9,#ffffffc9),
-url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1400')
-center/cover;
-
-box-shadow:0 5px 18px #17264b55;
-}
-
-.welcome h2{
-font-size:35px;
-color:#071b4a;
-}
-
-.welcome p{
-font-size:17px;
-margin:10px;
-color:#071b4a;
-}
-
-.gold-btn{
-display:inline-block;
-background:linear-gradient(#ffe56c,#f5a800);
-padding:9px 25px;
-border-radius:30px;
-border:2px solid white;
-color:#111d3d;
-font-weight:bold;
-text-decoration:none;
-cursor:pointer;
-margin-top:8px;
-}
-
-/* SECTION TITLE */
-
-.section-title{
-text-align:center;
-margin:25px 0 15px;
-}
-
-.section-title h2{
-display:inline-block;
-background:linear-gradient(90deg,#061538,#123b80,#061538);
-color:#ffdc4c;
-border:2px solid gold;
-border-radius:30px;
-padding:8px 30px;
-}
-
-/* MAIN GRID */
-
-.main{
-display:grid;
-grid-template-columns:1fr 250px;
-gap:20px;
-}
-
-/* CARDS */
-
-.cards{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:13px;
-}
-
-.card{
-min-height:145px;
-display:flex;
-align-items:center;
-gap:12px;
-padding:13px;
-background:white;
-border:2px solid #efc34d;
-border-radius:20px;
-box-shadow:0 5px 15px #16254c35;
+background:var(--background);
+color:var(--text);
 transition:.3s;
 }
 
-.card:hover{
-transform:translateY(-5px);
-}
-
-.card.featured{
-background:linear-gradient(130deg,#ffec9a,#ffb72c);
-}
-
-.art{
-min-width:65px;
-font-size:48px;
-text-align:center;
-}
-
-.card h3{
-font-size:21px;
-color:#071a43;
-}
-
-.card p{
-color:#26334e;
-font-size:14px;
-margin:5px 0;
-}
-
-.small-btn{
-display:inline-block;
-padding:5px 15px;
-border-radius:25px;
-background:#06183e;
-border:2px solid gold;
-color:#ffdc48;
+a {
 text-decoration:none;
-font-weight:bold;
+color:inherit;
 }
 
-/* SIDEBAR */
 
-.sidebar{
+/* =====================
+   TOP BAR
+===================== */
+
+.topbar {
+background:#031c3b;
+color:white;
+padding:10px 3%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:15px;
+}
+
+.topbar span {
+color:#ffce35;
+font-weight:700;
+}
+
+.topbar-right {
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.theme-select {
+background:#092d55;
+color:white;
+border:1px solid #ffffff70;
+padding:7px 12px;
+border-radius:20px;
+outline:none;
+font-family:inherit;
+cursor:pointer;
+}
+
+.theme-select option {
+background:#092d55;
+color:white;
+}
+
+
+/* =====================
+   HEADER
+===================== */
+
+header {
+background:var(--card);
+padding:12px 4%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+box-shadow:0 3px 15px #0001;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.brand {
+display:flex;
+align-items:center;
+gap:13px;
+}
+
+.brand img {
+width:85px;
+height:85px;
+object-fit:contain;
+border-radius:50%;
+border:3px solid var(--accent);
+}
+
+.brand h1 {
+font-size:32px;
+font-weight:800;
+color:var(--primary);
+}
+
+.brand h1 span {
+color:#e62939;
+}
+
+.brand p {
+font-size:14px;
+color:var(--muted);
+}
+
+.menu-btn {
+display:none;
+background:var(--primary);
+color:white;
+border:none;
+padding:9px 14px;
+border-radius:8px;
+font-size:23px;
+cursor:pointer;
+}
+
+
+/* =====================
+   NAVIGATION
+===================== */
+
+nav {
+background:var(--card);
+padding:8px 2%;
+}
+
+nav ul {
+display:flex;
+justify-content:center;
+align-items:center;
+list-style:none;
+flex-wrap:wrap;
+}
+
+nav a {
 display:flex;
 flex-direction:column;
-gap:18px;
+align-items:center;
+padding:10px 13px;
+font-size:14px;
+font-weight:600;
+color:var(--primary);
+border-radius:10px;
+transition:.3s;
 }
 
-.sidebox{
-background:linear-gradient(150deg,#06183f,#124180);
-border:2px solid gold;
-border-radius:20px;
-padding:17px;
-color:white;
-box-shadow:0 5px 15px #14244b55;
+nav a .nav-icon {
+font-size:23px;
+margin-bottom:3px;
 }
 
-.sidebox h3{
-text-align:center;
-color:#ffdc4c;
-font-size:21px;
-margin-bottom:12px;
+nav a:hover {
+background:#e7f1ff;
+color:#0756a5;
+transform:translateY(-3px);
 }
 
-.sidebox p{
-line-height:1.7;
-font-size:15px;
-}
 
-.signature{
-margin-top:15px;
-font-weight:bold;
-}
+/* =====================
+   HERO BACKGROUND
+===================== */
 
-.quill{
-text-align:right;
-font-size:45px;
-}
-
-/* SEARCH */
-
-.search{
+.hero {
+position:relative;
+min-height:550px;
+padding:35px 20px 55px;
 display:flex;
-gap:10px;
-max-width:550px;
-margin:20px auto;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+
+background:
+linear-gradient(
+rgba(0,35,76,.28),
+rgba(0,35,76,.45)
+),
+url("https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=2000&q=90");
+
+background-position:center;
+background-size:cover;
+background-repeat:no-repeat;
 }
 
-.search input{
+.hero::before {
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+90deg,
+rgba(0,27,61,.2),
+rgba(0,68,135,.15),
+rgba(0,27,61,.2)
+);
+}
+
+.hero-content {
+position:relative;
+z-index:2;
+width:100%;
+max-width:950px;
+}
+
+.hero-logo {
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:contain;
+background:white;
+border:5px solid #ffc629;
+box-shadow:0 5px 25px #0007;
+}
+
+.hero h1 {
+font-size:57px;
+font-weight:800;
+color:#ffcf37;
+text-shadow:2px 4px 8px #000;
+margin-top:8px;
+}
+
+.hero h2 {
+font-size:24px;
+color:white;
+margin-top:5px;
+text-shadow:1px 2px 5px #000;
+}
+
+.hero-motto {
+display:inline-block;
+margin-top:15px;
+background:#ffc629;
+color:#082c56;
+padding:9px 35px;
+border-radius:30px;
+font-weight:800;
+font-size:19px;
+box-shadow:0 4px 12px #0004;
+}
+
+
+/* =====================
+   WELCOME BOX
+===================== */
+
+.welcome-box {
+position:relative;
+z-index:3;
+width:90%;
+max-width:760px;
+margin:25px auto 0;
+background:#ffffffed;
+color:#07366c;
+padding:17px 25px;
+border-radius:18px;
+border:3px double #eabf43;
+box-shadow:0 8px 25px #0003;
+}
+
+.welcome-box h2 {
+font-size:27px;
+margin-bottom:5px;
+}
+
+.welcome-box p {
+font-size:16px;
+line-height:1.8;
+}
+
+
+/* =====================
+   SEARCH
+===================== */
+
+.search-box {
+position:relative;
+z-index:3;
+width:90%;
+max-width:650px;
+display:flex;
+align-items:center;
+background:white;
+padding:6px;
+margin:20px auto 0;
+border-radius:50px;
+border:2px solid #0756a5;
+box-shadow:0 5px 15px #0003;
+}
+
+.search-box input {
 flex:1;
 min-width:0;
-padding:12px;
-border-radius:25px;
-border:1px solid gold;
+border:none;
+outline:none;
+padding:12px 18px;
 font-size:15px;
+color:#173b66;
+background:transparent;
+}
+
+.search-box button {
+background:#0756a5;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:30px;
 font-family:inherit;
+font-size:15px;
+cursor:pointer;
 }
 
-/* FOOTER */
 
-footer{
-background:#06132f;
-color:white;
+/* =====================
+   DEPARTMENTS
+===================== */
+
+.departments {
+padding:28px 3% 35px;
+}
+
+.section-heading {
 text-align:center;
-padding:22px;
-border-top:3px solid gold;
-margin-top:25px;
+margin-bottom:25px;
 }
 
-footer strong{
-color:#ffdc48;
+.section-heading h2 {
+font-size:31px;
+color:var(--primary);
+display:inline-block;
+padding:5px 25px;
+border-bottom:3px solid var(--accent);
 }
 
-/* =================================
-   10 THEMES
-================================= */
-
-body[data-theme="pink"]{
-background:#ffe4f1;
+.section-heading p {
+color:var(--muted);
+margin-top:7px;
 }
 
-body[data-theme="pink"] nav,
-body[data-theme="pink"] footer,
-body[data-theme="pink"] .sidebox{
-background:#a21caf;
+.category-grid {
+display:grid;
+grid-template-columns:repeat(9,minmax(0,1fr));
+gap:12px;
 }
 
-body[data-theme="pink"] .card{
-background:#fff0f7;
-border-color:#ec4899;
-}
-
-body[data-theme="pink"] .card h3,
-body[data-theme="pink"] .card p{
-color:#83104e;
-}
-
-body[data-theme="dark"]{
-background:#080d1c;
+.category-card {
+position:relative;
+overflow:hidden;
+min-height:155px;
+border-radius:15px;
+padding:15px 8px;
+text-align:center;
 color:white;
+box-shadow:0 5px 13px #0002;
+transition:.3s;
 }
 
-body[data-theme="dark"] nav,
-body[data-theme="dark"] footer{
-background:#020617;
+.category-card:hover {
+transform:translateY(-8px);
+box-shadow:0 12px 25px #0003;
 }
 
-body[data-theme="dark"] .card{
-background:#17233d;
-border-color:#64748b;
+.category-card::after {
+content:"";
+position:absolute;
+width:130px;
+height:130px;
+border:1px solid #ffffff35;
+border-radius:50%;
+right:-65px;
+top:-65px;
 }
 
-body[data-theme="dark"] .card h3,
-body[data-theme="dark"] .card p{
+.category-card .icon {
+font-size:35px;
+margin-bottom:5px;
+}
+
+.category-card h3 {
+font-size:19px;
+font-weight:800;
+}
+
+.category-card p {
+font-size:12px;
+margin:5px 0 10px;
+line-height:1.5;
+}
+
+.category-card a {
+display:inline-block;
+background:#ffffff30;
+border:1px solid #ffffff80;
 color:white;
+padding:4px 12px;
+border-radius:20px;
+font-size:12px;
 }
 
-body[data-theme="dark"] .welcome{
-background:#111827;
+.category-card a:hover {
+background:white;
+color:#173b66;
 }
 
-body[data-theme="dark"] .welcome h2,
-body[data-theme="dark"] .welcome p{
-color:white;
+.red {background:linear-gradient(145deg,#ff354d,#a90034);}
+.blue {background:linear-gradient(145deg,#168aff,#034bb2);}
+.green {background:linear-gradient(145deg,#20c56b,#00783e);}
+.orange {background:linear-gradient(145deg,#ffbb26,#e87500);}
+.purple {background:linear-gradient(145deg,#9955ec,#4920a1);}
+.maroon {background:linear-gradient(145deg,#ff543c,#a51b0b);}
+.sky {background:linear-gradient(145deg,#11b5e9,#0754b7);}
+.teal {background:linear-gradient(145deg,#12b6aa,#006b70);}
+.violet {background:linear-gradient(145deg,#7845d9,#36117b);}
+
+.no-result {
+display:none;
+text-align:center;
+padding:25px;
+font-size:18px;
+color:var(--muted);
 }
 
-body[data-theme="dark"] .sidebox{
-background:#172554;
-}
 
-body[data-theme="blue"]{
-background:#dbeafe;
-}
+/* =====================
+   PURPOSE & VISION
+===================== */
 
-body[data-theme="blue"] nav,
-body[data-theme="blue"] footer,
-body[data-theme="blue"] .sidebox{
-background:#123e91;
-}
-
-body[data-theme="blue"] .card{
-background:#eff6ff;
-border-color:#2563eb;
-}
-
-body[data-theme="green"]{
-background:#dcfce7;
-}
-
-body[data-theme="green"] nav,
-body[data-theme="green"] footer,
-body[data-theme="green"] .sidebox{
-background:#065f46;
-}
-
-body[data-theme="green"] .card{
-background:#f0fdf4;
-border-color:#22c55e;
-}
-
-body[data-theme="purple"]{
-background:#f3e8ff;
-}
-
-body[data-theme="purple"] nav,
-body[data-theme="purple"] footer,
-body[data-theme="purple"] .sidebox{
-background:#6b21a8;
-}
-
-body[data-theme="purple"] .card{
-background:#faf5ff;
-border-color:#a855f7;
-}
-
-body[data-theme="ocean"]{
-background:#cffafe;
-}
-
-body[data-theme="ocean"] nav,
-body[data-theme="ocean"] footer,
-body[data-theme="ocean"] .sidebox{
-background:#155e75;
-}
-
-body[data-theme="ocean"] .card{
-background:#ecfeff;
-border-color:#06b6d4;
-}
-
-body[data-theme="sunset"]{
-background:#ffedd5;
-}
-
-body[data-theme="sunset"] nav,
-body[data-theme="sunset"] footer,
-body[data-theme="sunset"] .sidebox{
-background:#9a3412;
-}
-
-body[data-theme="sunset"] .card{
-background:#fff7ed;
-border-color:#fb923c;
-}
-
-body[data-theme="rose"]{
-background:#ffe4e6;
-}
-
-body[data-theme="rose"] nav,
-body[data-theme="rose"] footer,
-body[data-theme="rose"] .sidebox{
-background:#9f1239;
-}
-
-body[data-theme="rose"] .card{
-background:#fff1f2;
-border-color:#fb7185;
-}
-
-body[data-theme="sepia"]{
-background:#f5e6c8;
-}
-
-body[data-theme="sepia"] nav,
-body[data-theme="sepia"] footer,
-body[data-theme="sepia"] .sidebox{
-background:#654321;
-}
-
-body[data-theme="sepia"] .card{
-background:#fff8e7;
-border-color:#b08955;
-}
-
-body[data-theme="light"]{
-background:#ffffff;
-}
-
-body[data-theme="light"] nav,
-body[data-theme="light"] footer,
-body[data-theme="light"] .sidebox{
-background:#334155;
-}
-
-body[data-theme="light"] .card{
-background:#f8fafc;
-border-color:#94a3b8;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1050px){
-
-.cards{
-grid-template-columns:repeat(2,1fr);
-}
-
-}
-
-@media(max-width:750px){
-
-.main{
-grid-template-columns:1fr;
-}
-
-.sidebar{
+.info-section {
+padding:5px 3% 25px;
 display:grid;
 grid-template-columns:1fr 1fr;
+gap:20px;
 }
 
-nav{
-justify-content:flex-start;
-overflow-x:auto;
-flex-wrap:nowrap;
+.info-card {
+position:relative;
+overflow:hidden;
+min-height:135px;
+display:flex;
+align-items:center;
+gap:20px;
+padding:20px;
+border-radius:20px;
+border:2px solid white;
+box-shadow:0 5px 15px #0001;
+}
+
+.info-card:first-child {
+background:linear-gradient(110deg,#d6edff,#f5fbff);
+}
+
+.info-card:last-child {
+background:linear-gradient(110deg,#fff2df,#fffaf0);
+}
+
+.info-icon {
+font-size:40px;
+flex-shrink:0;
+}
+
+.info-card h2 {
+font-size:24px;
+color:#07366c;
+margin-bottom:5px;
+}
+
+.info-card p {
+font-size:14px;
+color:#234b79;
+line-height:1.8;
+}
+
+
+/* =====================
+   QUOTE
+===================== */
+
+.quote {
+background:linear-gradient(120deg,#08274d,#0756a5);
+padding:35px 15px;
+text-align:center;
+color:white;
+}
+
+.quote h2 {
+color:#ffce35;
+font-size:27px;
+}
+
+.quote p {
+font-size:19px;
+line-height:1.9;
+margin-top:10px;
+}
+
+
+/* =====================
+   FOOTER
+===================== */
+
+footer {
+background:#031b38;
+color:white;
+padding:30px 4% 15px;
+}
+
+.footer-top {
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.footer-brand {
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.footer-brand img {
+width:65px;
+height:65px;
+object-fit:contain;
+border-radius:50%;
+}
+
+.footer-brand h2 {
+color:#ffce35;
+font-size:22px;
+}
+
+.footer-links {
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.footer-links a {
+color:#dbeafe;
+font-size:14px;
+}
+
+.footer-links a:hover {
+color:#ffce35;
+}
+
+.footer-bottom {
+border-top:1px solid #ffffff30;
+text-align:center;
+margin-top:20px;
+padding-top:15px;
+line-height:2;
+color:#dbeafe;
+font-size:14px;
+}
+
+.nepal {
+color:#ffce35;
+font-weight:800;
+font-size:19px;
+}
+
+
+/* =====================
+   RESPONSIVE DESIGN
+===================== */
+
+@media(max-width:1150px) {
+
+.category-grid {
+grid-template-columns:repeat(3,1fr);
 }
 
 }
 
-@media(max-width:480px){
+@media(max-width:750px) {
 
-.cards{
-grid-template-columns:1fr;
+.topbar {
+font-size:11px;
 }
 
-.sidebar{
-grid-template-columns:1fr;
+header {
+padding:10px 3%;
 }
 
-header h1{
+.brand img {
+width:58px;
+height:58px;
+}
+
+.brand h1 {
+font-size:20px;
+}
+
+.brand p {
+font-size:11px;
+}
+
+.menu-btn {
+display:block;
+}
+
+nav {
+display:none;
+}
+
+nav.active {
+display:block;
+}
+
+nav ul {
+flex-direction:column;
+}
+
+nav a {
+flex-direction:row;
+justify-content:center;
+gap:10px;
+border-bottom:1px solid #0001;
+}
+
+.hero {
+min-height:480px;
+padding:35px 12px;
+}
+
+.hero-logo {
+width:100px;
+height:100px;
+}
+
+.hero h1 {
 font-size:35px;
 }
 
-.logo{
-width:150px;
-height:150px;
+.hero h2 {
+font-size:17px;
 }
 
-.welcome h2{
-font-size:25px;
+.hero-motto {
+font-size:15px;
+padding:8px 18px;
+}
+
+.welcome-box {
+width:96%;
+padding:14px;
+}
+
+.welcome-box h2 {
+font-size:21px;
+}
+
+.welcome-box p {
+font-size:14px;
+}
+
+.search-box {
+width:96%;
+}
+
+.search-box input {
+font-size:12px;
+padding:10px;
+}
+
+.search-box button {
+padding:10px 14px;
+font-size:13px;
+}
+
+.category-grid {
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.category-card {
+min-height:155px;
+}
+
+.info-section {
+grid-template-columns:1fr;
+}
+
+.info-card {
+padding:15px;
+}
+
+.footer-top {
+flex-direction:column;
+align-items:flex-start;
+}
+
+}
+
+@media(max-width:380px) {
+
+.category-grid {
+grid-template-columns:1fr;
+}
+
+.brand h1 {
+font-size:17px;
 }
 
 }
 
 </style>
-
 </head>
+
 
 <body>
 
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+<div>🇳🇵 नेपाली भाषा • साहित्य • संस्कृति</div>
+
+<div class="topbar-right">
+
+<span>📖 पढौँ • लेखौँ • सिकौँ • सिर्जना गरौँ</span>
+
+<select class="theme-select" id="themeSelect" onchange="changeTheme()">
+
+<option value="default">🎨 थिम चेन्ज</option>
+<option value="dark">🌙 Dark</option>
+<option value="pink">🌸 Pink</option>
+<option value="green">🌿 Green</option>
+<option value="purple">💜 Purple</option>
+<option value="orange">🧡 Orange</option>
+<option value="ocean">🌊 Ocean</option>
+<option value="red">❤️ Red</option>
+<option value="forest">🌳 Forest</option>
+<option value="royal">👑 Royal</option>
+
+</select>
+
+</div>
+
+</div>
+
+
 <!-- HEADER -->
 
-<header id="home">
+<header>
 
-<button class="theme-toggle"
-onclick="toggleThemePanel()">
+<div class="brand">
 
-🎨 Theme
+<img src="logo(5).png" alt="AJ Logo">
 
-</button>
+<div>
 
-<!-- THEME PANEL -->
+<h1><span>AJ</span> नेपाली साहित्य</h1>
 
-<div class="theme" id="themePanel">
-
-<h3>🎨 Theme छान्नुहोस्</h3>
-
-<button onclick="setTheme('pink')" data-value="pink">🌸 Pink</button>
-
-<button onclick="setTheme('dark')" data-value="dark">🌙 Dark</button>
-
-<button onclick="setTheme('blue')" data-value="blue">💙 Blue</button>
-
-<button onclick="setTheme('green')" data-value="green">💚 Green</button>
-
-<button onclick="setTheme('purple')" data-value="purple">💜 Purple</button>
-
-<button onclick="setTheme('ocean')" data-value="ocean">🌊 Ocean</button>
-
-<button onclick="setTheme('sunset')" data-value="sunset">🌅 Sunset</button>
-
-<button onclick="setTheme('rose')" data-value="rose">🌹 Rose</button>
-
-<button onclick="setTheme('sepia')" data-value="sepia">📜 Sepia</button>
-
-<button onclick="setTheme('light')" data-value="light">☀️ Light</button>
+<p>नेपाली भाषा, साहित्य र संस्कृतिको डिजिटल संसार</p>
 
 </div>
 
-<!-- YOUR PHOTO LOGO -->
-
-<img
-src="./logo(4).png"
-alt="AJ नेपाली साहित्य Logo"
-class="logo"
->
-
-<h1>AJ नेपाली साहित्य</h1>
-
-<div class="tagline">
-
-नेपाली भाषा, साहित्य, संस्कृति र सिर्जनाको डिजिटल संसार
-
 </div>
 
-<p>पढौँ ◆ लेखौँ ◆ सिकौँ ◆ सिर्जना गरौँ</p>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
 
 </header>
 
+
 <!-- NAVIGATION -->
 
-<nav>
+<nav id="navigation">
 
-<a href="#home">🏠 गृहपृष्ठ</a>
+<ul>
 
-<a href="katha.html">📚 कथा</a>
+<li><a href="index.html"><span class="nav-icon">🏠</span>गृहपृष्ठ</a></li>
 
-<a href="kabita.html">📝 कविता</a>
+<li><a href="katha.html"><span class="nav-icon">📖</span>कथा</a></li>
 
-<a href="nibandha.html">📜 निबन्ध</a>
+<li><a href="kabita.html"><span class="nav-icon">🪶</span>कविता</a></li>
 
-<a href="bal-sahitya.html">📖 बाल साहित्य</a>
+<li><a href="nibandha.html"><span class="nav-icon">📝</span>निबन्ध</a></li>
 
-<a href="jivani.html">👤 जीवनी</a>
+<li><a href="bal-sahitya.html"><span class="nav-icon">🧒</span>बाल साहित्य</a></li>
 
-<a href="hanuman-chalisa.html">🙏 हनुमान चालीसा</a>
+<li><a href="jibani.html"><span class="nav-icon">👤</span>जीवनी</a></li>
 
-<a href="ramayan.html">🛕 रामायण</a>
+<li><a href="hanuman-chalisa.html"><span class="nav-icon">🙏</span>हनुमान चालिसा</a></li>
 
-<a href="upanyasa.html">📝 उपन्यास</a>
+<li><a href="ramayan.html"><span class="nav-icon">📚</span>रामायण</a></li>
 
-<a href="Byakarana.htm">📚 नेपाली व्याकरण</a>
+<li><a href="upanyasa.html"><span class="nav-icon">📕</span>उपन्यास</a></li>
+
+<li><a href="byakaran.html"><span class="nav-icon">🔤</span>नेपाली व्याकरण</a></li>
+
+</ul>
 
 </nav>
 
-<!-- MAIN CONTENT -->
 
-<div class="container">
+<!-- HERO SECTION -->
 
-<section class="welcome">
+<section class="hero">
 
-<div>
+<div class="hero-content">
+
+<img src="logo(5).png" class="hero-logo" alt="AJ नेपाली साहित्य">
+
+<h1>AJ नेपाली साहित्य</h1>
+
+<h2>नेपाली भाषा, साहित्य र संस्कृतिको डिजिटल संसार</h2>
+
+<div class="hero-motto">
+📖 पढौँ • ✍️ लेखौँ • 💡 सिकौँ • 🌱 सिर्जना गरौँ
+</div>
+
+</div>
+
+
+<!-- WELCOME -->
+
+<div class="welcome-box">
 
 <h2>🙏 AJ नेपाली साहित्यमा स्वागत छ</h2>
 
 <p>
-
-नेपाली भाषा, साहित्य, संस्कृति र सिर्जनालाई
-डिजिटल माध्यमबाट सबै पाठकसम्म पुर्‍याउने
-हाम्रो सानो प्रयास !
-
+नेपाली साहित्य तथा सांस्कृतिक सिर्जनालाई डिजिटल माध्यमबाट
+सबैसामु पुर्‍याउने हाम्रो सानो प्रयास हो।
+यहाँ पढौँ, लेखौँ, सिकौँ र नयाँ सिर्जना गरौँ।
 </p>
 
-<a href="#sections" class="gold-btn">
+</div>
 
-पढ्न सुरु गर्नुहोस् ➜
 
-</a>
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 कथा, कविता, निबन्ध आदि खोज्नुहोस्..."
+oninput="searchCategory()">
+
+<button onclick="searchCategory()">🔍 खोज्नुहोस्</button>
 
 </div>
 
 </section>
 
-<!-- SEARCH -->
 
-<div class="search">
+<!-- DEPARTMENTS -->
 
-<input
-type="text"
-id="searchInput"
-placeholder="साहित्यको विभाग खोज्नुहोस्..."
->
+<section class="departments" id="departments">
 
-<button class="gold-btn" onclick="searchCards()">
+<div class="section-heading">
 
-खोज्नुहोस्
+<h2>📚 साहित्यका विभागहरू</h2>
 
-</button>
+<p>आफूलाई मनपर्ने साहित्यिक विधा छान्नुहोस्।</p>
 
 </div>
 
-<div class="section-title" id="sections">
 
-<h2>📖 साहित्यका मुख्य विभागहरू 📖</h2>
+<div class="category-grid" id="categoryGrid">
 
-</div>
 
-<div class="main">
-
-<div>
-
-<div class="cards" id="cards">
-
-<!-- STORY -->
-
-<div class="card" data-name="कथा">
-
-<div class="art">📖</div>
-
-<div>
-
+<div class="category-card red" data-name="कथा katha">
+<div class="icon">📖</div>
 <h3>कथा</h3>
-
-<p>मनोरञ्जन र सन्देशयुक्त कथाहरू।</p>
-
-<a href="katha.html" class="small-btn">पढ्नुहोस् ➜</a>
-
+<p>रोचक, सामाजिक र प्रेरणादायी कथाहरू।</p>
+<a href="katha.html">पढ्नुहोस् →</a>
 </div>
 
-</div>
 
-<!-- POEM -->
-
-<div class="card" data-name="कविता">
-
-<div class="art">🪶</div>
-
-<div>
-
+<div class="category-card blue" data-name="कविता kabita">
+<div class="icon">🪶</div>
 <h3>कविता</h3>
-
-<p>भावना र जीवनका विविध कविता।</p>
-
-<a href="kabita.html" class="small-btn">पढ्नुहोस् ➜</a>
-
+<p>भावना र विचारका सुन्दर सिर्जनाहरू।</p>
+<a href="kabita.html">पढ्नुहोस् →</a>
 </div>
 
-</div>
 
-<!-- ESSAY -->
-
-<div class="card" data-name="निबन्ध">
-
-<div class="art">📜</div>
-
-<div>
-
+<div class="category-card green" data-name="निबन्ध nibandha">
+<div class="icon">📝</div>
 <h3>निबन्ध</h3>
-
-<p>शिक्षा, समाज र जीवनका विषयमा निबन्ध।</p>
-
-<a href="nibandha.html" class="small-btn">पढ्नुहोस् ➜</a>
-
+<p>ज्ञान, शिक्षा र विचारमूलक निबन्धहरू।</p>
+<a href="nibandha.html">पढ्नुहोस् →</a>
 </div>
 
-</div>
 
-<!-- CHILDREN -->
-
-<div class="card" data-name="बाल साहित्य">
-
-<div class="art">👦📘</div>
-
-<div>
-
+<div class="category-card orange" data-name="बाल साहित्य bal sahitya">
+<div class="icon">🧒</div>
 <h3>बाल साहित्य</h3>
-
-<p>बालबालिकाका लागि रमाइला कथा, कविता र ज्ञान।</p>
-
-<a href="bal-sahitya.html" class="small-btn">पढ्नुहोस् ➜</a>
-
+<p>बालबालिकाका लागि रमाइला सामग्री।</p>
+<a href="bal-sahitya.html">पढ्नुहोस् →</a>
 </div>
 
-</div>
 
-<!-- BIOGRAPHY -->
-
-<div class="card" data-name="जीवनी">
-
-<div class="art">👨🏻‍🏫</div>
-
-<div>
-
+<div class="category-card purple" data-name="जीवनी jibani">
+<div class="icon">👤</div>
 <h3>जीवनी</h3>
-
-<p>महान व्यक्तित्वहरूको प्रेरणादायी जीवनकथा।</p>
-
-<a href="jivani.html" class="small-btn">पढ्नुहोस् ➜</a>
-
+<p>महान् व्यक्तित्वहरूको जीवन परिचय।</p>
+<a href="jibani.html">पढ्नुहोस् →</a>
 </div>
 
+
+<div class="category-card maroon" data-name="हनुमान चालिसा hanuman chalisa">
+<div class="icon">🙏</div>
+<h3>हनुमान चालिसा</h3>
+<p>धार्मिक तथा भक्तिमय सामग्री।</p>
+<a href="hanuman-chalisa.html">पढ्नुहोस् →</a>
 </div>
 
-<!-- HANUMAN CHALISA -->
 
-<div class="card" data-name="हनुमान चालीसा">
-
-<div class="art">🙏</div>
-
-<div>
-
-<h3>हनुमान चालीसा</h3>
-
-<p>भक्ति र शक्तिको पवित्र पाठ।</p>
-
-<a href="hanuman-chalisa.html" class="small-btn">पढ्नुहोस् ➜</a>
-
-</div>
-
-</div>
-
-<!-- RAMAYAN -->
-
-<div class="card featured" data-name="रामायण">
-
-<div class="art">🛕</div>
-
-<div>
-
+<div class="category-card sky" data-name="रामायण ramayan">
+<div class="icon">📚</div>
 <h3>रामायण</h3>
-
-<p>आदर्श जीवनका प्रेरणादायी रामायण कथा।</p>
-
-<a href="ramayan.html" class="small-btn">पढ्नुहोस् ➜</a>
-
+<p>रामायणका विभिन्न काण्डहरू।</p>
+<a href="ramayan.html">पढ्नुहोस् →</a>
 </div>
 
-</div>
 
-<!-- NOVEL -->
-
-<div class="card" data-name="उपन्यास">
-
-<div class="art">📚</div>
-
-<div>
-
+<div class="category-card teal" data-name="उपन्यास upanyasa">
+<div class="icon">📕</div>
 <h3>उपन्यास</h3>
+<p>नेपाली उपन्यास तथा साहित्यिक कथा।</p>
+<a href="upanyasa.html">पढ्नुहोस् →</a>
+</div>
 
-<p>समाज, जीवन र मानव सम्बन्धका उपन्यास।</p>
 
-<a href="upanyasa.html" class="small-btn">पढ्नुहोस् ➜</a>
+<div class="category-card violet" data-name="नेपाली व्याकरण byakaran">
+<div class="icon">🔤</div>
+<h3>नेपाली व्याकरण</h3>
+<p>शुद्ध भाषा, सही लेखन र व्याकरण।</p>
+<a href="byakaran.html">पढ्नुहोस् →</a>
+</div>
+
 
 </div>
 
+<div class="no-result" id="noResult">
+😔 माफ गर्नुहोस्! खोजिएको विभाग भेटिएन।
 </div>
 
-<!-- GRAMMAR -->
+</section>
 
-<div class="card" data-name="नेपाली व्याकरण">
 
-<div class="art">📝</div>
+<!-- PURPOSE AND VISION -->
+
+<section class="info-section">
+
+<div class="info-card">
+
+<div class="info-icon">🎯</div>
 
 <div>
 
-<h3>नेपाली व्याकरण</h3>
-
-<p>नेपाली भाषा शुद्ध रूपमा लेख्न र बोल्न सिकौँ।</p>
-
-<a href="Byakarana.htm" class="small-btn">पढ्नुहोस् ➜</a>
-
-</div>
-
-</div>
-
-</div>
-
-<p id="empty" style="display:none;text-align:center;padding:20px">
-
-मिल्दो विभाग भेटिएन।
-
-</p>
-
-</div>
-
-<!-- SIDEBAR -->
-
-<aside class="sidebar">
-
-<div class="sidebox" id="about">
-
-<h3>🎯 हाम्रो उद्देश्य</h3>
+<h2>हाम्रो उद्देश्य</h2>
 
 <p>
-
-नेपाली भाषा र साहित्यको संरक्षण,
-सम्वर्द्धन तथा प्रवर्द्धन गर्नु हाम्रो
-मुख्य उद्देश्य हो।
-
+नेपाली भाषा, साहित्य र संस्कृतिको संरक्षण,
+प्रवर्द्धन तथा विकास गर्नु हाम्रो मुख्य उद्देश्य हो।
+साहित्यिक सिर्जनामार्फत ज्ञान, सीप र सिर्जनशीलता
+बढाउनु हाम्रो प्रयास हो।
 </p>
 
-<div class="signature">
-
-— Aayush Jaishi
-
-<br>
-
-<small>Founder & Developer</small>
+</div>
 
 </div>
 
-<div class="quill">🪶</div>
 
-</div>
+<div class="info-card">
 
-<div class="sidebox">
+<div class="info-icon">💡</div>
 
-<h3>💡 विचार, उद्देश्य र परिचय</h3>
+<div>
+
+<h2>हाम्रो विचार</h2>
 
 <p>
-
-नेपाली भाषा, कला, संस्कृति तथा साहित्यको
-संरक्षण र प्रवर्द्धन गर्दै नयाँ पुस्तामा
-पठन तथा लेखन संस्कृतिको विकास गर्नु
-यस वेबसाइटको मुख्य उद्देश्य हो।
-
+पढौँ, लेखौँ, सिकौँ र सिर्जना गरौँ।
+आफ्नो भाषा र संस्कृतिलाई माया गरौँ।
+नयाँ पुस्तासम्म नेपाली साहित्यको महत्व पुर्‍याऔँ।
 </p>
 
-<a href="#about" class="gold-btn">
-
-थप पढ्नुहोस् ➜
-
-</a>
-
-</div>
-
-</aside>
-
 </div>
 
 </div>
+
+</section>
+
+
+<!-- QUOTE -->
+
+<section class="quote">
+
+<h2>🇳🇵 हाम्रो गौरव, हाम्रो भाषा</h2>
+
+<p>
+भाषा हाम्रो पहिचान हो।<br>
+साहित्य हाम्रो सिर्जना हो।<br>
+संस्कृति हाम्रो गौरव हो।
+</p>
+
+</section>
+
 
 <!-- FOOTER -->
 
 <footer>
 
-🌼 © 2026 AJ NEPALI SAHITYA ❤
+<div class="footer-top">
 
-<br><br>
+<div class="footer-brand">
 
-Developed by
+<img src="logo(5).png" alt="AJ Logo">
 
-<strong>💖 Aayush Jaishi 💖</strong>
+<div>
 
-<br><br>
+<h2>AJ नेपाली साहित्य</h2>
 
-<strong>💖 जय नेपाल 💖 🇳🇵</strong>
+<p>नेपाली भाषा र संस्कृतिको संरक्षण।</p>
+
+</div>
+
+</div>
+
+
+<div class="footer-links">
+
+<a href="index.html">गृहपृष्ठ</a>
+
+<a href="katha.html">कथा</a>
+
+<a href="kabita.html">कविता</a>
+
+<a href="nibandha.html">निबन्ध</a>
+
+<a href="byakaran.html">व्याकरण</a>
+
+<a href="#departments">विभागहरू</a>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<p>© 2026 AJ नेपाली साहित्य | सर्वाधिकार सुरक्षित</p>
+
+<p>Developed by <strong>Aayush Jaishi</strong> 👨‍💻</p>
+
+<p class="nepal">❤️ Made with pride in Nepal 🇳🇵</p>
+
+<p>📖 पढौँ • ✍️ लेखौँ • 💡 सिकौँ • 🌱 सिर्जना गरौँ</p>
+
+</div>
 
 </footer>
+
 
 <!-- JAVASCRIPT -->
 
 <script>
 
-/* THEME PANEL */
 
-function toggleThemePanel(){
+// THEME CHANGE
 
-const panel=document.getElementById('themePanel');
+function changeTheme() {
 
-panel.classList.toggle('show');
+let theme = document.getElementById("themeSelect").value;
+
+if(theme === "default") {
+
+document.documentElement.removeAttribute("data-theme");
+
+} else {
+
+document.documentElement.setAttribute("data-theme",theme);
 
 }
 
-/* CHANGE THEME */
+localStorage.setItem("ajTheme",theme);
 
-function setTheme(theme){
+}
 
-document.body.setAttribute('data-theme',theme);
 
-localStorage.setItem('ajTheme',theme);
+// LOAD SAVED THEME
 
-document.querySelectorAll('.theme button').forEach(button=>{
+window.addEventListener("DOMContentLoaded",function(){
 
-button.classList.remove('active');
+let saved = localStorage.getItem("ajTheme");
 
-if(button.dataset.value===theme){
+if(saved) {
 
-button.classList.add('active');
+document.getElementById("themeSelect").value=saved;
+
+if(saved !== "default") {
+
+document.documentElement.setAttribute("data-theme",saved);
+
+}
 
 }
 
 });
 
-document.getElementById('themePanel').classList.remove('show');
+
+// MOBILE MENU
+
+function toggleMenu() {
+
+document.getElementById("navigation").classList.toggle("active");
 
 }
 
-/* LOAD SAVED THEME */
 
-window.addEventListener('DOMContentLoaded',()=>{
+// SEARCH SYSTEM
 
-const savedTheme=localStorage.getItem('ajTheme') || 'light';
+function searchCategory() {
 
-setTheme(savedTheme);
-
-});
-
-/* SEARCH SYSTEM */
-
-function searchCards(){
-
-let input=document.getElementById('searchInput')
+let input = document.getElementById("searchInput")
 .value.toLowerCase().trim();
 
-let cards=document.querySelectorAll('.card');
+let cards = document.querySelectorAll(".category-card");
 
-let count=0;
+let found = 0;
 
-cards.forEach(card=>{
+cards.forEach(function(card){
 
-let name=(card.innerText+' '+card.dataset.name)
-.toLowerCase();
+let name = card.getAttribute("data-name").toLowerCase();
 
-if(name.includes(input)){
+if(name.includes(input)) {
 
-card.style.display='flex';
+card.style.display="block";
 
-count++;
+found++;
 
-}else{
+} else {
 
-card.style.display='none';
-
-}
-
-});
-
-document.getElementById('empty').style.display=
-
-count===0?'block':'none';
+card.style.display="none";
 
 }
 
-/* LIVE SEARCH */
-
-document.getElementById('searchInput')
-.addEventListener('input',searchCards);
-
-/* SERVICE WORKER */
-
-if("serviceWorker" in navigator){
-
-window.addEventListener("load",()=>{
-
-navigator.serviceWorker.register("./service-worker.js")
-
-.then(()=>{
-
-console.log("AJ Service Worker Registered!");
-
-})
-
-.catch(error=>{
-
-console.log("Service Worker Error:",error);
-
 });
 
-});
+document.getElementById("noResult").style.display =
+found === 0 ? "block" : "none";
 
 }
 
