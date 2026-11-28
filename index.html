@@ -1,1271 +1,803 @@
 <!DOCTYPE html>
 <html lang="ne">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075bd8">
 
-<title>💖AJ नेपाली साहित्य💖</title>
-
-<meta name="description"
-content="💖AJ नेपाली साहित्य💖 - नेपाली भाषा, साहित्य र संस्कृतिको डिजिटल संसार।">
-
-<link rel="icon" href="logo.png">
-
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>AJ नेपाली साहित्य | गृहपृष्ठ</title>
 
 <style>
-
-/* =====================
-   THEME SYSTEM
-===================== */
-
-:root {
---primary:#062c58;
---secondary:#0756a5;
---accent:#ffc629;
---background:#eef6ff;
---card:#ffffff;
---text:#102e55;
---muted:#62758e;
-}
-
-[data-theme="dark"] {
---primary:#071525;
---secondary:#183d65;
---background:#101b2a;
---card:#1b2b40;
---text:#ffffff;
---muted:#cbd5e1;
-}
-
-[data-theme="pink"] {
---primary:#831843;
---secondary:#db2777;
---accent:#ffafd5;
---background:#fff0f7;
---card:#ffffff;
---text:#50152f;
-}
-
-[data-theme="green"] {
---primary:#14532d;
---secondary:#15803d;
---background:#effcf2;
---card:#ffffff;
---text:#14532d;
-}
-
-[data-theme="purple"] {
---primary:#4c1d95;
---secondary:#7c3aed;
---background:#f5f0ff;
---card:#ffffff;
---text:#32146c;
-}
-
-[data-theme="orange"] {
---primary:#7c2d12;
---secondary:#ea580c;
---background:#fff7ed;
---card:#ffffff;
---text:#57220c;
-}
-
-[data-theme="ocean"] {
---primary:#164e63;
---secondary:#0891b2;
---background:#ecfeff;
---card:#ffffff;
---text:#164e63;
-}
-
-[data-theme="red"] {
---primary:#7f1d1d;
---secondary:#dc2626;
---background:#fff1f1;
---card:#ffffff;
---text:#501010;
-}
-
-[data-theme="forest"] {
---primary:#365314;
---secondary:#65a30d;
---background:#f7fee7;
---card:#ffffff;
---text:#283b10;
-}
-
-[data-theme="royal"] {
---primary:#172554;
---secondary:#1d4ed8;
---accent:#facc15;
---background:#eff6ff;
---card:#ffffff;
---text:#172554;
-}
-
-
-/* =====================
-   GLOBAL
-===================== */
-
-* {
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html {
-scroll-behavior:smooth;
-}
-
-body {
-font-family:'Hind Siliguri',sans-serif;
-background:var(--background);
-color:var(--text);
-transition:.3s;
-}
-
-a {
-text-decoration:none;
-color:inherit;
-}
-
-
-/* =====================
-   TOP BAR
-===================== */
-
-.topbar {
-background:#031c3b;
-color:white;
-padding:10px 3%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-font-size:15px;
-}
-
-.topbar span {
-color:#ffce35;
-font-weight:700;
-}
-
-.topbar-right {
-display:flex;
-align-items:center;
-gap:12px;
-}
-
-.theme-select {
-background:#092d55;
-color:white;
-border:1px solid #ffffff70;
-padding:7px 12px;
-border-radius:20px;
-outline:none;
-font-family:inherit;
-cursor:pointer;
-}
-
-.theme-select option {
-background:#092d55;
-color:white;
-}
-
-
-/* =====================
-   HEADER
-===================== */
-
-header {
-background:var(--card);
-padding:12px 4%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-box-shadow:0 3px 15px #0001;
-position:sticky;
-top:0;
-z-index:1000;
-}
-
-.brand {
-display:flex;
-align-items:center;
-gap:13px;
-}
-
-.brand img {
-width:85px;
-height:85px;
-object-fit:contain;
-border-radius:50%;
-border:3px solid var(--accent);
-}
-
-.brand h1 {
-font-size:32px;
-font-weight:800;
-color:var(--primary);
-}
-
-.brand h1 span {
-color:#e62939;
-}
-
-.brand p {
-font-size:14px;
-color:var(--muted);
-}
-
-.menu-btn {
-display:none;
-background:var(--primary);
-color:white;
-border:none;
-padding:9px 14px;
-border-radius:8px;
-font-size:23px;
-cursor:pointer;
-}
-
-
-/* =====================
-   NAVIGATION
-===================== */
-
-nav {
-background:var(--card);
-padding:8px 2%;
-}
-
-nav ul {
-display:flex;
-justify-content:center;
-align-items:center;
-list-style:none;
-flex-wrap:wrap;
-}
-
-nav a {
-display:flex;
-flex-direction:column;
-align-items:center;
-padding:10px 13px;
-font-size:14px;
-font-weight:600;
-color:var(--primary);
-border-radius:10px;
-transition:.3s;
-}
-
-nav a .nav-icon {
-font-size:23px;
-margin-bottom:3px;
-}
-
-nav a:hover {
-background:#e7f1ff;
-color:#0756a5;
-transform:translateY(-3px);
-}
-
-
-/* =====================
-   HERO BACKGROUND
-===================== */
-
-.hero {
-position:relative;
-min-height:550px;
-padding:35px 20px 55px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-overflow:hidden;
-
-background:
-linear-gradient(
-rgba(0,35,76,.28),
-rgba(0,35,76,.45)
-),
-url("https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=2000&q=90");
-
-background-position:center;
-background-size:cover;
-background-repeat:no-repeat;
-}
-
-.hero::before {
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(
-90deg,
-rgba(0,27,61,.2),
-rgba(0,68,135,.15),
-rgba(0,27,61,.2)
-);
-}
-
-.hero-content {
-position:relative;
-z-index:2;
-width:100%;
-max-width:950px;
-}
-
-.hero-logo {
-width:120px;
-height:120px;
-border-radius:50%;
-object-fit:contain;
-background:white;
-border:5px solid #ffc629;
-box-shadow:0 5px 25px #0007;
-}
-
-.hero h1 {
-font-size:57px;
-font-weight:800;
-color:#ffcf37;
-text-shadow:2px 4px 8px #000;
-margin-top:8px;
-}
-
-.hero h2 {
-font-size:24px;
-color:white;
-margin-top:5px;
-text-shadow:1px 2px 5px #000;
-}
-
-.hero-motto {
-display:inline-block;
-margin-top:15px;
-background:#ffc629;
-color:#082c56;
-padding:9px 35px;
-border-radius:30px;
-font-weight:800;
-font-size:19px;
-box-shadow:0 4px 12px #0004;
-}
-
-
-/* =====================
-   WELCOME BOX
-===================== */
-
-.welcome-box {
-position:relative;
-z-index:3;
-width:90%;
-max-width:760px;
-margin:25px auto 0;
-background:#ffffffed;
-color:#07366c;
-padding:17px 25px;
-border-radius:18px;
-border:3px double #eabf43;
-box-shadow:0 8px 25px #0003;
-}
-
-.welcome-box h2 {
-font-size:27px;
-margin-bottom:5px;
-}
-
-.welcome-box p {
-font-size:16px;
-line-height:1.8;
-}
-
-
-/* =====================
-   SEARCH
-===================== */
-
-.search-box {
-position:relative;
-z-index:3;
-width:90%;
-max-width:650px;
-display:flex;
-align-items:center;
-background:white;
-padding:6px;
-margin:20px auto 0;
-border-radius:50px;
-border:2px solid #0756a5;
-box-shadow:0 5px 15px #0003;
-}
-
-.search-box input {
-flex:1;
-min-width:0;
-border:none;
-outline:none;
-padding:12px 18px;
-font-size:15px;
-color:#173b66;
-background:transparent;
-}
-
-.search-box button {
-background:#0756a5;
-color:white;
-border:none;
-padding:12px 25px;
-border-radius:30px;
-font-family:inherit;
-font-size:15px;
-cursor:pointer;
-}
-
-
-/* =====================
-   DEPARTMENTS
-===================== */
-
-.departments {
-padding:28px 3% 35px;
-}
-
-.section-heading {
-text-align:center;
-margin-bottom:25px;
-}
-
-.section-heading h2 {
-font-size:31px;
-color:var(--primary);
-display:inline-block;
-padding:5px 25px;
-border-bottom:3px solid var(--accent);
-}
-
-.section-heading p {
-color:var(--muted);
-margin-top:7px;
-}
-
-.category-grid {
-display:grid;
-grid-template-columns:repeat(9,minmax(0,1fr));
-gap:12px;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-.category-card {
-position:relative;
-overflow:hidden;
-min-height:155px;
-border-radius:15px;
-padding:15px 8px;
-text-align:center;
-color:white;
-box-shadow:0 5px 13px #0002;
-transition:.3s;
+:root{
+  --bg:#eaf3ff;
+  --card:#ffffff;
+  --text:#10285c;
+  --primary:#075bd8;
+  --secondary:#e91e63;
+  --accent:#ffd54f;
+  --border:#b9d7ff;
 }
 
-.category-card:hover {
-transform:translateY(-8px);
-box-shadow:0 12px 25px #0003;
+body{
+  font-family:"Noto Sans Devanagari","Mangal",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+
+.container{
+  width:94%;
+  max-width:1200px;
+  margin:auto;
 }
 
-.category-card::after {
-content:"";
-position:absolute;
-width:130px;
-height:130px;
-border:1px solid #ffffff35;
-border-radius:50%;
-right:-65px;
-top:-65px;
-}
-
-.category-card .icon {
-font-size:35px;
-margin-bottom:5px;
-}
-
-.category-card h3 {
-font-size:19px;
-font-weight:800;
-}
+/* HERO */
 
-.category-card p {
-font-size:12px;
-margin:5px 0 10px;
-line-height:1.5;
+.hero{
+  text-align:center;
+  color:white;
+  padding:25px 15px;
+  background:
+    linear-gradient(#0064c8aa,#001e64dd),
+    linear-gradient(120deg,#1687f7,#06357d);
+  border-bottom:5px solid var(--accent);
+  position:relative;
+  overflow:hidden;
 }
 
-.category-card a {
-display:inline-block;
-background:#ffffff30;
-border:1px solid #ffffff80;
-color:white;
-padding:4px 12px;
-border-radius:20px;
-font-size:12px;
+.hero:before{
+  content:"🏔️ 🏔️ 🏔️ 🏔️ 🏔️";
+  display:block;
+  font-size:clamp(30px,6vw,65px);
+  letter-spacing:5px;
+  margin-bottom:10px;
 }
 
-.category-card a:hover {
-background:white;
-color:#173b66;
+.flag{
+  position:absolute;
+  top:15px;
+  left:20px;
+  font-size:50px;
 }
-
-.red {background:linear-gradient(145deg,#ff354d,#a90034);}
-.blue {background:linear-gradient(145deg,#168aff,#034bb2);}
-.green {background:linear-gradient(145deg,#20c56b,#00783e);}
-.orange {background:linear-gradient(145deg,#ffbb26,#e87500);}
-.purple {background:linear-gradient(145deg,#9955ec,#4920a1);}
-.maroon {background:linear-gradient(145deg,#ff543c,#a51b0b);}
-.sky {background:linear-gradient(145deg,#11b5e9,#0754b7);}
-.teal {background:linear-gradient(145deg,#12b6aa,#006b70);}
-.violet {background:linear-gradient(145deg,#7845d9,#36117b);}
 
-.no-result {
-display:none;
-text-align:center;
-padding:25px;
-font-size:18px;
-color:var(--muted);
+.logo{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #ffd54f;
+  box-shadow:0 0 0 5px #062c70;
 }
 
-
-/* =====================
-   PURPOSE & VISION
-===================== */
-
-.info-section {
-padding:5px 3% 25px;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:20px;
+.hero h1{
+  font-size:clamp(32px,6vw,65px);
+  margin:12px 0;
+  text-shadow:0 4px 5px #001;
 }
 
-.info-card {
-position:relative;
-overflow:hidden;
-min-height:135px;
-display:flex;
-align-items:center;
-gap:20px;
-padding:20px;
-border-radius:20px;
-border:2px solid white;
-box-shadow:0 5px 15px #0001;
+.hero h1 span{
+  color:#ffdf55;
 }
 
-.info-card:first-child {
-background:linear-gradient(110deg,#d6edff,#f5fbff);
+.subtitle{
+  font-size:clamp(15px,2.5vw,24px);
+  font-weight:bold;
 }
 
-.info-card:last-child {
-background:linear-gradient(110deg,#fff2df,#fffaf0);
+.tagline{
+  display:inline-block;
+  margin:18px 0;
+  padding:12px 25px;
+  border-radius:40px;
+  background:linear-gradient(#ff4444,#a90019);
+  border:2px solid #ffe28a;
+  font-size:clamp(16px,2vw,24px);
+  font-weight:bold;
 }
 
-.info-icon {
-font-size:40px;
-flex-shrink:0;
+.welcome{
+  font-size:clamp(20px,3vw,32px);
+  color:#ffe36a;
+  font-weight:bold;
+  margin-top:10px;
 }
 
-.info-card h2 {
-font-size:24px;
-color:#07366c;
-margin-bottom:5px;
-}
+/* NAVIGATION */
 
-.info-card p {
-font-size:14px;
-color:#234b79;
-line-height:1.8;
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:16px;
+  margin:15px auto;
+  overflow:hidden;
+  box-shadow:0 8px 20px #0002;
 }
 
-
-/* =====================
-   QUOTE
-===================== */
-
-.quote {
-background:linear-gradient(120deg,#08274d,#0756a5);
-padding:35px 15px;
-text-align:center;
-color:white;
+nav a{
+  flex:1 1 100px;
+  text-align:center;
+  padding:13px 7px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:bold;
+  border-right:1px solid var(--border);
+  transition:.3s;
 }
 
-.quote h2 {
-color:#ffce35;
-font-size:27px;
+nav a:hover{
+  background:var(--primary);
+  color:white;
 }
 
-.quote p {
-font-size:19px;
-line-height:1.9;
-margin-top:10px;
+nav span{
+  display:block;
+  font-size:23px;
+  margin-bottom:5px;
 }
 
+/* THEME SELECTOR */
 
-/* =====================
-   FOOTER
-===================== */
-
-footer {
-background:#031b38;
-color:white;
-padding:30px 4% 15px;
+.theme-panel{
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:20px;
+  padding:18px;
+  margin:20px auto;
+  box-shadow:0 8px 20px #0002;
 }
 
-.footer-top {
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
+.heading{
+  text-align:center;
+  color:var(--primary);
+  font-size:clamp(22px,3vw,34px);
+  font-weight:bold;
+  margin:10px 0 20px;
 }
 
-.footer-brand {
-display:flex;
-align-items:center;
-gap:12px;
+.themes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(65px,1fr));
+  gap:10px;
 }
 
-.footer-brand img {
-width:65px;
-height:65px;
-object-fit:contain;
-border-radius:50%;
+.theme{
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:13px;
+  padding:10px 4px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.footer-brand h2 {
-color:#ffce35;
-font-size:22px;
+.theme:hover{
+  transform:translateY(-4px);
 }
 
-.footer-links {
-display:flex;
-flex-wrap:wrap;
-gap:15px;
+.theme.active{
+  border:3px solid var(--primary);
+  box-shadow:0 0 10px var(--primary);
 }
 
-.footer-links a {
-color:#dbeafe;
-font-size:14px;
+.color{
+  display:block;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  margin:0 auto 7px;
+  border:3px solid white;
+  box-shadow:0 2px 7px #0005;
 }
 
-.footer-links a:hover {
-color:#ffce35;
-}
+/* LITERATURE */
 
-.footer-bottom {
-border-top:1px solid #ffffff30;
-text-align:center;
-margin-top:20px;
-padding-top:15px;
-line-height:2;
-color:#dbeafe;
-font-size:14px;
+.categories{
+  display:grid;
+  grid-template-columns:repeat(9,1fr);
+  gap:12px;
+  margin:20px 0 30px;
 }
 
-.nepal {
-color:#ffce35;
-font-weight:800;
-font-size:19px;
+.category{
+  text-decoration:none;
+  color:white;
+  text-align:center;
+  border-radius:15px;
+  overflow:hidden;
+  background:linear-gradient(145deg,var(--primary),#062c80);
+  border:2px solid white;
+  box-shadow:0 5px 10px #0002;
+  transition:.2s;
 }
 
-
-/* =====================
-   RESPONSIVE DESIGN
-===================== */
-
-@media(max-width:1150px) {
-
-.category-grid {
-grid-template-columns:repeat(3,1fr);
+.category:hover{
+  transform:translateY(-5px);
 }
 
+.category .picture{
+  padding:20px 5px;
+  font-size:clamp(30px,4vw,50px);
+  background:#ffffff20;
 }
 
-@media(max-width:750px) {
-
-.topbar {
-font-size:11px;
+.category h3{
+  padding:12px 4px;
+  font-size:clamp(13px,1.5vw,18px);
+  background:#001c60;
 }
 
-header {
-padding:10px 3%;
-}
+/* PURPOSE AND THOUGHT */
 
-.brand img {
-width:58px;
-height:58px;
+.info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:25px 0;
 }
 
-.brand h1 {
-font-size:20px;
+.info{
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 8px 20px #0002;
 }
 
-.brand p {
-font-size:11px;
+.info h2{
+  background:linear-gradient(120deg,var(--primary),#50a4ff);
+  color:white;
+  padding:15px;
+  font-size:clamp(22px,3vw,30px);
 }
 
-.menu-btn {
-display:block;
+.info p{
+  padding:22px;
+  font-size:clamp(16px,2vw,20px);
+  line-height:1.9;
+  font-weight:bold;
 }
 
-nav {
-display:none;
+.quote h2{
+  background:linear-gradient(120deg,#8518b7,#e83d9b);
 }
 
-nav.active {
-display:block;
-}
+/* CULTURE */
 
-nav ul {
-flex-direction:column;
+.pride{
+  text-align:center;
+  padding:30px 15px;
+  margin:25px 0;
+  border:5px solid #f5d078;
+  border-radius:25px;
+  background:linear-gradient(135deg,#fff5d8,#ffdda0);
+  color:#123a8d;
 }
 
-nav a {
-flex-direction:row;
-justify-content:center;
-gap:10px;
-border-bottom:1px solid #0001;
+.pride h2{
+  font-size:clamp(25px,4vw,44px);
+  color:#bd1d20;
+  margin-bottom:10px;
 }
 
-.hero {
-min-height:480px;
-padding:35px 12px;
+.pride strong{
+  display:block;
+  font-size:clamp(22px,3vw,35px);
 }
 
-.hero-logo {
-width:100px;
-height:100px;
+.pride p{
+  margin-top:12px;
+  font-weight:bold;
+  line-height:1.8;
 }
 
-.hero h1 {
-font-size:35px;
-}
+/* DEVELOPER */
 
-.hero h2 {
-font-size:17px;
+footer{
+  background:linear-gradient(120deg,#041e5b,#075bd8,#03194c);
+  color:white;
+  border-top:5px solid var(--accent);
+  padding:30px 0 15px;
 }
 
-.hero-motto {
-font-size:15px;
-padding:8px 18px;
+.footer-content{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:center;
 }
 
-.welcome-box {
-width:96%;
-padding:14px;
+.developer{
+  display:flex;
+  align-items:center;
+  gap:20px;
 }
 
-.welcome-box h2 {
-font-size:21px;
+.avatar{
+  width:115px;
+  height:115px;
+  object-fit:cover;
+  border-radius:50%;
+  border:5px solid #ffd54f;
+  box-shadow:0 0 0 4px #ffffff55;
 }
 
-.welcome-box p {
-font-size:14px;
+.developer h2{
+  color:#ffe36a;
+  font-size:clamp(24px,3vw,38px);
+  margin:5px 0;
 }
 
-.search-box {
-width:96%;
+.developer p{
+  font-size:14px;
+  line-height:1.8;
 }
 
-.search-box input {
-font-size:12px;
-padding:10px;
+.footer-message{
+  text-align:center;
+  font-size:clamp(18px,2.5vw,25px);
+  font-weight:bold;
+  border-left:2px solid #ffffff55;
+  padding:20px;
 }
 
-.search-box button {
-padding:10px 14px;
-font-size:13px;
+.footer-message .mountains{
+  font-size:35px;
+  margin-top:15px;
 }
 
-.category-grid {
-grid-template-columns:repeat(2,1fr);
-gap:12px;
+.copyright{
+  text-align:center;
+  border-top:1px solid #ffffff44;
+  margin-top:25px;
+  padding-top:15px;
+  font-size:14px;
 }
 
-.category-card {
-min-height:155px;
-}
+/* MOBILE */
 
-.info-section {
-grid-template-columns:1fr;
+@media(max-width:900px){
+  .categories{
+    grid-template-columns:repeat(5,1fr);
+  }
 }
 
-.info-card {
-padding:15px;
-}
+@media(max-width:600px){
+  .categories{
+    grid-template-columns:repeat(3,1fr);
+  }
 
-.footer-top {
-flex-direction:column;
-align-items:flex-start;
-}
+  .info-grid{
+    grid-template-columns:1fr;
+  }
 
-}
+  .footer-content{
+    grid-template-columns:1fr;
+  }
 
-@media(max-width:380px) {
+  .developer{
+    flex-direction:column;
+    text-align:center;
+  }
 
-.category-grid {
-grid-template-columns:1fr;
-}
+  .footer-message{
+    border-left:0;
+    border-top:1px solid #ffffff55;
+  }
 
-.brand h1 {
-font-size:17px;
-}
+  nav a{
+    flex:1 1 25%;
+    font-size:13px;
+  }
 
+  .themes{
+    grid-template-columns:repeat(5,1fr);
+  }
 }
-
 </style>
 </head>
 
-
 <body>
-
-
-<!-- TOP BAR -->
-
-<div class="topbar">
-
-<div>🇳🇵 नेपाली भाषा • साहित्य • संस्कृति</div>
-
-<div class="topbar-right">
-
-<span>📖 पढौँ • लेखौँ • सिकौँ • सिर्जना गरौँ</span>
-
-<select class="theme-select" id="themeSelect" onchange="changeTheme()">
-
-<option value="default">🎨 थिम चेन्ज</option>
-<option value="dark">🌙 Dark</option>
-<option value="pink">🌸 Pink</option>
-<option value="green">🌿 Green</option>
-<option value="purple">💜 Purple</option>
-<option value="orange">🧡 Orange</option>
-<option value="ocean">🌊 Ocean</option>
-<option value="red">❤️ Red</option>
-<option value="forest">🌳 Forest</option>
-<option value="royal">👑 Royal</option>
-
-</select>
-
-</div>
-
-</div>
-
-
-<!-- HEADER -->
-
-<header>
-
-<div class="brand">
-
-<img src="logo(5).png" alt="AJ Logo">
-
-<div>
-
-<h1><span>AJ</span> नेपाली साहित्य</h1>
-
-<p>नेपाली भाषा, साहित्य र संस्कृतिको डिजिटल संसार</p>
-
-</div>
-
-</div>
-
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-</header>
-
-
-<!-- NAVIGATION -->
-
-<nav id="navigation">
-
-<ul>
-
-<li><a href="index.html"><span class="nav-icon">🏠</span>गृहपृष्ठ</a></li>
-
-<li><a href="katha.html"><span class="nav-icon">📖</span>कथा</a></li>
-
-<li><a href="kabita.html"><span class="nav-icon">🪶</span>कविता</a></li>
-
-<li><a href="nibandha.html"><span class="nav-icon">📝</span>निबन्ध</a></li>
-
-<li><a href="bal-sahitya.html"><span class="nav-icon">🧒</span>बाल साहित्य</a></li>
-
-<li><a href="jibani.html"><span class="nav-icon">👤</span>जीवनी</a></li>
-
-<li><a href="hanuman-chalisa.html"><span class="nav-icon">🙏</span>हनुमान चालिसा</a></li>
-
-<li><a href="ramayan.html"><span class="nav-icon">📚</span>रामायण</a></li>
-
-<li><a href="upanyasa.html"><span class="nav-icon">📕</span>उपन्यास</a></li>
-
-<li><a href="byakaran.html"><span class="nav-icon">🔤</span>नेपाली व्याकरण</a></li>
-
-</ul>
-
-</nav>
-
 
 <!-- HERO SECTION -->
 
-<section class="hero">
+<header class="hero">
+  <div class="flag">🇳🇵</div>
 
-<div class="hero-content">
+  <div class="container">
 
-<img src="logo.png" class="hero-logo" alt="💖AJ नेपाली साहित्य💖">
+    <!-- आफ्नो लोगोको फाइल logo.png राख्नुहोस् -->
+    <img src="logo.png" class="logo" alt="AJ नेपाली साहित्य लोगो">
 
-<h1>💖AJ नेपाली साहित्य💖</h1>
+    <h1><span>AJ</span> नेपाली साहित्य</h1>
 
-<h2>नेपाली भाषा, साहित्य र संस्कृतिको डिजिटल संसार</h2>
+    <p class="subtitle">
+      नेपाली भाषा साहित्य र संस्कृतिको डिजिटल संसार
+    </p>
 
-<div class="hero-motto">
-📖 पढौँ • ✍️ लेखौँ • 💡 सिकौँ • 🌱 सिर्जना गरौँ
-</div>
+    <div class="tagline">
+      🌺 लेखौँ पढौँ सिकौँ र सिर्जना गरौँ 🌺
+    </div>
 
-</div>
+    <p class="welcome">
+      🌼 AJ नेपाली साहित्य संसारमा स्वागत छ 🌼
+    </p>
 
+  </div>
+</header>
 
-<!-- WELCOME -->
+<div class="container">
 
-<div class="welcome-box">
+<!-- NAVIGATION -->
 
-<h2>🙏 AJ नेपाली साहित्यमा स्वागत छ</h2>
+<nav>
+  <a href="index.html"><span>🏠</span>गृहपृष्ठ</a>
+  <a href="katha.html"><span>📖</span>कथा</a>
+  <a href="kabita.html"><span>🪶</span>कविता</a>
+  <a href="nibandha.html"><span>📝</span>निबन्ध</a>
+  <a href="bal-sahitya.html"><span>🧒</span>बाल साहित्य</a>
+  <a href="jibani.html"><span>👤</span>जीवनी</a>
+  <a href="hanuman.html"><span>🙏</span>हनुमान चालीसा</a>
+  <a href="ramayan.html"><span>📚</span>रामायण</a>
+  <a href="upanyas.html"><span>📕</span>उपन्यास</a>
+  <a href="byakaran.html"><span>✍️</span>नेपाली व्याकरण</a>
+</nav>
 
-<p>
-नेपाली साहित्य तथा सांस्कृतिक सिर्जनालाई डिजिटल माध्यमबाट
-सबैसामु पुर्‍याउने हाम्रो सानो प्रयास हो।
-यहाँ पढौँ, लेखौँ, सिकौँ र नयाँ सिर्जना गरौँ।
-</p>
+<!-- THEME SELECTOR -->
 
-</div>
+<section class="theme-panel">
 
+  <h2 class="heading">🎨 थिम </h2>
 
-<!-- SEARCH -->
-
-<div class="search-box">
-
-<input
-type="text"
-id="searchInput"
-placeholder="🔍 कथा, कविता, निबन्ध आदि खोज्नुहोस्..."
-oninput="searchCategory()">
-
-<button onclick="searchCategory()">🔍 खोज्नुहोस्</button>
-
-</div>
-
-</section>
-
-
-<!-- DEPARTMENTS -->
-
-<section class="departments" id="departments">
-
-<div class="section-heading">
-
-<h2>📚 साहित्यका विभागहरू</h2>
-
-<p>आफूलाई मनपर्ने साहित्यिक विधा छान्नुहोस्।</p>
-
-</div>
-
-
-<div class="category-grid" id="categoryGrid">
-
-
-<div class="category-card red" data-name="कथा katha">
-<div class="icon">📖</div>
-<h3>कथा</h3>
-<p>रोचक, सामाजिक र प्रेरणादायी कथाहरू।</p>
-<a href="katha.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card blue" data-name="कविता kabita">
-<div class="icon">🪶</div>
-<h3>कविता</h3>
-<p>भावना र विचारका सुन्दर सिर्जनाहरू।</p>
-<a href="kabita.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card green" data-name="निबन्ध nibandha">
-<div class="icon">📝</div>
-<h3>निबन्ध</h3>
-<p>ज्ञान, शिक्षा र विचारमूलक निबन्धहरू।</p>
-<a href="nibandha.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card orange" data-name="बाल साहित्य bal sahitya">
-<div class="icon">🧒</div>
-<h3>बाल साहित्य</h3>
-<p>बालबालिकाका लागि रमाइला सामग्री।</p>
-<a href="bal-sahitya.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card purple" data-name="जीवनी jibani">
-<div class="icon">👤</div>
-<h3>जीवनी</h3>
-<p>महान् व्यक्तित्वहरूको जीवन परिचय।</p>
-<a href="jibani.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card maroon" data-name="हनुमान चालिसा hanuman chalisa">
-<div class="icon">🙏</div>
-<h3>हनुमान चालिसा</h3>
-<p>धार्मिक तथा भक्तिमय सामग्री।</p>
-<a href="hanuman-chalisa.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card sky" data-name="रामायण ramayan">
-<div class="icon">📚</div>
-<h3>रामायण</h3>
-<p>रामायणका विभिन्न काण्डहरू।</p>
-<a href="ramayan.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card teal" data-name="उपन्यास upanyasa">
-<div class="icon">📕</div>
-<h3>उपन्यास</h3>
-<p>नेपाली उपन्यास तथा साहित्यिक कथा।</p>
-<a href="upanyasa.html">पढ्नुहोस् →</a>
-</div>
-
-
-<div class="category-card violet" data-name="नेपाली व्याकरण byakaran">
-<div class="icon">🔤</div>
-<h3>नेपाली व्याकरण</h3>
-<p>शुद्ध भाषा, सही लेखन र व्याकरण।</p>
-<a href="byakaran.html">पढ्नुहोस् →</a>
-</div>
-
-
-</div>
-
-<div class="no-result" id="noResult">
-😔 माफ गर्नुहोस्! खोजिएको विभाग भेटिएन।
-</div>
+  <div class="themes" id="themes"></div>
 
 </section>
 
+<!-- LITERATURE CATEGORIES -->
 
-<!-- PURPOSE AND VISION -->
+<h2 class="heading">📚 साहित्यका विधाहरू छान्नुहोस्</h2>
 
-<section class="info-section">
+<section class="categories">
 
-<div class="info-card">
+  <a href="katha.html" class="category">
+    <div class="picture">📖</div>
+    <h3>कथा</h3>
+  </a>
 
-<div class="info-icon">🎯</div>
+  <a href="kabita.html" class="category">
+    <div class="picture">🪶</div>
+    <h3>कविता</h3>
+  </a>
 
-<div>
+  <a href="nibandha.html" class="category">
+    <div class="picture">📝</div>
+    <h3>निबन्ध</h3>
+  </a>
 
-<h2>मेरो उद्देश्य</h2>
+  <a href="bal-sahitya.html" class="category">
+    <div class="picture">🧒</div>
+    <h3>बाल साहित्य</h3>
+  </a>
 
-<p>
-नेपाली भाषा, साहित्य र संस्कृतिको संरक्षण,
-प्रवर्द्धन तथा विकास गर्नु हाम्रो मुख्य उद्देश्य हो।
-साहित्यिक सिर्जनामार्फत ज्ञान, सीप र सिर्जनशीलता
-बढाउनु हाम्रो प्रयास हो।
-</p>
+  <a href="jibani.html" class="category">
+    <div class="picture">👤</div>
+    <h3>जीवनी</h3>
+  </a>
 
-</div>
+  <a href="hanuman.html" class="category">
+    <div class="picture">🙏</div>
+    <h3>हनुमान चालीसा</h3>
+  </a>
 
-</div>
+  <a href="ramayan.html" class="category">
+    <div class="picture">🛕</div>
+    <h3>रामायण</h3>
+  </a>
 
+  <a href="upanyas.html" class="category">
+    <div class="picture">📚</div>
+    <h3>उपन्यास</h3>
+  </a>
 
-<div class="info-card">
-
-<div class="info-icon">💡</div>
-
-<div>
-
-<h2>मेराे विचार</h2>
-
-<p>
-पढौँ, लेखौँ, सिकौँ र सिर्जना गरौँ।
-आफ्नो भाषा र संस्कृतिलाई माया गरौँ।
-नयाँ पुस्तासम्म नेपाली साहित्यको महत्व पुर्‍याऔँ।
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- QUOTE -->
-
-<section class="quote">
-
-<h2>🇳🇵 हाम्रो गौरव, हाम्रो भाषा</h2>
-
-<p>
-भाषा हाम्रो पहिचान हो।<br>
-साहित्य हाम्रो सिर्जना हो।<br>
-संस्कृति हाम्रो गौरव हो।
-</p>
+  <a href="byakaran.html" class="category">
+    <div class="picture">✍️</div>
+    <h3>नेपाली व्याकरण</h3>
+  </a>
 
 </section>
 
+<!-- PURPOSE AND THOUGHT -->
 
-<!-- FOOTER -->
+<section class="info-grid">
+
+  <div class="info">
+    <h2>🎯 मेरो उद्देश्य</h2>
+    <p>
+      नेपाली साहित्यको संरक्षण, प्रवर्द्धन र प्रसार गर्नु,
+      सबैमा साहित्यप्रेम जगाउनु र डिजिटल माध्यमबाट
+      ज्ञानको उज्यालो बढाउनु नै मेरो उद्देश्य हो।
+    </p>
+  </div>
+
+  <div class="info quote">
+    <h2>🖋️ मेरो विचार</h2>
+    <p>
+      “पढाइले सोच बदल्छ, साहित्यले जीवन बदल्छ।
+      साहित्य पढौँ, लेखौँ र बाँडौँ।
+      साहित्य नै सभ्य समाजको आधार हो।”
+    </p>
+  </div>
+
+</section>
+
+<!-- CULTURAL PRIDE -->
+
+<section class="pride">
+
+  <h2>🇳🇵 हाम्रो गौरव हाम्रो भाषा 🇳🇵</h2>
+
+  <strong>नेपाली हाम्रो भाषा हाम्रो पहिचान।</strong>
+
+  <p>
+    भाषा हाम्रो पहिचान हो, संस्कृति हाम्रो सिर्जना हो।
+    साहित्य हाम्रो सिर्जना हो, संस्कृति हाम्रो गौरव हो।
+  </p>
+
+</section>
+
+</div>
+
+<!-- DEVELOPER FOOTER -->
 
 <footer>
 
-<div class="footer-top">
+  <div class="container">
 
-<div class="footer-brand">
+    <div class="footer-content">
 
-<img src="logo(5).png" alt="AJ Logo">
+      <div class="developer">
 
-<div>
+        <!-- आफ्नो फोटोको फाइल aayush.png राख्नुहोस् -->
+        <img src="aayush.png" class="avatar" alt="Aayush Jaishi">
 
-<h2>💖AJ नेपाली साहित्य💖</h2>
+        <div>
+          <p>👑 Developer by</p>
+          <h2>Aayush Jaishi</h2>
+          <p>
+            AJ नेपाली साहित्यका संस्थापक तथा विकासकर्ता
+          </p>
+        </div>
 
-<p>नेपाली भाषा र संस्कृतिको संरक्षण।</p>
+      </div>
 
-</div>
+      <div class="footer-message">
+        साहित्य पढौँ, जीवन समृद्ध बनाऔँ!
+        <div class="mountains">🏔️ ❄️ 🏔️</div>
+      </div>
 
-</div>
+    </div>
 
+    <div class="copyright">
+      © 2026 AJ नेपाली साहित्य |
+      सर्वाधिकार सुरक्षित |
+      पढौँ • लेखौँ • सिकौँ • सिर्जना गरौँ
+    </div>
 
-<div class="footer-links">
-
-<a href="index.html">गृहपृष्ठ</a>
-
-<a href="katha.html">कथा</a>
-
-<a href="kabita.html">कविता</a>
-
-<a href="nibandha.html">निबन्ध</a>
-
-<a href="byakaran.html">व्याकरण</a>
-
-<a href="#departments">विभागहरू</a>
-
-</div>
-
-</div>
-
-
-<div class="footer-bottom">
-
-<p>© 2026 💖AJ नेपाली साहित्य💖 | सर्वाधिकार सुरक्षित</p>
-
-<p>Developed by <strong>💖Aayush Jaishi❤</strong> 👨‍💻</p>
-
-<p class="nepal">❤️ Made with pride in Nepal 🇳🇵</p>
-
-<p>📖 पढौँ • ✍️ लेखौँ • 💡 सिकौँ • 🌱 सिर्जना गरौँ</p>
-
-</div>
+  </div>
 
 </footer>
 
-
-<!-- JAVASCRIPT -->
+<!-- 15 THEMES -->
 
 <script>
 
+const themes = [
 
-// THEME CHANGE
+{
+name:"लाइट",
+color:"#fff8e8",
+bg:"#fffaf0",
+card:"#ffffff",
+text:"#30251c",
+primary:"#b65a12"
+},
 
-function changeTheme() {
+{
+name:"डार्क",
+color:"#101827",
+bg:"#101827",
+card:"#1b2638",
+text:"#f1f5ff",
+primary:"#6ba7ff"
+},
 
-let theme = document.getElementById("themeSelect").value;
+{
+name:"ब्लु",
+color:"#075bd8",
+bg:"#eaf3ff",
+card:"#ffffff",
+text:"#12275b",
+primary:"#075bd8"
+},
 
-if(theme === "default") {
+{
+name:"स्काइब्लु",
+color:"#22b9f3",
+bg:"#e8faff",
+card:"#ffffff",
+text:"#123d58",
+primary:"#058fcb"
+},
 
-document.documentElement.removeAttribute("data-theme");
+{
+name:"पिंक",
+color:"#f45ca6",
+bg:"#fff0f7",
+card:"#ffffff",
+text:"#52233c",
+primary:"#c72e79"
+},
 
-} else {
+{
+name:"स्काइपिंक",
+color:"#f9a5d4",
+bg:"#fff2fb",
+card:"#ffffff",
+text:"#4a2c62",
+primary:"#8d48bd"
+},
 
-document.documentElement.setAttribute("data-theme",theme);
+{
+name:"बैजनी",
+color:"#9333ea",
+bg:"#f5edff",
+card:"#ffffff",
+text:"#35175e",
+primary:"#7431c8"
+},
 
+{
+name:"गुलाबी",
+color:"#fb7185",
+bg:"#fff1f2",
+card:"#ffffff",
+text:"#4c1d2b",
+primary:"#be3455"
+},
+
+{
+name:"हरियो",
+color:"#22c55e",
+bg:"#edfff3",
+card:"#ffffff",
+text:"#123d29",
+primary:"#15803d"
+},
+
+{
+name:"बैंगनी",
+color:"#6d28d9",
+bg:"#f2efff",
+card:"#ffffff",
+text:"#2d2058",
+primary:"#5b35bd"
+},
+
+{
+name:"पहेंलो",
+color:"#facc15",
+bg:"#fffbe7",
+card:"#ffffff",
+text:"#473a12",
+primary:"#b58108"
+},
+
+{
+name:"रातो",
+color:"#ef4444",
+bg:"#fff0f0",
+card:"#ffffff",
+text:"#4c1515",
+primary:"#c5222c"
+},
+
+{
+name:"ओसन",
+color:"#0891b2",
+bg:"#e8fbff",
+card:"#ffffff",
+text:"#123c4b",
+primary:"#087f9e"
+},
+
+{
+name:"फरेस्ट",
+color:"#166534",
+bg:"#effaf0",
+card:"#ffffff",
+text:"#183c24",
+primary:"#216e39"
+},
+
+{
+name:"रोज",
+color:"#be123c",
+bg:"#fff0f4",
+card:"#ffffff",
+text:"#50182c",
+primary:"#a91e4a"
 }
 
-localStorage.setItem("ajTheme",theme);
+];
 
-}
+const themeBox = document.getElementById("themes");
 
+themes.forEach((theme,index)=>{
 
-// LOAD SAVED THEME
+  const button = document.createElement("button");
 
-window.addEventListener("DOMContentLoaded",function(){
+  button.className = "theme";
 
-let saved = localStorage.getItem("ajTheme");
+  button.innerHTML = `
+    <span class="color" style="background:${theme.color}"></span>
+    ${theme.name}
+  `;
 
-if(saved) {
+  button.addEventListener("click",()=>{
 
-document.getElementById("themeSelect").value=saved;
+    document.documentElement.style.setProperty(
+      "--bg",theme.bg
+    );
 
-if(saved !== "default") {
+    document.documentElement.style.setProperty(
+      "--card",theme.card
+    );
 
-document.documentElement.setAttribute("data-theme",saved);
+    document.documentElement.style.setProperty(
+      "--text",theme.text
+    );
 
-}
+    document.documentElement.style.setProperty(
+      "--primary",theme.primary
+    );
 
-}
+    document.querySelectorAll(".theme").forEach(btn=>{
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    localStorage.setItem("aj-theme",index);
+
+  });
+
+  themeBox.appendChild(button);
 
 });
 
+/* SAVE SELECTED THEME */
 
-// MOBILE MENU
+const savedTheme = localStorage.getItem("aj-theme");
 
-function toggleMenu() {
+if(savedTheme !== null){
 
-document.getElementById("navigation").classList.toggle("active");
+  const savedButton = themeBox.children[savedTheme];
 
-}
+  if(savedButton){
+    savedButton.click();
+  }
 
+}else{
 
-// SEARCH SYSTEM
-
-function searchCategory() {
-
-let input = document.getElementById("searchInput")
-.value.toLowerCase().trim();
-
-let cards = document.querySelectorAll(".category-card");
-
-let found = 0;
-
-cards.forEach(function(card){
-
-let name = card.getAttribute("data-name").toLowerCase();
-
-if(name.includes(input)) {
-
-card.style.display="block";
-
-found++;
-
-} else {
-
-card.style.display="none";
-
-}
-
-});
-
-document.getElementById("noResult").style.display =
-found === 0 ? "block" : "none";
+  themeBox.children[2].click();
 
 }
 
