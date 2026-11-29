@@ -4,924 +4,793 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>कथा | AJ नेपाली साहित्य</title>
+<meta name="theme-color" content="#123c62">
+<title>कथा संसार | AJ नेपाली साहित्य</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
-
 :root{
-  --bg:#f8f6ef;
-  --card:#ffffff;
-  --text:#252116;
-  --muted:#766d5b;
-  --gold:#d6a82c;
-  --gold2:#ffe18a;
-  --border:#e7d8a6;
-  --shadow:0 10px 35px rgba(50,35,10,.12);
+ --primary:#123c62;
+ --secondary:#147e9d;
+ --gold:#d6b36e;
+ --bg:#f1f5fa;
+ --card:#fff;
+ --text:#27384a;
+ --muted:#748397;
+ --border:#dce5ee;
+ --shadow:0 8px 25px rgba(20,50,80,.09);
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  font-family:'Noto Sans Devanagari',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  transition:.3s;
+ margin:0;
+ font-family:'Noto Sans Devanagari',sans-serif;
+ background:var(--bg);
+ color:var(--text);
 }
-
-body.dark{
-  --bg:#111117;
-  --card:#1d1b24;
-  --text:#f7f0dc;
-  --muted:#c0b7a4;
-  --border:#4d4126;
-  --shadow:0 12px 35px rgba(0,0,0,.35);
+header{
+ text-align:center;
+ color:white;
+ padding:35px 15px;
+ background:linear-gradient(120deg,#071e38e8,#126184d9),
+ url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover;
+ border-bottom:5px solid var(--gold);
 }
-
-body.blue{
-  --bg:#edf5ff;
-  --card:#ffffff;
-  --text:#17345b;
-  --muted:#70829a;
-  --gold:#2776d2;
-  --gold2:#80c8ff;
-  --border:#cce0fa;
-}
-
-body.pink{
-  --bg:#fff0f7;
-  --card:#ffffff;
-  --text:#632c4d;
-  --muted:#a47b91;
-  --gold:#d85b9b;
-  --gold2:#ffaed3;
-  --border:#f5cce1;
-}
-
-body.green{
-  --bg:#effaf2;
-  --card:#ffffff;
-  --text:#244b35;
-  --muted:#71907c;
-  --gold:#299b62;
-  --gold2:#8ce0b0;
-  --border:#ccebd5;
-}
-
-/* HEADER */
-
-.hero{
-  text-align:center;
-  padding:35px 15px;
-  color:#fff;
-  background:
-    linear-gradient(120deg,#080d19dd,#161626cc,#45300bcc),
-    url("https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1600&q=85")
-    center/cover;
-  border-bottom:4px solid var(--gold);
-  box-shadow:var(--shadow);
-}
-
 .logo{
-  width:145px;
-  height:145px;
-  object-fit:contain;
-  border-radius:50%;
-  border:3px solid var(--gold);
-  background:white;
-  box-shadow:0 0 30px #e5b52b55;
+ width:82px;height:82px;border-radius:50%;
+ margin:auto;background:#fff;color:#17466e;
+ border:3px solid var(--gold);
+ display:grid;place-items:center;
+ font:bold 27px Georgia;
 }
-
-.brand{
-  font-size:15px;
-  margin-top:12px;
-  letter-spacing:2px;
-  color:#ffe28a;
-  font-weight:bold;
+.logo small{display:block;font:10px Arial}
+header h1{font-size:30px;margin:14px 0 5px}
+header h2{color:#ffe1a0;font-size:27px;margin:14px}
+header p{font-size:13px;color:#e4efff}
+.container{max-width:1250px;margin:auto;padding:22px}
+.welcome,.search-panel,.category-panel,.story-card,.reader{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:15px;
+ box-shadow:var(--shadow);
 }
-
-.hero h1{
-  font-size:clamp(35px,7vw,60px);
-  margin:10px 0;
-  color:#ffe18a;
-  text-shadow:0 4px 15px #000;
+.welcome{text-align:center;padding:25px;margin-bottom:20px}
+.welcome h2{color:var(--primary)}
+.welcome p{line-height:2;color:var(--muted);font-size:14px}
+.top-tools{
+ display:flex;justify-content:flex-end;gap:10px;
+ flex-wrap:wrap;margin-bottom:15px;
 }
-
-.hero p{
-  max-width:700px;
-  margin:auto;
-  line-height:2;
-  font-size:14px;
+select,input,button{font-family:inherit}
+select{
+ padding:11px;border:1px solid var(--border);
+ border-radius:9px;background:var(--card);color:var(--text);
 }
-
-.hero-line{
-  width:100px;
-  height:4px;
-  background:linear-gradient(90deg,#a87912,#ffe18a,#a87912);
-  margin:18px auto;
-  border-radius:20px;
-}
-
-/* THEME */
-
-.theme-area{
-  max-width:1200px;
-  margin:15px auto;
-  padding:0 15px;
-  display:flex;
-  justify-content:flex-end;
-}
-
-.theme-box{position:relative}
-
-.theme-toggle{
-  padding:10px 16px;
-  border-radius:25px;
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--border);
-  cursor:pointer;
-  font-family:inherit;
-  box-shadow:var(--shadow);
-}
-
-.theme-options{
-  display:none;
-  position:absolute;
-  top:45px;
-  right:0;
-  z-index:10;
-  width:210px;
-  padding:13px;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:15px;
-  box-shadow:var(--shadow);
-}
-
-.theme-options.show{display:block}
-
-.theme-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-}
-
-.theme-choice{
-  padding:9px;
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:9px;
-  cursor:pointer;
-  font-family:inherit;
-}
-
-/* MAIN */
-
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:10px 16px 45px;
-}
-
-.intro{
-  text-align:center;
-  padding:20px;
-  border-radius:20px;
-  background:var(--card);
-  border:1px solid var(--border);
-  box-shadow:var(--shadow);
-}
-
-.intro h2{
-  margin:0 0 10px;
-  color:var(--gold);
-}
-
-.intro p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
-}
-
-/* SEARCH */
-
-.search-row{
-  display:flex;
-  gap:10px;
-  margin:25px 0;
-}
-
+.search-panel{padding:16px;margin-bottom:20px}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
 .search-row input{
-  flex:1;
-  min-width:0;
-  padding:14px;
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:13px;
-  font-family:inherit;
-  outline:none;
+ flex:1;min-width:180px;padding:14px;
+ border:1px solid var(--border);border-radius:9px;
+ background:var(--bg);color:var(--text);outline:none;
 }
-
-.search-row input:focus{
-  border-color:var(--gold);
+button{cursor:pointer}
+.btn{
+ padding:12px 16px;border:0;border-radius:9px;
+ color:white;background:var(--primary);
 }
-
-.fav-button{
-  padding:12px 17px;
-  border:0;
-  border-radius:13px;
-  background:linear-gradient(120deg,#806019,#d6a82c,#f3d777);
-  color:white;
-  cursor:pointer;
-  font-family:inherit;
-  font-weight:bold;
+.btn:hover{opacity:.85}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;
+ margin:25px 0 14px;
 }
-
-/* CATEGORIES */
-
-.category-title{margin:22px 0 12px}
-
-.categories{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:5px 2px 14px;
+.section-title h2{font-size:20px;color:var(--primary);margin:0}
+.category-panel{padding:17px}
+.categories{display:flex;flex-wrap:wrap;gap:9px}
+.cat{
+ padding:11px 14px;border:1px solid var(--border);
+ border-radius:9px;background:var(--bg);color:var(--text);
+ font-size:13px;
 }
-
-.cat-btn{
-  flex-shrink:0;
-  padding:10px 16px;
-  border:1px solid var(--border);
-  border-radius:25px;
-  background:var(--card);
-  color:var(--text);
-  cursor:pointer;
-  font-family:inherit;
-}
-
-.cat-btn.active,.cat-btn:hover{
-  background:linear-gradient(120deg,#806019,#d6a82c,#f3d777);
-  color:white;
-  border-color:transparent;
-}
-
-/* STORIES */
-
-.story-count{
-  color:var(--muted);
-  font-size:13px;
-  margin:12px 0;
-}
-
+.cat.active,.cat:hover{background:var(--primary);color:white}
 .story-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:16px;
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+ gap:16px;
 }
-
-.story-card{
-  position:relative;
-  overflow:hidden;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:18px;
-  box-shadow:var(--shadow);
-  transition:.25s;
-}
-
-.story-card:before{
-  content:"";
-  position:absolute;
-  top:0;left:0;right:0;
-  height:4px;
-  background:linear-gradient(90deg,#806019,#ffe18a,#806019);
-}
-
+.story-card{overflow:hidden;transition:.2s}
 .story-card:hover{transform:translateY(-4px)}
-
-.story-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+.story-image{
+ height:105px;display:grid;place-items:center;
+ font-size:43px;color:white;
+ background:linear-gradient(120deg,var(--primary),var(--secondary));
+ border-bottom:3px solid var(--gold);
 }
-
-.story-category{
-  color:var(--gold);
-  background:var(--bg);
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:12px;
-}
-
-.heart{
-  background:none;
-  border:none;
-  font-size:23px;
-  cursor:pointer;
-}
-
-.story-card h3{
-  margin:14px 0;
-  line-height:1.8;
-}
-
-.story-card p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:2;
-  display:-webkit-box;
-  -webkit-line-clamp:4;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-
-.read-btn{
-  width:100%;
-  margin-top:12px;
-  padding:12px;
-  border:0;
-  border-radius:12px;
-  background:linear-gradient(120deg,#806019,#d6a82c,#f3d777);
-  color:white;
-  font-family:inherit;
-  font-weight:bold;
-  cursor:pointer;
-}
-
+.story-content{padding:15px}
+.story-content h3{font-size:15px;color:var(--primary);line-height:1.8}
+.story-content p{font-size:12px;color:var(--muted);line-height:1.8}
+.card-actions{display:flex;gap:8px}
+.card-actions button{flex:1;padding:10px 5px;border:0;border-radius:8px}
+.read{background:var(--primary);color:white}
+.heart{background:#fff0f3;color:#bd315c;font-size:17px}
+.count{font-size:12px;color:var(--muted)}
 .empty{
-  grid-column:1/-1;
-  text-align:center;
-  padding:40px;
-  color:var(--muted);
+ grid-column:1/-1;text-align:center;padding:35px;
+ background:var(--card);border-radius:12px;color:var(--muted)
 }
-
-/* STORY MODAL */
-
+.pagination{
+ display:flex;justify-content:center;gap:8px;
+ margin:25px 0;flex-wrap:wrap;
+}
+.pagination button{
+ border:1px solid var(--border);padding:10px 14px;
+ border-radius:8px;background:var(--card);color:var(--text)
+}
+.pagination button.active{background:var(--primary);color:white}
 .modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#000b;
-  padding:15px;
-  overflow:auto;
+ display:none;position:fixed;inset:0;z-index:99;
+ background:#071728eF;overflow-y:auto;padding:12px;
 }
-
-.modal.show{
-  display:flex;
-  justify-content:center;
+.reader{
+ max-width:950px;margin:20px auto;overflow:hidden;
+ border:2px solid var(--gold);
 }
-
-.modal-content{
-  width:100%;
-  max-width:800px;
-  margin:25px auto;
-  padding:25px;
-  background:var(--card);
-  color:var(--text);
-  border-radius:20px;
-  box-shadow:0 20px 70px #0005;
+.reader-head{
+ text-align:center;padding:35px 20px;
+ background:linear-gradient(120deg,#0b2946,#126384);
+ color:white;
+ border-bottom:4px solid var(--gold);
 }
-
-.modal-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  border-bottom:2px solid var(--border);
-  padding-bottom:12px;
-}
-
-.modal-header h2{
-  color:var(--gold);
-  font-size:20px;
-  line-height:1.8;
-}
-
+.reader-head h2{line-height:1.8}
 .close{
-  width:38px;
-  height:38px;
-  border:0;
-  border-radius:50%;
-  background:var(--bg);
-  color:var(--text);
-  cursor:pointer;
-  font-size:22px;
+ float:right;background:#b22f50;color:white;
+ border:0;padding:10px 14px;border-radius:8px;
 }
-
-.full-story{
-  white-space:pre-line;
-  line-height:2.3;
-  font-size:15px;
-  text-align:justify;
-  margin-top:20px;
-  padding:20px;
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:15px;
+.reader-body{padding:25px}
+.reader-body h2{text-align:center;color:var(--primary);line-height:1.9}
+.reader-info{
+ display:flex;justify-content:center;gap:15px;
+ flex-wrap:wrap;color:var(--muted);font-size:12px;
+ margin-bottom:22px;
 }
-
-/* DEVELOPER */
-
-.developer{
-  max-width:1200px;
-  margin:25px auto;
-  padding:16px;
+.paper{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:12px;padding:30px;
 }
-
-.dev-card{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:22px;
-  padding:24px;
-  background:linear-gradient(130deg,#111119,#25212e,#705315);
-  color:white;
-  border:2px solid #d6a82c;
-  border-radius:25px;
-  box-shadow:0 15px 40px #0002;
+#storyText{font-size:17px;line-height:2.35;text-align:justify}
+#storyText p{margin-bottom:27px;text-indent:30px}
+.lesson{
+ margin-top:25px;padding:18px;
+ border-left:5px solid var(--gold);
+ background:var(--card);border-radius:8px;line-height:2;
 }
-
-.dev-photo{
-  width:125px;
-  height:125px;
-  object-fit:cover;
-  object-position:top;
-  border-radius:50%;
-  border:4px solid #e3b93d;
+.reader-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.reader-tools button{
+ border:1px solid var(--border);padding:9px 12px;
+ border-radius:8px;background:var(--card);color:var(--text)
 }
-
-.dev-info{flex:1;min-width:200px}
-
-.dev-info h2{
-  color:#ffe18a;
-  margin:0 0 8px;
+footer{text-align:center;padding:30px;color:var(--muted);line-height:2}
+@media(max-width:550px){
+ .container{padding:12px}
+ header h1{font-size:24px}
+ .reader-body{padding:12px}
+ .paper{padding:17px}
+ #storyText{font-size:15px;line-height:2.1}
+ .search-row button{flex:1}
 }
-
-.dev-info p{
-  line-height:1.9;
-  font-size:13px;
+body.dark{
+ --bg:#101c2c;--card:#1c2b3e;--text:#edf3fa;
+ --muted:#b3c0d0;--border:#35475c;
+ --primary:#83b8ec;--secondary:#3986a9;
 }
-
-.dev-contact{
-  display:inline-block;
-  margin-top:8px;
-  padding:10px 14px;
-  border-radius:25px;
-  border:1px solid #e3b93d;
-  color:#ffe18a;
-  text-decoration:none;
-}
-
-/* FOOTER */
-
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  border-top:1px solid var(--border);
-  font-size:12px;
-}
-
-@media(max-width:600px){
-  .logo{width:110px;height:110px}
-  .hero{padding:25px 12px}
-  .search-row{flex-wrap:wrap}
-  .search-row input{flex-basis:100%}
-  .modal-content{padding:17px}
-  .full-story{padding:13px;font-size:14px}
-  .dev-card{padding:17px}
-  .dev-photo{width:95px;height:95px}
-}
+body.green{--primary:#176342;--secondary:#32956a;--bg:#edf6ee}
+body.pink{--primary:#a63868;--secondary:#ce6896;--bg:#fff0f5}
+body.purple{--primary:#67439d;--secondary:#9572c8;--bg:#f5f0ff}
+body.ocean{--primary:#087c91;--secondary:#21a3b2;--bg:#eefafa}
+body.orange{--primary:#a85c20;--secondary:#dc9145;--bg:#fff5e9}
+body.rose{--primary:#a04450;--secondary:#d66d77;--bg:#fff0f0}
+body.sepia{--primary:#77512c;--secondary:#a98250;--bg:#f4ecdc}
+body.forest{--primary:#315c42;--secondary:#6b965c;--bg:#eff4e9}
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header class="hero">
-
-  <!-- आफ्नो logo.png यही HTML सँगै राख्नु -->
-  <img src="logo.png" class="logo" alt="AJ नेपाली साहित्य Logo">
-
-  <div class="brand">📚 AJ नेपाली साहित्य</div>
-
-  <h1>📖 कथा संसार</h1>
-
-  <p>
-    नेपाली कथा, कल्पना, भावना, जीवन र साहित्यको सुन्दर संसारमा स्वागत छ।
-    यहाँ प्रत्येक कथाले एउटा नयाँ अनुभव र सन्देश बोकेको छ।
-  </p>
-
-  <div class="hero-line"></div>
-
+<header>
+ <div class="logo">AJ<small>नेपाली साहित्य</small></div>
+ <h1>AJ नेपाली साहित्य</h1>
+ <p>नेपाली भाषा, संस्कृति र सिर्जनाको डिजिटल संसार</p>
+ <h2>📚 कथा संसार</h2>
+ <p>पढौँ • बुझौँ • सिकौँ • सिर्जना गरौँ</p>
 </header>
 
-<!-- THEME -->
-<div class="theme-area">
-  <div class="theme-box">
-
-    <button class="theme-toggle" onclick="toggleThemes()">
-      🎨 Theme परिवर्तन
-    </button>
-
-    <div class="theme-options" id="themeOptions">
-      <h4>🌈 Theme छान्नुहोस्</h4>
-
-      <div class="theme-grid">
-        <button class="theme-choice" onclick="setTheme('')">🌟 Gold</button>
-        <button class="theme-choice" onclick="setTheme('dark')">🌙 Dark</button>
-        <button class="theme-choice" onclick="setTheme('blue')">💙 Blue</button>
-        <button class="theme-choice" onclick="setTheme('pink')">💗 Pink</button>
-        <button class="theme-choice" onclick="setTheme('green')">💚 Green</button>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- MAIN -->
 <main class="container">
 
-  <section class="intro">
-    <h2>✨ कथा संसारमा स्वागत छ ✨</h2>
-    <p>
-      जीवनका अनुभव, कल्पना, प्रेरणा, मित्रता, प्रेम, संघर्ष र
-      शिक्षाले भरिएका नेपाली कथाहरू पढ्नुहोस्।
-    </p>
-  </section>
+ <div class="top-tools">
+  <label>🎨 थिम परिवर्तन:</label>
+  <select id="theme" onchange="setTheme(this.value)">
+   <option value="">उज्यालो</option>
+   <option value="dark">अँध्यारो</option>
+   <option value="green">हरियो</option>
+   <option value="pink">गुलाबी</option>
+   <option value="purple">बैजनी</option>
+   <option value="ocean">समुद्री</option>
+   <option value="orange">सुन्तला</option>
+   <option value="rose">रोज</option>
+   <option value="sepia">किताबी</option>
+   <option value="forest">वन</option>
+  </select>
+ </div>
 
-  <!-- SEARCH -->
-  <div class="search-row">
-    <input
-      type="search"
-      id="searchInput"
-      placeholder="🔍 कथा खोज्नुहोस्..."
-      oninput="renderStories()">
+ <section class="welcome">
+  <h2>📖 कथा संसारमा स्वागत छ</h2>
+  <p>
+   AJ नेपाली साहित्यको कथा संसारमा तपाईंले विभिन्न
+   विधाका नेपाली कथाहरू पढ्न सक्नुहुन्छ।
+   प्रेरणा, नैतिकता, मित्रता, प्रेम, समाज, इतिहास,
+   प्रकृति, संस्कृति र जीवनका अनेकौँ अनुभवहरूलाई
+   साहित्यिक रूपमा प्रस्तुत गर्ने हाम्रो प्रयास हो।
+   नेपाली भाषा र साहित्यको संरक्षण तथा प्रवर्द्धन
+   गर्नु हाम्रो उद्देश्य हो।
+  </p>
+ </section>
 
-    <button class="fav-button" onclick="showFavorites()">
-      ❤️ मनपर्ने कथा
-    </button>
+ <section class="search-panel">
+  <div class="section-title">
+   <h2>🔎 कथा खोज्नुहोस्</h2>
+   <button class="btn" onclick="showFavorites()">❤️ मन पर्ने कथा</button>
   </div>
+  <div class="search-row">
+   <input id="search" placeholder="कथाको नाम लेख्नुहोस्..." oninput="render()">
+   <button class="btn" onclick="clearSearch()">खोजी हटाउनुहोस्</button>
+  </div>
+ </section>
 
-  <!-- CATEGORY -->
-  <h3 class="category-title">📚 कथा Category</h3>
-
+ <section class="category-panel">
+  <div class="section-title">
+   <h2>📚 १५ कथा विधाहरू</h2>
+  </div>
   <div class="categories" id="categories"></div>
+ </section>
 
-  <div class="story-count" id="storyCount"></div>
+ <div class="section-title">
+  <h2 id="currentTitle">📖 सबै कथाहरू</h2>
+  <span class="count" id="count"></span>
+ </div>
 
-  <!-- STORY GRID -->
-  <div class="story-grid" id="storyGrid"></div>
+ <div class="story-grid" id="stories"></div>
+ <div class="pagination" id="pagination"></div>
 
 </main>
 
-<!-- STORY MODAL -->
-<div class="modal" id="storyModal" onclick="closeOutside(event)">
-  <div class="modal-content">
-
-    <div class="modal-header">
-      <h2 id="modalTitle"></h2>
-      <button class="close" onclick="closeModal()">×</button>
-    </div>
-
-    <div class="full-story" id="modalStory"></div>
-
-  </div>
-</div>
-
-<!-- DEVELOPER SECTION -->
-<section class="developer">
-
-  <div class="dev-card">
-
-    <!-- आफ्नो developer फोटो developer.jpg नाममा यही HTML सँगै राख्नु -->
-    <img src="aayush.jpg" class="dev-photo" alt="AJ नेपाली साहित्य aayush">
-
-    <div class="dev-info">
-      <h2>👑 Founder & Developer</h2>
-
-      <p>
-        <strong>AJ नेपाली साहित्य</strong><br>
-        नेपाली कथा, कविता, बाल साहित्य र नेपाली साहित्यलाई
-        डिजिटल संसारमा सबैसम्म पुर्‍याउने प्रयास।
-      </p>
-
-      <p>
-        🌟 नेपाली साहित्यको संरक्षण र प्रवर्द्धन हाम्रो उद्देश्य।
-      </p>
-
-      <a class="dev-contact" href="tel:">
-      
-      </a>
-    </div>
-
-  </div>
-
-</section>
-
 <footer>
-  © 2026 AJ नेपाली साहित्य | कथा संसार 📚<br><br>
-  नेपाली साहित्यको डिजिटल यात्रा ✨
+ <strong>AJ नेपाली साहित्य</strong><br>
+ संस्थापक तथा विकासकर्ता: आयुष जैशी<br>
+ © २०२६ सबै अधिकार सुरक्षित।
 </footer>
 
-<!-- JAVASCRIPT -->
+<div class="modal" id="modal">
+ <article class="reader">
+  <div class="reader-head">
+   <button class="close" onclick="closeReader()">✕ बन्द</button>
+   <h2 id="readerTitle"></h2>
+   <p>AJ नेपाली साहित्य | कथा संसार</p>
+  </div>
+
+  <div class="reader-body">
+   <div class="reader-info">
+    <span id="readerCategory"></span>
+    <span>✍️ AJ नेपाली साहित्य</span>
+    <span>📚 नेपाली कथा</span>
+   </div>
+
+   <div class="reader-tools">
+    <button onclick="font(-1)">अ− अक्षर घटाउनुहोस्</button>
+    <button onclick="font(1)">अ+ अक्षर बढाउनुहोस्</button>
+    <button onclick="toggleCurrentFavorite()">❤️ मन पर्ने</button>
+   </div>
+
+   <div class="paper">
+    <h2 id="paperTitle"></h2>
+    <div id="storyText"></div>
+    <div class="lesson" id="lesson"></div>
+   </div>
+  </div>
+ </article>
+</div>
+
 <script>
 
-/* CATEGORY LIST */
-const categories=[
-  "प्रेरणादायी कथा",
-  "नैतिक कथा",
-  "बाल कथा",
-  "मित्रता कथा",
-  "सामाजिक कथा",
-  "प्रेम कथा",
-  "जीवन कथा"
-];
+// ====================================
+// १५ वटा कथा विधा
+// ====================================
 
-/* STORY DATA */
-const storyData=[
+const data={
 
-{
-category:"प्रेरणादायी कथा",
-title:"मेहनतको फल",
-intro:`रमेश एउटा सानो गाउँमा बस्ने मेहनती विद्यार्थी थियो।
-उसको परिवार आर्थिक रूपमा कमजोर थियो, तर ऊ पढाइमा
-अगाडि बढ्ने सपना देख्थ्यो।`,
-middle:`उसले बिहान घरको काममा सहयोग गर्थ्यो र त्यसपछि विद्यालय जान्थ्यो।
-कहिलेकाहीँ थकाइ लाग्थ्यो, तर उसले आफ्नो लक्ष्य सम्झेर मेहनत जारी राख्थ्यो।
+"प्रेरणादायी कथा":{
+icon:"🌟",
+titles:[
+"सपनाको नयाँ यात्रा","मेहनतको फल","आत्मविश्वासको शक्ति",
+"असफलताबाट सफलता","आशाको किरण","संघर्षको यात्रा",
+"लक्ष्यको खोजी","नयाँ सम्भावना","हार नमान्ने विद्यार्थी",
+"सफलताको पहिलो पाइला","परिश्रमको पहिचान","सपना र यथार्थ",
+"अँध्यारोपछि उज्यालो","आत्मबलको परीक्षा","अवसरको सदुपयोग",
+"समयको सदुपयोग","अडिग संकल्प","साहसको परिचय",
+"नयाँ बिहानी","सफलताको रहस्य"
+]},
+"नैतिक कथा":{
+icon:"⚖️",
+titles:[
+"इमानदारीको पुरस्कार","सत्यको विजय","लोभको परिणाम",
+"दयाको शक्ति","सहयोगको महत्त्व","वचनको मूल्य",
+"असल कर्मको फल","न्यायको बाटो","क्षमाको महत्त्व",
+"कर्तव्यको पाठ","सत्य बोल्ने बालक","निस्वार्थ सहयोग",
+"अरूको सम्मान","धैर्यको परीक्षा","विनम्रताको शक्ति",
+"सदाचारको बाटो","इमानदार किसान","विश्वासको मूल्य",
+"गल्तीको स्वीकार","असल व्यवहार"
+]},
+"बाल कथा":{
+icon:"🧒",
+titles:[
+"बुद्धिमान खरायो","बोल्ने रूख","जादुमय पुस्तक",
+"सानो किसान","वनको रहस्य","चतुर बालक",
+"सुनौलो चराको कथा","इमानदार गोठालो","मित्र हात्ती",
+"सपनाको विद्यालय","रहस्यमय बगैँचा","सानो वैज्ञानिक",
+"हराएको पेन्सिल","जिज्ञासु बालक","पुतलीको यात्रा",
+"जंगलको साथी","पानीको थोपा","बोल्ने चरा",
+"साहसी बालिका","ज्ञानको खोजी"
+]},
+"मित्रता कथा":{
+icon:"🤝",
+titles:[
+"साँचो साथी","मित्रताको परीक्षा","दुःखमा साथ",
+"दुई साथीको यात्रा","विश्वासको सम्बन्ध","सहयोगी हात",
+"बाल्यकालको मित्रता","साथीको सम्मान","एकताको शक्ति",
+"मित्रताको उपहार","पुरानो मित्र","संकटको साथी",
+"मनको सम्बन्ध","साझा सपना","मित्रताको पुल",
+"सम्झनाको यात्रा","सहयात्रा","साथीको वाचा",
+"मित्रताको विजय","विश्वासिलो साथी"
+]},
+"सामाजिक कथा":{
+icon:"🏘️",
+titles:[
+"गाउँको परिवर्तन","शिक्षाको उज्यालो","समानताको आवाज",
+"समाजको जिम्मेवारी","वृद्ध आमाबुबा","सहयोगी समुदाय",
+"स्वच्छ गाउँ","महिलाको सम्मान","नयाँ पुस्ताको सोच",
+"समाजको ऐना","एकताको गाउँ","शिक्षित समाज",
+"सामाजिक सद्भाव","सहकार्यको बाटो","अधिकारको आवाज",
+"परिवर्तनको सुरुवात","गाउँको विकास","मानवीय सम्बन्ध",
+"सामाजिक न्याय","साझा जिम्मेवारी"
+]},
+"प्रेम कथा":{
+icon:"❤️",
+titles:[
+"अधुरो पत्र","मनको भावना","समयको प्रतीक्षा",
+"सम्झनाको बाटो","निस्वार्थ माया","दूरीको सम्बन्ध",
+"वर्षौंपछिको भेट","प्रेम र विश्वास","मनको संवाद",
+"पहिलो परिचय","एउटा सम्झना","समयले जोडेको सम्बन्ध",
+"मनको आवाज","प्रतीक्षाको क्षण","अनुभूतिको संसार",
+"विश्वासको सम्बन्ध","मौन संवाद","समर्पणको कथा",
+"सम्झनाको वर्षा","अविस्मरणीय भेट"
+]},
+"जीवन कथा":{
+icon:"🌱",
+titles:[
+"जीवनको यात्रा","समयको मूल्य","आमाको सपना",
+"बुबाको संघर्ष","जीवनको पाठ","नयाँ सुरुवात",
+"संघर्ष र आशा","परिवारको महत्त्व","आफ्नो पहिचान",
+"बदलिँदो समय","अनुभवको संसार","जीवनको मोड",
+"सुख र दुःख","समयको परिवर्तन","आत्मखोजी",
+"अधुरो चाहना","नयाँ अध्याय","जीवनको अर्थ",
+"सम्झनाको बाटो","परिपक्वताको यात्रा"
+]},
+"सांस्कृतिक कथा":{
+icon:"🎭",
+titles:[
+"दशैँको सम्झना","तिहारको उत्सव","माघीको खुसी",
+"गाउँको जात्रा","परम्पराको संरक्षण","लोकगीतको महत्त्व",
+"पुर्खाको संस्कार","हाम्रो संस्कृति","चाडपर्वको खुसी",
+"एकताको पर्व","देउसी भैलो","गाउँको मेला",
+"संस्कृतिको पहिचान","परम्पराको कथा","लोकनृत्य",
+"सांस्कृतिक सम्पदा","परिवारको पर्व","पुर्खाको सम्झना",
+"हाम्रो मौलिकता","संस्कृतिको संरक्षण"
+]},
+"भेषभूषा सम्बन्धी कथा":{
+icon:"👘",
+titles:[
+"दौरा सुरुवालको पहिचान","गुन्यु चोलीको कथा",
+"थारू पहिरनको गौरव","नेपाली टोपी","हिमाली भेषभूषा",
+"पहाडको पहिरन","तराईको पहिरन","परम्परागत पोसाक",
+"पहिचानको सम्मान","पुर्खाको पहिरन","गुरुङ पोसाक",
+"मगर संस्कृति","नेवारी पहिरन","शेर्पा पोसाक",
+"मौलिक पहिचान","लिम्बू संस्कृति","राई भेषभूषा",
+"पर्वको पोसाक","पहिरनको इतिहास","संस्कृतिको पहिचान"
+]},
+"नेपाली इतिहास सम्बन्धी कथा":{
+icon:"🏔️",
+titles:[
+"नेपालको एकीकरण","इतिहासको गौरव","वीर पुर्खाको योगदान",
+"ऐतिहासिक गाउँ","राष्ट्रिय पहिचान","पुराना किल्लाहरू",
+"इतिहासको पाठ","राष्ट्रप्रेम","नेपालको परिवर्तन",
+"वीरताको सम्झना","इतिहासका पाना","पुरानो दरबार",
+"ऐतिहासिक सम्पदा","राष्ट्रिय एकता","पुर्खाको साहस",
+"नेपालको गौरव","इतिहासको यात्रा","पुरातात्त्विक सम्पदा",
+"ऐतिहासिक व्यक्तित्व","स्वाभिमानको कथा"
+]},
+"प्राकृतिक कथा":{
+icon:"🌿",
+titles:[
+"हिमालको सुन्दरता","हरियो वन","नदीको यात्रा",
+"वनको संरक्षण","चराको संसार","वर्षाको मौसम",
+"पहाडको गाउँ","प्रकृतिको उपहार","फूलको बगैँचा",
+"हिमाली जीवन","पानीको महत्त्व","जंगलको रहस्य",
+"सूर्योदयको कथा","प्रकृतिको आवाज","वन्यजन्तुको संसार",
+"हरियालीको सपना","तालको किनार","पर्वतको यात्रा",
+"मौसमको परिवर्तन","प्रकृतिसँगको मित्रता"
+]},
+"धार्मिक कथा":{
+icon:"📜",
+titles:[
+"सत्य र धर्म","सेवाको महत्त्व","आस्थाको बाटो",
+"मानवताको धर्म","सद्भावको सन्देश","धैर्यको शक्ति",
+"परोपकारको बाटो","सदाचारको जीवन","क्षमा र करुणा",
+"सत्यको मार्ग","निस्वार्थ सेवा","शान्तिको खोजी",
+"मानवीय मूल्य","धर्म र कर्तव्य","सद्भावको फूल",
+"सेवा नै धर्म","आत्मचिन्तन","सहिष्णुताको पाठ",
+"आध्यात्मिक यात्रा","करुणाको शक्ति"
+]},
+"देशभक्ति कथा":{
+icon:"🇳🇵",
+titles:[
+"मेरो प्यारो नेपाल","राष्ट्रप्रेमको भावना","वीर नेपाली",
+"सीमाको सम्मान","राष्ट्रिय एकता","माटोको माया",
+"देशको जिम्मेवारी","नेपालको पहिचान","राष्ट्रको गौरव",
+"देशप्रेमको पाठ","नेपाली स्वाभिमान","राष्ट्र निर्माण",
+"देशको भविष्य","एकताको शक्ति","हाम्रो झण्डा",
+"देशका लागि योगदान","राष्ट्रिय गौरव","मातृभूमिको सम्मान",
+"कर्तव्यनिष्ठ नागरिक","नेपालको सपना"
+]},
+"पारिवारिक कथा":{
+icon:"👨‍👩‍👧",
+titles:[
+"आमाको माया","बुबाको संघर्ष","परिवारको एकता",
+"हजुरआमाको कथा","दाजुभाइको सम्बन्ध","बहिनीको सपना",
+"घरको सम्झना","पारिवारिक जिम्मेवारी","आमाको सपना",
+"बुबाको सल्लाह","परिवारको खुसी","पुस्ताबीचको सम्बन्ध",
+"घरको उज्यालो","माया र सम्मान","पारिवारिक संस्कार",
+"छोराछोरीको कर्तव्य","हजुरबुबाको अनुभव","साझा जिम्मेवारी",
+"सम्बन्धको महत्त्व","एउटै परिवार"
+]},
+"विज्ञान तथा प्रविधि कथा":{
+icon:"🔬",
+titles:[
+"भविष्यको प्रविधि","सानो वैज्ञानिक","कृत्रिम बुद्धिमत्ता",
+"अन्तरिक्षको यात्रा","रोबोटको संसार","डिजिटल विद्यालय",
+"विज्ञानको खोज","नयाँ आविष्कार","प्रविधिको उपयोग",
+"भोलिको संसार","सौर्य ऊर्जाको कथा","कम्प्युटरको यात्रा",
+"विज्ञानको शक्ति","अन्तरिक्ष अनुसन्धान","डिजिटल गाउँ",
+"नवीन सोच","प्रविधि र शिक्षा","वैज्ञानिक सपना",
+"इन्टरनेटको संसार","आविष्कारको यात्रा"
+]},
+"वातावरण संरक्षण कथा":{
+icon:"🌳",
+titles:[
+"हरियो पृथ्वी","रूख रोपौँ","स्वच्छ वातावरण",
+"पानी बचाऔँ","फोहोर व्यवस्थापन","वन संरक्षण",
+"पृथ्वीको पुकार","स्वच्छ गाउँ","हरित भविष्य",
+"प्रकृतिको रक्षा","प्लास्टिकमुक्त समाज","नदी बचाऔँ",
+"वातावरणीय चेतना","सफा विद्यालय","जैविक विविधता",
+"वन्यजन्तुको संरक्षण","जलवायु परिवर्तन","हरियाली अभियान",
+"स्वच्छ हावा","हाम्रो साझा पृथ्वी"
+]}
+};
 
-एक दिन विद्यालयमा छात्रवृत्तिको परीक्षा भयो।
-रमेशले आफूले सिकेका कुरा ध्यानपूर्वक लेख्यो।
-केही समयपछि नतिजा प्रकाशित भयो र रमेश छात्रवृत्तिमा छनोट भयो।
+// ====================================
+// ३००० कथा स्वतः तयार
+// ====================================
 
-उसको मेहनत देखेर परिवार र शिक्षकहरू खुसी भए।`,
-end:`रमेशले बुझ्यो कि सफलता एकै दिनमा प्राप्त हुँदैन।
-नियमित मेहनत, धैर्य र आत्मविश्वासले लक्ष्यमा पुग्न मद्दत गर्छ।
+const categories=Object.keys(data);
+let allStories=[];
 
-**शिक्षा:** मेहनत र धैर्यले कठिन बाटो पनि सजिलो बनाउन सक्छ।`
-},
+categories.forEach(category=>{
+ for(let i=0;i<200;i++){
+  const base=data[category].titles[i%20];
+  const series=Math.floor(i/20)+1;
 
-{
-category:"नैतिक कथा",
-title:"इमानदार बालक",
-intro:`एक दिन विद्यालयबाट घर फर्कँदै गर्दा सुमनले बाटोमा
-एउटा पर्स भेट्टायो। पर्सभित्र पैसा र परिचयपत्र थियो।`,
-middle:`सुमनले पर्स आफ्नो घरमा लगेर आमालाई देखायो।
-आमाले पर्सको मालिक खोजेर फिर्ता दिन सल्लाह दिइन्।
-
-सुमनले परिचयपत्रको आधारमा पर्सको मालिक पत्ता लगाउन
-नजिकैको जिम्मेवार कार्यालयमा सहयोग माग्यो।
-
-केही समयपछि पर्स हराएका व्यक्ति त्यहाँ आए।
-विवरण जाँच गरेर पर्स सुरक्षित रूपमा फिर्ता दिइयो।
-पर्स पाउने व्यक्ति निकै खुसी भए र सुमनलाई धन्यवाद दिए।`,
-end:`सुमनले आफ्नो नभएको सामान फिर्ता गर्नु नै सही काम हो
-भन्ने कुरा मनमा राख्यो।
-
-**शिक्षा:** इमानदारी मानिसको ठूलो गुण हो।`
-},
-
-{
-category:"बाल कथा",
-title:"जंगलका साथीहरू",
-intro:`एउटा हरियो जंगलमा खरायो, कछुवा, चरा र मृग
-मिलेर बस्ने गर्थे। सबै एकअर्कालाई सहयोग गर्थे।`,
-middle:`एक दिन जंगलमा पानीको स्रोत सुक्न थाल्यो।
-सबै जनावर चिन्तित भए।
-
-खरायोले नयाँ पानीको स्रोत खोज्ने प्रस्ताव राख्यो।
-चराहरूले माथिबाट जंगलको बाटो अवलोकन गरे।
-कछुवा र मृगले समूह बनाएर सुरक्षित बाटो खोजे।
-
-केही समयपछि उनीहरूले सानो खोल्सा भेट्टाए।
-सबैले मिलेर त्यहाँ पानीको व्यवस्था गरे र जंगलका
-अन्य जनावरलाई पनि खबर गरे।`,
-end:`सबैले मिलेर काम गर्दा समस्या समाधान गर्न सजिलो भयो।
-
-**शिक्षा:** एकता र सहयोगले कठिन समस्या समाधान गर्न सकिन्छ।`
-},
-
-{
-category:"मित्रता कथा",
-title:"साँचो मित्रता",
-intro:`अनुष्का र सृष्टि विद्यालयका असल साथी थिए।
-उनीहरू पढाइ, खेलकुद र सिर्जनात्मक काममा
-एकअर्कालाई सहयोग गर्थे।`,
-middle:`परीक्षाको समयमा सृष्टि एउटा विषयमा कमजोर भइन्।
-अनुष्काले आफूले जानेका कुरा उनलाई बुझाइन्।
-सृष्टिले पनि अनुष्कालाई चित्र बनाउन सहयोग गरिन्।
-
-उनीहरू एकअर्काको सफलतामा खुसी हुन्थे।
-कसैले गल्ती गर्दा दोष लगाउनुको सट्टा सुधार गर्न सहयोग गर्थे।`,
-end:`समय बित्दै जाँदा उनीहरूको मित्रता अझ बलियो भयो।
-
-**शिक्षा:** मित्रता विश्वास, सम्मान र सहयोगमा टिकेको हुन्छ।`
-},
-
-{
-category:"सामाजिक कथा",
-title:"सफा गाउँ, स्वस्थ जीवन",
-intro:`एक गाउँमा फोहोर व्यवस्थापन राम्रो थिएन।
-बाटो र खोलाको किनारमा फोहोर जम्मा हुँदै थियो।`,
-middle:`विद्यालयका विद्यार्थीहरूले सरसफाइ अभियान सुरु गरे।
-उनीहरूले गाउँका मानिससँग छलफल गरेर फोहोर
-छुट्याउने र उचित ठाउँमा राख्ने योजना बनाए।
-
-गाउँका मानिसहरूले पनि अभियानमा साथ दिए।
-सार्वजनिक ठाउँ सफा राख्ने नियम बनाइयो।`,
-end:`केही समयपछि गाउँ सफा र व्यवस्थित देखिन थाल्यो।
-सबैले आफ्नो वातावरणप्रति जिम्मेवारी महसुस गरे।
-
-**शिक्षा:** वातावरण सफा राख्नु सबैको जिम्मेवारी हो।`
-},
-
-{
-category:"प्रेम कथा",
-title:"एउटा सानो सम्झना",
-intro:`विद्यालयको साहित्य कार्यक्रममा दुई साथीले कविता
-र कथा प्रस्तुत गर्ने तयारी गरिरहेका थिए।
-उनीहरू एकअर्काको सिर्जनालाई सम्मान गर्थे।`,
-middle:`कार्यक्रममा एउटाले कविता सुनायो र अर्कोले कथा पढ्यो।
-दुवैले एकअर्कालाई हौसला दिए।
-कार्यक्रमपछि उनीहरूले आफ्ना लेखहरू सुरक्षित राख्ने
-सानो पुस्तक बनाउने निर्णय गरे।
-
-त्यस पुस्तकमा विद्यालयका सम्झना, साथीहरूको अनुभव
-र भविष्यका सपनाहरू लेखिएका थिए।`,
-end:`उनीहरूले बुझें कि सम्मान, राम्रो व्यवहार र
-सम्झनाहरू जीवनका महत्वपूर्ण पक्ष हुन्।
-
-**शिक्षा:** अरूको भावना र सिर्जनालाई सम्मान गर्नुपर्छ।`
-},
-
-{
-category:"जीवन कथा",
-title:"नयाँ सुरुवात",
-intro:`एक विद्यार्थी नयाँ विद्यालयमा भर्ना भयो।
-नयाँ वातावरण र अपरिचित साथीहरूका कारण
-उसलाई सुरुमा असहज महसुस भयो।`,
-middle:`उसले बिस्तारै शिक्षकसँग कुरा गर्न थाल्यो।
-कक्षाका साथीहरूसँग समूहकार्यमा सहभागी भयो।
-आफ्नो रुचिका विषयमा छलफल गर्न थालेपछि
-उसले नयाँ साथीहरू बनाउन सफल भयो।
-
-उसले विद्यालयका गतिविधिमा भाग लियो र
-आफ्नो आत्मविश्वास बढाउँदै लग्यो।`,
-end:`केही महिनापछि नयाँ विद्यालय पनि उसको लागि
-आफ्नै घरजस्तो लाग्न थाल्यो।
-
-**शिक्षा:** नयाँ सुरुवातमा धैर्य र खुला मन आवश्यक हुन्छ।`
-}
-
-];
-
-/* SYSTEM */
-let activeCategory="सबै कथा";
-let favorites=JSON.parse(localStorage.getItem("ajStoryFavorites")||"[]");
-let favoriteMode=false;
-
-/* THEME */
-function toggleThemes(){
-  document.getElementById("themeOptions").classList.toggle("show");
-}
-
-function setTheme(theme){
-  document.body.className=theme;
-  localStorage.setItem("ajStoryTheme",theme);
-  document.getElementById("themeOptions").classList.remove("show");
-}
-
-const savedTheme=localStorage.getItem("ajStoryTheme");
-if(savedTheme!==null) document.body.className=savedTheme;
-
-/* CATEGORY RENDER */
-function renderCategories(){
-  const box=document.getElementById("categories");
-  const all=["सबै कथा",...categories];
-
-  box.innerHTML=all.map(cat=>`
-    <button class="cat-btn ${activeCategory===cat?"active":""}"
-      onclick="selectCategory('${cat}')">
-      ${cat==="सबै कथा"?"📚 ":""}${cat}
-    </button>
-  `).join("");
-}
-
-/* SELECT CATEGORY */
-function selectCategory(category){
-  activeCategory=category;
-  favoriteMode=false;
-  renderCategories();
-  renderStories();
-}
-
-/* FAVORITES */
-function showFavorites(){
-  favoriteMode=true;
-  activeCategory="मनपर्ने";
-  renderCategories();
-  renderStories();
-}
-
-function toggleFavorite(id){
-  if(favorites.includes(id)){
-    favorites=favorites.filter(x=>x!==id);
-  }else{
-    favorites.push(id);
-  }
-
-  localStorage.setItem("ajStoryFavorites",JSON.stringify(favorites));
-  renderStories();
-}
-
-/* STORY DISPLAY */
-function renderStories(){
-  const grid=document.getElementById("storyGrid");
-  const query=document.getElementById("searchInput").value.trim().toLowerCase();
-
-  let list=storyData.filter(story=>{
-    const categoryMatch=
-      activeCategory==="सबै कथा"||
-      activeCategory==="मनपर्ने"||
-      story.category===activeCategory;
-
-    const favoriteMatch=
-      !favoriteMode||favorites.includes(story.id);
-
-    const searchMatch=
-      story.title.toLowerCase().includes(query)||
-      story.full.toLowerCase().includes(query)||
-      story.category.toLowerCase().includes(query);
-
-    return categoryMatch&&favoriteMatch&&searchMatch;
+  allStories.push({
+   id:category+"-"+i,
+   category,
+   title:base+" — नमुना "+(i+1),
+   icon:data[category].icon,
+   series
   });
-
-  document.getElementById("storyCount").textContent=
-    "📖 "+list.length+" वटा कथा भेटिए";
-
-  if(list.length===0){
-    grid.innerHTML=`<div class="empty">😔 कुनै कथा भेटिएन।</div>`;
-    return;
-  }
-
-  grid.innerHTML=list.map(story=>`
-    <article class="story-card">
-      <div class="story-top">
-        <span class="story-category">${story.category}</span>
-        <button class="heart"
-          onclick="toggleFavorite('${story.id}')">
-          ${favorites.includes(story.id)?"❤️":"🤍"}
-        </button>
-      </div>
-
-      <h3>📘 ${story.title}</h3>
-      <p>${story.intro} ${story.middle}</p>
-
-      <button class="read-btn"
-        onclick="openStory('${story.id}')">
-        📖 पूरा कथा पढ्नुहोस्
-      </button>
-    </article>
-  `).join("");
-}
-
-/* OPEN FULL STORY */
-function openStory(id){
-  const story=storyData.find(s=>s.id===id);
-  if(!story)return;
-
-  document.getElementById("modalTitle").textContent=story.title;
-  document.getElementById("modalStory").textContent=story.full;
-  document.getElementById("storyModal").classList.add("show");
-  document.body.style.overflow="hidden";
-}
-
-function closeModal(){
-  document.getElementById("storyModal").classList.remove("show");
-  document.body.style.overflow="";
-}
-
-function closeOutside(event){
-  if(event.target.id==="storyModal") closeModal();
-}
-
-/* ADD STORY FULL TEXT */
-storyData.forEach(story=>{
-  story.id=story.category+"-"+story.title;
-  story.full=story.intro+"\n\n"+story.middle+"\n\n"+story.end;
+ }
 });
 
-/* INIT */
+let favorites=JSON.parse(localStorage.getItem("aj_fav")||"[]");
+let selected="सबै कथा";
+let favoriteMode=false;
+let current=null;
+let page=1;
+let pageSize=30;
+let fontSize=17;
+
+// ====================================
+// थिम
+// ====================================
+
+function setTheme(value){
+ document.body.className=value;
+ localStorage.setItem("aj_theme",value);
+}
+const saved=localStorage.getItem("aj_theme");
+if(saved){
+ document.body.className=saved;
+ document.getElementById("theme").value=saved;
+}
+
+// ====================================
+// विधा देखाउने
+// ====================================
+
+function renderCategories(){
+ const box=document.getElementById("categories");
+ box.innerHTML="";
+
+ const names=["सबै कथा",...categories];
+
+ names.forEach(name=>{
+  const button=document.createElement("button");
+  button.className="cat";
+  if(selected===name&&!favoriteMode)button.classList.add("active");
+
+  button.textContent=name==="सबै कथा"?"📚 सबै कथा":data[name].icon+" "+name;
+
+  button.onclick=()=>{
+   selected=name;
+   favoriteMode=false;
+   page=1;
+   renderCategories();
+   render();
+  };
+  box.appendChild(button);
+ });
+}
+
+// ====================================
+// कथा सूची
+// ====================================
+
+function render(){
+
+ const query=document.getElementById("search").value.trim().toLowerCase();
+
+ let filtered=allStories.filter(s=>{
+  const categoryOK=selected==="सबै कथा"||s.category===selected;
+  const searchOK=(s.title+" "+s.category).toLowerCase().includes(query);
+  const favoriteOK=!favoriteMode||favorites.includes(s.id);
+  return categoryOK&&searchOK&&favoriteOK;
+ });
+
+ document.getElementById("currentTitle").textContent=
+ favoriteMode?"❤️ मन पर्ने कथाहरू":
+ selected==="सबै कथा"?"📖 सबै कथाहरू":"📚 "+selected;
+
+ document.getElementById("count").textContent=
+ "जम्मा "+filtered.length+" कथा";
+
+ const grid=document.getElementById("stories");
+ grid.innerHTML="";
+
+ const start=(page-1)*pageSize;
+ const pageStories=filtered.slice(start,start+pageSize);
+
+ if(!pageStories.length){
+  grid.innerHTML='<div class="empty">कुनै कथा भेटिएन।</div>';
+ }
+
+ pageStories.forEach(s=>{
+  const card=document.createElement("div");
+  card.className="story-card";
+
+  const image=document.createElement("div");
+  image.className="story-image";
+  image.textContent=s.icon;
+
+  const content=document.createElement("div");
+  content.className="story-content";
+
+  const title=document.createElement("h3");
+  title.textContent=s.title;
+
+  const desc=document.createElement("p");
+  desc.textContent=s.category+" | नमुना कथा संग्रह";
+
+  const actions=document.createElement("div");
+  actions.className="card-actions";
+
+  const read=document.createElement("button");
+  read.className="read";
+  read.textContent="कथा पढ्नुहोस्";
+  read.onclick=()=>openStory(s);
+
+  const heart=document.createElement("button");
+  heart.className="heart";
+  heart.textContent=favorites.includes(s.id)?"❤️":"♡";
+  heart.onclick=()=>toggleFavorite(s.id);
+
+  actions.append(read,heart);
+  content.append(title,desc,actions);
+  card.append(image,content);
+  grid.appendChild(card);
+ });
+
+ renderPagination(filtered.length);
+}
+
+// ====================================
+// पृष्ठ नम्बर
+// ====================================
+
+function renderPagination(total){
+ const box=document.getElementById("pagination");
+ box.innerHTML="";
+
+ const pages=Math.ceil(total/pageSize);
+ if(pages<=1)return;
+
+ const prev=document.createElement("button");
+ prev.textContent="← अघिल्लो";
+ prev.disabled=page===1;
+ prev.onclick=()=>{page--;render()};
+ box.appendChild(prev);
+
+ for(let i=Math.max(1,page-2);i<=Math.min(pages,page+2);i++){
+  const b=document.createElement("button");
+  b.textContent=i;
+  if(i===page)b.classList.add("active");
+  b.onclick=()=>{page=i;render()};
+  box.appendChild(b);
+ }
+
+ const next=document.createElement("button");
+ next.textContent="अर्को →";
+ next.disabled=page===pages;
+ next.onclick=()=>{page++;render()};
+ box.appendChild(next);
+}
+
+// ====================================
+// प्रत्येक नमुना कथाको सामग्री
+// ====================================
+
+const lessons={
+ "प्रेरणादायी कथा":"सपना पूरा गर्न मेहनत, धैर्य र आत्मविश्वास आवश्यक हुन्छ।",
+ "नैतिक कथा":"सत्य, इमानदारी, दया र असल व्यवहार जीवनका महत्त्वपूर्ण आधार हुन्।",
+ "बाल कथा":"जिज्ञासा राख्नुहोस्, नयाँ कुरा सिक्नुहोस् र सबैको सम्मान गर्नुहोस्।",
+ "मित्रता कथा":"साँचो मित्रता विश्वास, सहयोग र सम्मानमा आधारित हुन्छ।",
+ "सामाजिक कथा":"समाजको विकासका लागि सबैको सहभागिता र समान सम्मान आवश्यक छ।",
+ "प्रेम कथा":"सम्बन्धमा विश्वास, सम्मान र समझदारी महत्त्वपूर्ण हुन्छ।",
+ "जीवन कथा":"जीवनका हरेक अनुभवबाट सिक्दै अघि बढ्नु नै वास्तविक सफलता हो।",
+ "सांस्कृतिक कथा":"आफ्नो भाषा, संस्कृति र परम्पराको संरक्षण गर्नु हाम्रो जिम्मेवारी हो।",
+ "भेषभूषा सम्बन्धी कथा":"परम्परागत पहिरन हाम्रो इतिहास र सांस्कृतिक पहिचानका प्रतीक हुन्।",
+ "नेपाली इतिहास सम्बन्धी कथा":"इतिहासको अध्ययनले राष्ट्रिय पहिचान र पुर्खाको योगदान बुझ्न मद्दत गर्छ।",
+ "प्राकृतिक कथा":"प्रकृतिको संरक्षण र सम्मान गर्नु सबैको साझा दायित्व हो।",
+ "धार्मिक कथा":"करुणा, सेवा, सद्भाव र मानवता जीवनका महत्त्वपूर्ण मूल्य हुन्।",
+ "देशभक्ति कथा":"राष्ट्रप्रेम भनेको देशको सम्मान र जिम्मेवारीपूर्वक योगदान गर्नु हो।",
+ "पारिवारिक कथा":"परिवारमा माया, सम्मान, विश्वास र सहयोगको ठूलो महत्त्व हुन्छ।",
+ "विज्ञान तथा प्रविधि कथा":"विज्ञान र प्रविधिको सही प्रयोगले नयाँ सम्भावना सिर्जना गर्छ।",
+ "वातावरण संरक्षण कथा":"पृथ्वी र वातावरण जोगाउन हरेक व्यक्तिको योगदान आवश्यक छ।"
+};
+
+function makeStory(s){
+
+ const subject=s.category;
+ const title=s.title;
+
+ const p=[
+ `यो कथा "${title}" को विषयवस्तुमा आधारित एउटा साहित्यिक नमुना हो। जीवनमा हरेक मानिसले फरक परिस्थितिको सामना गर्छ। कसैका लागि सामान्य देखिने घटना अर्को व्यक्तिका लागि ठूलो अनुभव बन्न सक्छ। मानिसको विचार, व्यवहार, परिस्थिति र निर्णयले उसको जीवनयात्रालाई प्रभाव पार्छ। यही जीवनका विविध पक्षलाई बुझाउने उद्देश्यले यस कथाको सुरुवात गरिएको छ।`,
+
+ `नेपालको सुन्दर परिवेशमा रहेको एउटा गाउँमा विभिन्न पेसा, उमेर र अनुभव भएका मानिसहरू बसोबास गर्थे। त्यहाँका घरहरू, खेतबारी, बाटोघाटो, विद्यालय र सार्वजनिक स्थलले गाउँको पहिचान बनाएका थिए। बिहानको घामसँगै गाउँमा नयाँ दिन सुरु हुन्थ्यो। मानिसहरू आआफ्नो जिम्मेवारी पूरा गर्न व्यस्त हुन्थे। गाउँको वातावरणमा रहेको आत्मीयता र आपसी सहयोगले त्यहाँको जीवनलाई विशेष बनाएको थियो।`,
+
+ `त्यही गाउँमा यस कथाका मुख्य पात्र पनि बस्थे। उनी आफ्नो जीवनमा केही राम्रो काम गर्ने चाहना राख्थे। परिवार, साथीभाइ र समाजबाट प्राप्त अनुभवले उनको सोचलाई विस्तार गरेको थियो। उनले विभिन्न मानिससँग कुराकानी गर्दै जीवनका फरक पक्ष बुझ्ने प्रयास गर्थे। कहिलेकाहीँ उनको सोच र परिस्थितिबीच मेल नखाँदा समस्या उत्पन्न हुन्थ्यो। तर उनले हतारमा निर्णय लिनुभन्दा धैर्यपूर्वक वास्तविकता बुझ्ने बानी विकास गरेका थिए।`,
+
+ `एक दिन एउटा महत्त्वपूर्ण घटना घट्यो। त्यस घटनाले मुख्य पात्रलाई नयाँ चुनौती सामना गर्नुपर्ने अवस्था सिर्जना गर्‍यो। सुरुमा उनी अलमलमा परे। आफ्नो निर्णयले अरूलाई कस्तो प्रभाव पार्ला भन्ने प्रश्न पनि उनको मनमा आयो। उनले परिवारका सदस्य, साथी र अनुभवी व्यक्तिहरूसँग सल्लाह गरे। सबैको विचार सुनेपछि उनले परिस्थितिलाई फरक दृष्टिकोणबाट हेर्न सके। समस्याको समाधान खोज्न केवल भावना होइन, समझदारी र जिम्मेवारी पनि आवश्यक हुन्छ भन्ने कुरा उनले बुझे।`,
+
+ `दिनहरू बित्दै जाँदा उनले आफ्नो व्यवहारमा परिवर्तन ल्याउन थाले। पहिले ध्यान नदिएका साना कुराहरूको पनि महत्त्व बुझ्न थाले। मानिसको सफलता केवल व्यक्तिगत उपलब्धिमा सीमित हुँदैन, अरूलाई सहयोग गर्न सक्ने क्षमतामा पनि त्यसको अर्थ लुकेको हुन्छ भन्ने कुरा उनले अनुभव गरे। उनले आफ्नो ज्ञान र अनुभवलाई व्यवहारमा उतार्ने प्रयास गरे। यस क्रममा केही कठिनाइ आए पनि निरन्तर प्रयासले उनलाई अघि बढ्न प्रेरित गरिरह्यो।`,
+
+ `अन्ततः यस घटनाले मुख्य पात्रलाई जीवनका महत्त्वपूर्ण पाठहरू सिकायो। उनले आफ्नो जिम्मेवारी पूरा गर्ने, अरूको विचारको सम्मान गर्ने र कठिन परिस्थितिमा पनि धैर्य कायम राख्ने निर्णय गरे। उनको अनुभवले वरपरका मानिसलाई पनि सकारात्मक सोच राख्न प्रेरित गर्‍यो। सानो प्रयासले पनि ठूलो परिवर्तनको सुरुवात गर्न सक्छ भन्ने विश्वास उनीहरूमा बढ्यो। यही विश्वासका साथ उनीहरू नयाँ सम्भावनाको खोजीमा अघि बढे।`
+ ];
+
+ return {
+  paragraphs:p,
+  lesson:lessons[subject]
+ };
+}
+
+// ====================================
+// कथा पढ्ने
+// ====================================
+
+function openStory(s){
+ current=s;
+ fontSize=17;
+
+ document.getElementById("readerTitle").textContent=s.icon+" "+s.title;
+ document.getElementById("paperTitle").textContent=s.title;
+ document.getElementById("readerCategory").textContent="विधा: "+s.category;
+
+ const story=makeStory(s);
+
+ document.getElementById("storyText").innerHTML=
+ story.paragraphs.map(p=>"<p>"+escapeHTML(p)+"</p>").join("");
+
+ document.getElementById("storyText").style.fontSize="17px";
+
+ document.getElementById("lesson").innerHTML=
+ "<strong>💡 कथाबाट प्राप्त शिक्षा</strong><br>"+escapeHTML(story.lesson);
+
+ document.getElementById("modal").style.display="block";
+ document.body.style.overflow="hidden";
+}
+
+function escapeHTML(str){
+ return str.replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function closeReader(){
+ document.getElementById("modal").style.display="none";
+ document.body.style.overflow="";
+}
+
+function font(n){
+ fontSize=Math.max(13,Math.min(28,fontSize+n));
+ document.getElementById("storyText").style.fontSize=fontSize+"px";
+}
+
+// ====================================
+// मन पर्ने कथा
+// ====================================
+
+function toggleFavorite(id){
+ if(favorites.includes(id)){
+  favorites=favorites.filter(x=>x!==id);
+ }else{
+  favorites.push(id);
+ }
+
+ localStorage.setItem("aj_fav",JSON.stringify(favorites));
+ render();
+}
+
+function toggleCurrentFavorite(){
+ if(current)toggleFavorite(current.id);
+}
+
+function showFavorites(){
+ favoriteMode=true;
+ selected="सबै कथा";
+ page=1;
+ renderCategories();
+ render();
+}
+
+function clearSearch(){
+ document.getElementById("search").value="";
+ page=1;
+ render();
+}
+
+// ====================================
+// सुरु
+// ====================================
+
 renderCategories();
-renderStories();
+render();
 
 </script>
-
 </body>
 </html>
