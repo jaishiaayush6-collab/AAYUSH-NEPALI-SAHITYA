@@ -3,149 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AJ English Grammar</title>
+<title>English Grammar | AJ Nepali Sahitya</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
 :root{
---primary:#7138c9;
---bg:#f4f0ff;
---card:#fff;
---text:#222;
+ --primary:#673ab7;
+ --secondary:#e91e63;
+ --bg:#f4f3fa;
+ --card:#ffffff;
+ --text:#242238;
+ --border:#e5e1ef;
+}
+
+.dark{
+ --bg:#151421;
+ --card:#232134;
+ --text:#ffffff;
+ --border:#38354c;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
 }
 
 body{
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:var(--text);
+ background:var(--bg);
+ color:var(--text);
+ transition:.3s;
 }
 
 header{
-background:linear-gradient(135deg,#32106d,#a45be0);
-color:white;
-text-align:center;
-padding:25px 10px;
-border-bottom:5px solid gold;
+ background:linear-gradient(120deg,#311b92,#673ab7,#e91e63);
+ color:white;
+ padding:25px 15px;
+ text-align:center;
 }
 
 .logo{
-width:90px;
-height:90px;
-border-radius:50%;
-background:white;
-border:4px solid gold;
-margin:auto auto 12px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:45px;
+ width:100px;
+ height:100px;
+ display:block;
+ object-fit:contain;
+ border-radius:50%;
+ margin:0 auto 12px;
+ border:3px solid gold;
+ box-shadow:0 4px 14px #0004;
+ background:white;
 }
 
-header h1{font-size:27px}
-header p{margin-top:8px}
+header h1{
+ font-size:28px;
+ margin-bottom:8px;
+}
+
+header p{
+ font-size:14px;
+}
 
 nav{
-background:var(--card);
-padding:12px;
-text-align:center;
-position:sticky;
-top:0;
+ background:var(--card);
+ padding:12px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 3px 12px #0002;
 }
 
-button,select{
-background:var(--primary);
-color:white;
-border:0;
-padding:11px 15px;
-margin:4px;
-border-radius:8px;
-cursor:pointer;
+button{
+ border:none;
+ padding:10px 15px;
+ border-radius:8px;
+ cursor:pointer;
+ background:var(--primary);
+ color:white;
+ font-weight:bold;
+}
+
+button:hover{
+ opacity:.85;
+}
+
+.search-box{
+ max-width:700px;
+ margin:25px auto;
+ padding:0 15px;
+}
+
+.search-box input{
+ width:100%;
+ padding:15px;
+ border:2px solid var(--primary);
+ border-radius:12px;
+ font-size:16px;
+ outline:none;
 }
 
 .container{
-max-width:1100px;
-margin:auto;
-padding:20px;
+ max-width:1200px;
+ margin:auto;
+ padding:20px;
 }
 
-.welcome{
-background:var(--card);
-padding:25px;
-text-align:center;
-border-radius:12px;
-margin-bottom:20px;
-border:2px solid var(--primary);
-}
-
-.search{
-width:100%;
-padding:14px;
-border:2px solid var(--primary);
-border-radius:10px;
-margin:15px 0;
-font-size:16px;
-}
-
-.categories{
-text-align:center;
-margin:15px 0;
+.section-title{
+ text-align:center;
+ color:var(--primary);
+ margin:35px 0 20px;
+ font-size:25px;
 }
 
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:17px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:18px;
 }
 
 .card{
-background:var(--card);
-padding:20px;
-border-radius:12px;
-border-top:5px solid var(--primary);
-box-shadow:0 3px 10px #0002;
+ background:var(--card);
+ border:1px solid var(--border);
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 4px 12px #0001;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 8px 20px #0002;
 }
 
 .card h3{
-color:var(--primary);
-margin-bottom:12px;
+ color:var(--secondary);
+ margin-bottom:12px;
 }
 
-.card p{line-height:1.6}
+.card p{
+ line-height:1.7;
+ font-size:14px;
+}
+
+.card button{
+ margin-top:15px;
+}
 
 .lesson{
-display:none;
-background:var(--card);
-padding:25px;
-margin-top:25px;
-border-radius:12px;
-line-height:1.9;
+ display:none;
+ background:var(--card);
+ padding:25px;
+ border-radius:15px;
+ margin-top:20px;
+ border:1px solid var(--border);
+ line-height:1.9;
 }
 
-.lesson h2{color:var(--primary)}
+.lesson h2{
+ color:var(--secondary);
+ margin-bottom:15px;
+}
 
-.lesson h3{margin-top:15px}
+.lesson h3{
+ color:var(--primary);
+ margin-top:18px;
+}
+
+.lesson ul{
+ padding-left:25px;
+}
 
 .example{
-background:#eadfff;
-color:#222;
-padding:12px;
-margin:10px 0;
-border-radius:8px;
+ background:var(--bg);
+ padding:12px;
+ border-left:4px solid var(--primary);
+ margin:12px 0;
+ border-radius:6px;
+}
+
+.formula{
+ background:#673ab7;
+ color:white;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
 }
 
 footer{
-background:#261044;
-color:white;
-text-align:center;
-padding:25px;
-margin-top:40px;
-line-height:2;
+ background:#211344;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:50px;
+ line-height:2;
+}
+
+footer strong{
+ color:#ffca28;
 }
 
 @media(max-width:600px){
-header h1{font-size:22px}
-.container{padding:12px}
+ header h1{font-size:22px}
+ .container{padding:12px}
+ nav button{font-size:12px;padding:9px}
 }
 </style>
 </head>
@@ -153,447 +216,769 @@ header h1{font-size:22px}
 <body>
 
 <header>
-<div class="logo">📚</div>
-<h1>AJ NEPALI SAHITYA</h1>
-<h2>COMPLETE ENGLISH GRAMMAR</h2>
-<p>Learn English • Practice English • Improve English</p>
-<p>Developer: Aayush Jaishi</p>
+
+<img class="logo" src="logo.png" alt="AJ नेपाली साहित्य Logo">
+
+<h1>AJ नेपाली साहित्य</h1>
+
+<p>ENGLISH GRAMMAR LEARNING CENTER</p>
+
+<p>Learn • Read • Write • Improve</p>
+
 </header>
 
 <nav>
-<button onclick="home()">🏠 Home</button>
-<button onclick="dark()">🌙 Dark Mode</button>
-
-<select onchange="theme(this.value)">
-<option value="#7138c9">Purple</option>
-<option value="#087e8b">Ocean</option>
-<option value="#16834a">Green</option>
-<option value="#df347c">Pink</option>
-<option value="#1765c1">Blue</option>
-<option value="#d68b00">Orange</option>
-<option value="#bd2636">Red</option>
-<option value="#795548">Brown</option>
-<option value="#008577">Teal</option>
-</select>
+<button onclick="showHome()">🏠 Home</button>
+<button onclick="filterCategory('all')">📚 All Grammar</button>
+<button onclick="toggleDark()">🌙 Theme</button>
+<button onclick="changeTheme()">🎨 Colors</button>
 </nav>
+
+<div class="search-box">
+<input type="text" id="search"
+placeholder="🔍 Search English Grammar Topics..."
+onkeyup="searchTopics()">
+</div>
 
 <div class="container">
 
-<div class="welcome">
-<h2>Welcome to English Grammar 🎓</h2>
-<p>Learn English Grammar from Basic to Advanced Level.</p>
-<p>अंग्रेजी व्याकरण सिकौँ र आफ्नो ज्ञान बढाऔँ।</p>
+<h2 class="section-title">📚 English Grammar Topics</h2>
+
+<div class="grid" id="topicGrid"></div>
+
+<div class="lesson" id="lesson">
+<button onclick="showHome()">⬅ Back</button>
+<div id="lessonContent"></div>
 </div>
-
-<input class="search" id="search"
-placeholder="🔍 Search Grammar..."
-oninput="searchData()">
-
-<div class="categories" id="categories"></div>
-
-<div class="grid" id="grid"></div>
-
-<div class="lesson" id="lesson"></div>
 
 </div>
 
 <footer>
-<h2>📚 AJ NEPALI SAHITYA</h2>
-<p>Learn • Read • Write • Create</p>
-<p>Founder & Developer: Aayush Jaishi</p>
-<p>© 2026 All Rights Reserved.</p>
+
+<h2>📖 AJ नेपाली साहित्य</h2>
+
+<p>English Grammar Learning Platform</p>
+
+<p>पढौँ • लेखौँ • सिकौँ • सिर्जना गरौँ</p>
+
+<p>Founder & Developer: <strong>AAYUSH JAISHI</strong></p>
+
+<p>© 2026 AAYUSH NEPALI SAHITYA</p>
+
 </footer>
 
 <script>
 
-const data=[
+const topics=[
 
 {
-title:"Noun",
-category:"Parts of Speech",
-desc:"Name of person, place, animal or thing.",
+name:"Noun",
+category:"parts",
+icon:"📘",
 content:`
-<h2>Noun</h2>
-<p>A noun is the name of a person, place, animal or thing.</p>
+<h2>NOUN (नाम)</h2>
+<p>A noun is the name of a person, place, animal, thing or idea.</p>
 <h3>Types of Noun</h3>
+<ul>
+<li>Proper Noun – Ram, Nepal, Kathmandu.</li>
+<li>Common Noun – Boy, City, School.</li>
+<li>Collective Noun – Team, Army, Crowd.</li>
+<li>Material Noun – Gold, Silver, Water.</li>
+<li>Abstract Noun – Love, Honesty, Beauty.</li>
+<li>Countable Noun – Book, Pen, Apple.</li>
+<li>Uncountable Noun – Milk, Rice, Water.</li>
+</ul>
+<h3>Examples</h3>
 <div class="example">
-1. Proper Noun: Ram, Nepal, Kathmandu.<br>
-2. Common Noun: Boy, City, Country.<br>
-3. Collective Noun: Team, Family, Army.<br>
-4. Material Noun: Gold, Water, Iron.<br>
-5. Abstract Noun: Honesty, Love, Beauty.
+Ram is a good boy.<br>
+Kathmandu is a beautiful city.<br>
+Honesty is the best policy.
 </div>
 `
 },
 
 {
-title:"Pronoun",
-category:"Parts of Speech",
-desc:"Words used instead of nouns.",
+name:"Pronoun",
+category:"parts",
+icon:"👤",
 content:`
-<h2>Pronoun</h2>
-<p>A pronoun is used instead of a noun.</p>
+<h2>PRONOUN (सर्वनाम)</h2>
+<p>A pronoun is a word used instead of a noun.</p>
+<h3>Types</h3>
+<ul>
+<li>Personal Pronoun – I, We, You, He, She, It, They.</li>
+<li>Possessive Pronoun – Mine, Yours, His, Hers.</li>
+<li>Reflexive Pronoun – Myself, Yourself, Himself.</li>
+<li>Demonstrative Pronoun – This, That, These, Those.</li>
+<li>Interrogative Pronoun – Who, What, Which.</li>
+<li>Relative Pronoun – Who, Whom, Whose, Which, That.</li>
+<li>Indefinite Pronoun – Someone, Anyone, Everyone.</li>
+</ul>
 <div class="example">
-Personal: I, We, You, He, She, They.<br>
-Possessive: Mine, Yours, His, Hers.<br>
-Reflexive: Myself, Yourself.<br>
-Demonstrative: This, That, These, Those.<br>
-Relative: Who, Which, That.
+He is my brother.<br>
+They are playing football.<br>
+This is my book.
 </div>
 `
 },
 
 {
-title:"Verb",
-category:"Parts of Speech",
-desc:"Action and state words.",
+name:"Verb",
+category:"parts",
+icon:"⚡",
 content:`
-<h2>Verb</h2>
-<p>A verb expresses an action or state.</p>
+<h2>VERB (क्रिया)</h2>
+<p>A verb is a word that expresses an action or state.</p>
+<h3>Types of Verb</h3>
+<ul>
+<li>Main Verb – Eat, Play, Write.</li>
+<li>Helping Verb – Is, Am, Are, Was, Were.</li>
+<li>Modal Verb – Can, Could, May, Might.</li>
+<li>Transitive Verb – She reads a book.</li>
+<li>Intransitive Verb – He sleeps.</li>
+<li>Regular Verb – Play, Played.</li>
+<li>Irregular Verb – Go, Went, Gone.</li>
+</ul>
+<h3>Verb Forms</h3>
 <div class="example">
 Go – Went – Gone<br>
 Eat – Ate – Eaten<br>
 Write – Wrote – Written<br>
-Play – Played – Played<br>
-See – Saw – Seen
+See – Saw – Seen<br>
+Play – Played – Played
 </div>
 `
 },
 
 {
-title:"Adjective",
-category:"Parts of Speech",
-desc:"Words describing nouns.",
+name:"Adjective",
+category:"parts",
+icon:"🌟",
 content:`
-<h2>Adjective</h2>
+<h2>ADJECTIVE (विशेषण)</h2>
 <p>An adjective describes a noun or pronoun.</p>
+<h3>Types</h3>
+<ul>
+<li>Quality – Beautiful, Honest.</li>
+<li>Quantity – Some, Much, Little.</li>
+<li>Number – One, Two, First.</li>
+<li>Demonstrative – This, That.</li>
+<li>Possessive – My, Your, His.</li>
+<li>Interrogative – Which, What.</li>
+</ul>
+<h3>Degrees of Comparison</h3>
 <div class="example">
-Beautiful girl.<br>
-Tall boy.<br>
-Good student.<br>
-Red flower.
+Positive: Tall<br>
+Comparative: Taller<br>
+Superlative: Tallest
 </div>
 `
 },
 
 {
-title:"Adverb",
-category:"Parts of Speech",
-desc:"Words modifying verbs and adjectives.",
+name:"Adverb",
+category:"parts",
+icon:"🚀",
 content:`
-<h2>Adverb</h2>
+<h2>ADVERB (क्रियाविशेषण)</h2>
 <p>An adverb modifies a verb, adjective or another adverb.</p>
+<h3>Types</h3>
+<ul>
+<li>Manner – Slowly, Quickly.</li>
+<li>Time – Today, Yesterday.</li>
+<li>Place – Here, There.</li>
+<li>Frequency – Always, Often, Never.</li>
+<li>Degree – Very, Too, Quite.</li>
+</ul>
 <div class="example">
 He runs quickly.<br>
-She speaks slowly.<br>
-He is very intelligent.
+She is very beautiful.<br>
+I always study English.
 </div>
 `
 },
 
 {
-title:"Preposition",
-category:"Parts of Speech",
-desc:"Relationship between words.",
+name:"Preposition",
+category:"parts",
+icon:"📍",
 content:`
-<h2>Preposition</h2>
+<h2>PREPOSITION (नामयोगी)</h2>
+<p>A preposition shows the relationship between a noun or pronoun and another word.</p>
+<h3>Types</h3>
+<ul>
+<li>Place – In, On, At, Under.</li>
+<li>Time – Before, After, During.</li>
+<li>Direction – To, Into, Towards.</li>
+<li>Movement – Across, Through.</li>
+</ul>
 <div class="example">
-In: The book is in the bag.<br>
-On: The book is on the table.<br>
-Under: The cat is under the table.<br>
-At: I am at school.<br>
-Behind: He is behind the door.
+The book is on the table.<br>
+He lives in Nepal.<br>
+I wake up at 6 AM.
 </div>
 `
 },
 
 {
-title:"Conjunction",
-category:"Parts of Speech",
-desc:"Words that join sentences.",
+name:"Conjunction",
+category:"parts",
+icon:"🔗",
 content:`
-<h2>Conjunction</h2>
+<h2>CONJUNCTION (संयोजक)</h2>
+<p>A conjunction joins words, phrases or sentences.</p>
+<h3>Types</h3>
+<ul>
+<li>Coordinating – And, But, Or, So.</li>
+<li>Subordinating – Because, Although, If.</li>
+<li>Correlative – Either...or, Neither...nor.</li>
+</ul>
 <div class="example">
-And: Ram and Hari are friends.<br>
-But: He is poor but honest.<br>
-Or: Tea or coffee?<br>
-Because: I stayed home because it rained.
+Ram and Shyam are friends.<br>
+I was tired but I worked.<br>
+I stayed home because it was raining.
 </div>
 `
 },
 
 {
-title:"Interjection",
-category:"Parts of Speech",
-desc:"Expressions of sudden feelings.",
+name:"Interjection",
+category:"parts",
+icon:"❗",
 content:`
-<h2>Interjection</h2>
+<h2>INTERJECTION (विस्मयादिबोधक)</h2>
+<p>An interjection expresses sudden feelings or emotions.</p>
+<h3>Examples</h3>
+<ul>
+<li>Wow! – Surprise.</li>
+<li>Hurrah! – Joy.</li>
+<li>Alas! – Sorrow.</li>
+<li>Oh! – Surprise.</li>
+<li>Bravo! – Appreciation.</li>
+<li>Ouch! – Pain.</li>
+</ul>
 <div class="example">
-Wow! What a beautiful place!<br>
-Hurrah! We won!<br>
-Alas! He failed.<br>
-Oh! I forgot.
+Wow! What a beautiful flower!<br>
+Hurrah! We won the match!
 </div>
 `
 },
 
 {
-title:"12 Tenses",
-category:"Tenses",
-desc:"Complete English tense structures.",
+name:"Subject-Verb Agreement",
+category:"grammar",
+icon:"🎯",
 content:`
-<h2>12 Tenses</h2>
-
-<h3>Present Tense</h3>
+<h2>SUBJECT-VERB AGREEMENT</h2>
+<p>The subject and verb must agree in number and person.</p>
+<h3>Rules</h3>
+<ul>
+<li>He, She, It + singular verb.</li>
+<li>I, We, You, They + base verb.</li>
+<li>Two subjects joined by And usually take a plural verb.</li>
+<li>Each and Every generally take singular verbs.</li>
+</ul>
 <div class="example">
-1. Simple Present: S + V1(s/es)<br>
-He plays football.<br><br>
-2. Present Continuous: S + is/am/are + V-ing<br>
-He is playing football.<br><br>
-3. Present Perfect: S + has/have + V3<br>
-He has played football.<br><br>
-4. Present Perfect Continuous: S + has/have been + V-ing<br>
-He has been playing for two hours.
-</div>
-
-<h3>Past Tense</h3>
-<div class="example">
-5. Simple Past: S + V2<br>
-He played football.<br><br>
-6. Past Continuous: S + was/were + V-ing<br>
-He was playing football.<br><br>
-7. Past Perfect: S + had + V3<br>
-He had played football.<br><br>
-8. Past Perfect Continuous: S + had been + V-ing<br>
-He had been playing for two hours.
-</div>
-
-<h3>Future Tense</h3>
-<div class="example">
-9. Simple Future: S + will + V1<br>
-He will play football.<br><br>
-10. Future Continuous: S + will be + V-ing<br>
-He will be playing football.<br><br>
-11. Future Perfect: S + will have + V3<br>
-He will have played football.<br><br>
-12. Future Perfect Continuous: S + will have been + V-ing<br>
-He will have been playing for two hours.
+He plays football.<br>
+They play football.<br>
+Ram and Shyam are friends.<br>
+She goes to school.
 </div>
 `
 },
 
 {
-title:"Articles",
-category:"Grammar",
-desc:"Learn A, An and The.",
+name:"12 Tenses",
+category:"tense",
+icon:"⏳",
 content:`
-<h2>Articles</h2>
-<h3>A</h3>
-<div class="example">A boy, A cat, A university.</div>
-<h3>An</h3>
-<div class="example">An apple, An egg, An hour.</div>
-<h3>The</h3>
-<div class="example">The sun, The moon, The Earth.</div>
+<h2>ENGLISH 12 TENSES</h2>
+
+<h3>1. Present Simple</h3>
+<div class="formula">Subject + V1(s/es) + Object</div>
+Example: She reads a book.
+
+<h3>2. Present Continuous</h3>
+<div class="formula">Subject + is/am/are + V-ing</div>
+Example: She is reading a book.
+
+<h3>3. Present Perfect</h3>
+<div class="formula">Subject + has/have + V3</div>
+Example: She has read a book.
+
+<h3>4. Present Perfect Continuous</h3>
+<div class="formula">Subject + has/have been + V-ing</div>
+Example: She has been reading for two hours.
+
+<h3>5. Past Simple</h3>
+<div class="formula">Subject + V2 + Object</div>
+Example: She read a book.
+
+<h3>6. Past Continuous</h3>
+<div class="formula">Subject + was/were + V-ing</div>
+Example: She was reading.
+
+<h3>7. Past Perfect</h3>
+<div class="formula">Subject + had + V3</div>
+Example: She had read a book.
+
+<h3>8. Past Perfect Continuous</h3>
+<div class="formula">Subject + had been + V-ing</div>
+Example: She had been reading for two hours.
+
+<h3>9. Future Simple</h3>
+<div class="formula">Subject + will + V1</div>
+Example: She will read a book.
+
+<h3>10. Future Continuous</h3>
+<div class="formula">Subject + will be + V-ing</div>
+Example: She will be reading.
+
+<h3>11. Future Perfect</h3>
+<div class="formula">Subject + will have + V3</div>
+Example: She will have read the book.
+
+<h3>12. Future Perfect Continuous</h3>
+<div class="formula">Subject + will have been + V-ing</div>
+Example: She will have been reading for two hours.
 `
 },
 
 {
-title:"Active and Passive Voice",
-category:"Grammar",
-desc:"Learn voice transformation.",
+name:"Articles",
+category:"grammar",
+icon:"🔤",
 content:`
-<h2>Active and Passive Voice</h2>
+<h2>ARTICLES (A, AN, THE)</h2>
+
+<h3>1. A</h3>
+Used before a singular countable noun beginning with a consonant sound.
+Example: A boy, A university.
+
+<h3>2. AN</h3>
+Used before a singular countable noun beginning with a vowel sound.
+Example: An apple, An honest man.
+
+<h3>3. THE</h3>
+Used for a specific or already known noun.
+Example: The sun, The moon, The book on the table.
+
+<h3>Important Rules</h3>
+<ul>
+<li>Use A before a consonant sound.</li>
+<li>Use AN before a vowel sound.</li>
+<li>Use THE for specific things.</li>
+<li>Do not normally use an article before plural nouns when speaking generally.</li>
+</ul>
+`
+},
+
+{
+name:"Active & Passive Voice",
+category:"grammar",
+icon:"🔄",
+content:`
+<h2>ACTIVE AND PASSIVE VOICE</h2>
+
 <h3>Active Voice</h3>
+The subject performs the action.
 <div class="example">Ram writes a letter.</div>
+
 <h3>Passive Voice</h3>
+The subject receives the action.
 <div class="example">A letter is written by Ram.</div>
+
+<h3>Basic Formula</h3>
+<div class="formula">
+Active: Subject + Verb + Object<br>
+Passive: Object + Helping Verb + V3 + By + Subject
+</div>
+
+<h3>Examples</h3>
+<ul>
+<li>He writes a letter. → A letter is written by him.</li>
+<li>She cooked rice. → Rice was cooked by her.</li>
+<li>They will build a house. → A house will be built by them.</li>
+<li>He is reading a book. → A book is being read by him.</li>
+</ul>
+<p>Note: Only suitable transitive sentences can normally be changed into passive voice.</p>
 `
 },
 
 {
-title:"Direct and Indirect Speech",
-category:"Grammar",
-desc:"Learn narration.",
+name:"Direct & Indirect Speech",
+category:"grammar",
+icon:"💬",
 content:`
-<h2>Direct and Indirect Speech</h2>
+<h2>DIRECT AND INDIRECT SPEECH</h2>
+
 <h3>Direct Speech</h3>
-<div class="example">Ram said, "I am happy."</div>
+Exact words of a speaker.
+<div class="example">He said, "I am happy."</div>
+
 <h3>Indirect Speech</h3>
-<div class="example">Ram said that he was happy.</div>
+Reporting someone's words without quoting them exactly.
+<div class="example">He said that he was happy.</div>
+
+<h3>Common Changes</h3>
+<ul>
+<li>Now → Then</li>
+<li>Today → That day</li>
+<li>Tomorrow → The next day</li>
+<li>Yesterday → The previous day</li>
+<li>Here → There</li>
+<li>This → That</li>
+<li>These → Those</li>
+</ul>
+
+<h3>Examples</h3>
+<div class="example">
+Direct: Ram said, "I am ill."<br>
+Indirect: Ram said that he was ill.
+</div>
+
+<div class="example">
+Direct: She said, "I will come."<br>
+Indirect: She said that she would come.
+</div>
+
+<p>Note: Backshift is generally used when the reporting verb is in the past, but universal truths and some other situations follow different rules.</p>
 `
 },
 
 {
-title:"Modals",
-category:"Grammar",
-desc:"Can, Could, May, Must and more.",
+name:"Modals",
+category:"grammar",
+icon:"⚙️",
 content:`
-<h2>Modal Verbs</h2>
+<h2>MODAL AUXILIARY VERBS</h2>
+<p>Modals express ability, permission, possibility, obligation and advice.</p>
+<ul>
+<li>Can – Ability.</li>
+<li>Could – Past ability / polite request.</li>
+<li>May – Permission / possibility.</li>
+<li>Might – Possibility.</li>
+<li>Must – Strong obligation.</li>
+<li>Should – Advice.</li>
+<li>Would – Polite request / hypothetical situation.</li>
+<li>Will – Future / willingness.</li>
+<li>Shall – Offer / suggestion.</li>
+<li>Ought to – Duty or advice.</li>
+</ul>
 <div class="example">
-Can: I can swim.<br>
-Could: Could you help me?<br>
-May: May I come in?<br>
-Might: It might rain.<br>
-Must: You must study.<br>
-Should: You should work hard.<br>
-Will: I will help you.
-</div>
-`
-},
-
-{
-title:"Question Tags",
-category:"Grammar",
-desc:"Learn question tag rules.",
-content:`
-<h2>Question Tags</h2>
-<div class="example">
-You are happy, aren't you?<br>
-He is a student, isn't he?<br>
-She can dance, can't she?<br>
-They don't play, do they?<br>
-Ram went home, didn't he?
-</div>
-`
-},
-
-{
-title:"Synonyms and Antonyms",
-category:"Vocabulary",
-desc:"Similar and opposite words.",
-content:`
-<h2>Synonyms</h2>
-<div class="example">
-Happy – Joyful<br>
-Big – Large<br>
-Small – Tiny<br>
-Beautiful – Pretty
-</div>
-<h2>Antonyms</h2>
-<div class="example">
-Hot – Cold<br>
-Good – Bad<br>
-Happy – Sad<br>
-Day – Night
-</div>
-`
-},
-
-{
-title:"Vocabulary",
-category:"Vocabulary",
-desc:"Improve English vocabulary.",
-content:`
-<h2>English Vocabulary</h2>
-<div class="example">
-Apple – स्याउ<br>
-Book – किताब<br>
-School – विद्यालय<br>
-Friend – साथी<br>
-Knowledge – ज्ञान<br>
-Success – सफलता<br>
-Education – शिक्षा<br>
-Beautiful – सुन्दर<br>
-Nature – प्रकृति<br>
-Dream – सपना
+I can swim.<br>
+You should study.<br>
+May I come in?<br>
+We must obey the rules.
 </div>
 `
 },
 
 {
-title:"Sentence Structure",
-category:"Grammar",
-desc:"Learn sentence formation.",
+name:"Question Tags",
+category:"grammar",
+icon:"❓",
 content:`
-<h2>Sentence Structure</h2>
-<p>Subject + Verb + Object</p>
+<h2>QUESTION TAGS</h2>
+<p>A question tag is a short question added at the end of a statement.</p>
+<h3>Rules</h3>
+<ul>
+<li>Positive statement → Negative tag.</li>
+<li>Negative statement → Positive tag.</li>
+<li>Use the appropriate auxiliary verb.</li>
+</ul>
 <div class="example">
-Ram eats rice.<br>
-She reads a book.<br>
-They play cricket.<br>
-I love English.
+You are a student, aren't you?<br>
+He is not lazy, is he?<br>
+She can swim, can't she?<br>
+They went home, didn't they?<br>
+I am late, aren't I?
 </div>
+`
+},
+
+{
+name:"Sentence Structure",
+category:"grammar",
+icon:"📝",
+content:`
+<h2>SENTENCE STRUCTURE</h2>
+<h3>Basic Structure</h3>
+<div class="formula">Subject + Verb + Object (SVO)</div>
+
+<h3>Types of Sentences</h3>
+<ul>
+<li>Simple Sentence – One independent clause.</li>
+<li>Compound Sentence – Two or more independent clauses.</li>
+<li>Complex Sentence – One independent clause and at least one dependent clause.</li>
+<li>Compound-Complex Sentence – Two or more independent clauses and at least one dependent clause.</li>
+</ul>
+
+<h3>Examples</h3>
+<div class="example">
+I play football. (Simple)<br>
+I play football and he watches. (Compound)<br>
+I stayed home because it rained. (Complex)
+</div>
+
+<h3>Sentence Functions</h3>
+<ul>
+<li>Assertive – He is a student.</li>
+<li>Interrogative – Are you happy?</li>
+<li>Imperative – Please sit down.</li>
+<li>Exclamatory – What a beautiful day!</li>
+</ul>
+`
+},
+
+{
+name:"Punctuation & Semicolon",
+category:"grammar",
+icon:"✒️",
+content:`
+<h2>PUNCTUATION AND SEMICOLON</h2>
+<h3>Common Punctuation Marks</h3>
+<ul>
+<li>Full Stop (.)</li>
+<li>Comma (,)</li>
+<li>Question Mark (?)</li>
+<li>Exclamation Mark (!)</li>
+<li>Colon (:)</li>
+<li>Semicolon (;)</li>
+<li>Apostrophe (')</li>
+<li>Quotation Marks (" ")</li>
+</ul>
+
+<h3>Semicolon (;)</h3>
+A semicolon connects closely related independent clauses.
+<div class="example">
+I love reading; my brother loves writing.
+</div>
+
+<h3>More Examples</h3>
+<div class="example">
+She is kind; everyone likes her.<br>
+I studied hard; I passed the examination.
+</div>
+`
+},
+
+{
+name:"Synonyms & Antonyms",
+category:"vocabulary",
+icon:"📚",
+content:`
+<h2>SYNONYMS AND ANTONYMS</h2>
+<h3>Synonyms (Similar Meaning)</h3>
+<ul>
+<li>Happy – Joyful</li>
+<li>Big – Large</li>
+<li>Beautiful – Pretty</li>
+<li>Brave – Courageous</li>
+<li>Begin – Start</li>
+<li>Quick – Fast</li>
+<li>Smart – Intelligent</li>
+<li>Honest – Truthful</li>
+<li>End – Finish</li>
+<li>Angry – Furious</li>
+</ul>
+
+<h3>Antonyms (Opposite Meaning)</h3>
+<ul>
+<li>Good – Bad</li>
+<li>Hot – Cold</li>
+<li>Day – Night</li>
+<li>Rich – Poor</li>
+<li>Love – Hate</li>
+<li>Strong – Weak</li>
+<li>Early – Late</li>
+<li>Victory – Defeat</li>
+<li>Accept – Reject</li>
+<li>Ancient – Modern</li>
+</ul>
+`
+},
+
+{
+name:"Vocabulary Gallery",
+category:"vocabulary",
+icon:"🖼️",
+content:`
+<h2>ENGLISH VOCABULARY GALLERY</h2>
+<h3>Daily Use Words</h3>
+<ul>
+<li>Beautiful – सुन्दर</li>
+<li>Knowledge – ज्ञान</li>
+<li>Education – शिक्षा</li>
+<li>Success – सफलता</li>
+<li>Dream – सपना</li>
+<li>Believe – विश्वास गर्नु</li>
+<li>Improve – सुधार गर्नु</li>
+<li>Achievement – उपलब्धि</li>
+<li>Freedom – स्वतन्त्रता</li>
+<li>Nature – प्रकृति</li>
+<li>Environment – वातावरण</li>
+<li>Friendship – मित्रता</li>
+<li>Confidence – आत्मविश्वास</li>
+<li>Opportunity – अवसर</li>
+<li>Experience – अनुभव</li>
+</ul>
 `
 }
 
 ];
 
-const grid=document.getElementById("grid");
-const lesson=document.getElementById("lesson");
 
-function display(items){
+/* DISPLAY TOPICS */
+
+const grid=document.getElementById("topicGrid");
+
+function displayTopics(data){
+
 grid.innerHTML="";
-items.forEach(item=>{
-let i=data.indexOf(item);
-grid.innerHTML+=`
-<div class="card">
-<h3>📘 ${item.title}</h3>
-<p>${item.desc}</p>
-<br>
-<small>${item.category}</small><br>
-<button onclick="openLesson(${i})">Read Lesson →</button>
-</div>`;
+
+data.forEach((topic,index)=>{
+
+let card=document.createElement("div");
+
+card.className="card";
+
+let title=document.createElement("h3");
+title.textContent=topic.icon+" "+topic.name;
+
+let description=document.createElement("p");
+description.textContent="Learn "+topic.name+" with definitions, rules and examples.";
+
+let button=document.createElement("button");
+button.textContent="Start Learning →";
+
+button.onclick=()=>openLesson(topic);
+
+card.append(title,description,button);
+
+grid.appendChild(card);
+
 });
+
 }
 
-function openLesson(i){
-lesson.innerHTML=data[i].content+`
-<br><br>
-<button onclick="readAloud()">🔊 Read Aloud</button>
-<button onclick="window.print()">🖨 Print</button>
-<button onclick="home()">⬅ Back</button>`;
-lesson.style.display="block";
-lesson.scrollIntoView({behavior:"smooth"});
+displayTopics(topics);
+
+
+/* OPEN LESSON */
+
+function openLesson(topic){
+
+grid.style.display="none";
+
+document.getElementById("lesson").style.display="block";
+
+document.getElementById("lessonContent").innerHTML=
+topic.content+
+'<br><button onclick="readLesson()">🔊 Listen Lesson</button>';
+
+window.scrollTo(0,0);
+
 }
 
-function home(){
-lesson.style.display="none";
-window.scrollTo({top:0,behavior:"smooth"});
+
+/* HOME */
+
+function showHome(){
+
+document.getElementById("lesson").style.display="none";
+
+grid.style.display="grid";
+
 }
 
-function searchData(){
-let q=document.getElementById("search").value.toLowerCase();
-display(data.filter(x=>
-x.title.toLowerCase().includes(q)||
-x.desc.toLowerCase().includes(q)||
-x.category.toLowerCase().includes(q)
-));
+
+/* SEARCH */
+
+function searchTopics(){
+
+let value=document.getElementById("search")
+.value.toLowerCase();
+
+let result=topics.filter(t=>
+t.name.toLowerCase().includes(value) ||
+t.content.toLowerCase().includes(value)
+);
+
+showHome();
+displayTopics(result);
+
 }
 
-function filterCategory(c){
-display(c==="All"?data:data.filter(x=>x.category===c));
+
+/* DARK MODE */
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
 }
 
-function makeCategories(){
-let cats=["All","Parts of Speech","Tenses","Grammar","Vocabulary"];
-document.getElementById("categories").innerHTML=cats.map(c=>
-`<button onclick="filterCategory('${c}')">${c}</button>`
-).join("");
+
+/* CHANGE COLOR */
+
+const themes=[
+"#673ab7",
+"#e91e63",
+"#2196f3",
+"#009688",
+"#ff9800",
+"#4caf50",
+"#9c27b0"
+];
+
+let themeIndex=0;
+
+function changeTheme(){
+
+themeIndex=(themeIndex+1)%themes.length;
+
+document.documentElement.style.setProperty(
+"--primary",themes[themeIndex]
+);
+
 }
 
-function dark(){
-let isDark=document.body.dataset.dark==="true";
-document.body.dataset.dark=String(!isDark);
-document.documentElement.style.setProperty("--bg",isDark?"#f4f0ff":"#171522");
-document.documentElement.style.setProperty("--card",isDark?"#fff":"#292438");
-document.documentElement.style.setProperty("--text",isDark?"#222":"#fff");
-}
 
-function theme(c){
-document.documentElement.style.setProperty("--primary",c);
-}
+/* VOICE READING */
 
-function readAloud(){
-let speech=new SpeechSynthesisUtterance(lesson.innerText);
+function readLesson(){
+
+let text=document.getElementById("lessonContent")
+.innerText;
+
+let speech=new SpeechSynthesisUtterance(text);
+
 speech.lang="en-US";
+
 speech.rate=0.9;
+
 speechSynthesis.cancel();
 speechSynthesis.speak(speech);
+
 }
 
-display(data);
-makeCategories();
+
+/* CATEGORY FILTER */
+
+function filterCategory(category){
+
+showHome();
+
+if(category==="all"){
+displayTopics(topics);
+}else{
+displayTopics(topics.filter(t=>t.category===category));
+}
+
+}
 
 </script>
+
 </body>
 </html>
